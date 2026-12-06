@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>398 Lab 06 Report</title>
+<style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; overflow-x: auto; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+ul { margin-top: 0.3rem; }
+.answer { margin-bottom: 0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 6</h1>
+  <p>Introduction to CSS: Selectors, Colours, Typography and External Stylesheets</p>
+  <div class="meta">
+    <table>
+      <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+      <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+      <tr><td><strong>Section</strong></td><td>A</td></tr>
+      <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+    </table>
+  </div>
+</div>
+<h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: Styling an Article with an External Stylesheet</h3><h4>article.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Why Learn CSS?&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/article.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Why Learn CSS?&lt;/h1&gt;
+    &lt;span id=&quot;author&quot;&gt;By Web Lab Team&lt;/span&gt;
+    &lt;p&gt;CSS controls colours, fonts, spacing and layout of a web page.&lt;/p&gt;
+    &lt;p class=&quot;note&quot;&gt;Tip: one external stylesheet can style the whole website.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><h4>css/article.css</h4><pre class='code'>@import url(&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap&quot;);
+
+body {
+  font-family: &quot;Poppins&quot;, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  background: #f5f7fb;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+article {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 1.75rem 2rem;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+h1 {
+  font-weight: 600;
+  color: #1e3a8a;
+  margin: 0 0 0.35rem;
+}
+
+#author {
+  display: block;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #777;
+  margin-bottom: 1rem;
+}
+
+.note {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: #fff7ed;
+  border-left: 4px solid #f97316;
+}
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab06/task1_article.png' alt='article.html styled by css/article.css'><p class='cap'>article.html styled by css/article.css</p></figure></div><div class='task'><h3>TASK 2: Selectors, Pseudo-classes and Specificity</h3><h4>selectors.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Selectors Demo&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;selectors.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;Courses&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Credit&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;DB&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;OS&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+  &lt;input type=&quot;text&quot; placeholder=&quot;Attribute selector&quot;&gt;
+  &lt;p class=&quot;text&quot; id=&quot;demo&quot;&gt;This text is BLUE because the id rule has the highest specificity.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><h4>selectors.css</h4><pre class='code'>@import url(&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap&quot;);
+
+body {
+  font-family: &quot;Poppins&quot;, Arial, sans-serif;
+  margin: 1.5rem;
+  max-width: 640px;
+  color: #333;
+}
+
+nav {
+  display: flex;
+  background-color: #1e3a8a;
+  margin-bottom: 1.25rem;
+}
+
+nav a {
+  flex: 1;
+  text-align: center;
+  padding: 0.65rem 1rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background-color: #f97316;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+tr:nth-child(even) {
+  background-color: #e8eaf6;
+}
+
+input[type=&quot;text&quot;] {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  padding: 0.5rem;
+  margin-bottom: 1.25rem;
+  border: 2px solid #1e3a8a;
+}
+
+.text { color: #16a34a; }
+#demo { color: blue; font-weight: 600; }
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab06/task2_selectors.png' alt='Nav :hover, zebra rows, attribute selector, id wins colour'><p class='cap'>Nav :hover, zebra rows, attribute selector, id wins colour</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: Three methods</h3><h4>three-methods.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Three CSS Methods&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;external.css&quot;&gt;
+  &lt;style&gt;
+    .internal { color: gray; font-weight: 600; }
+    #winner { color: green; } /* will lose to inline */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Three Ways to Add CSS&lt;/h1&gt;
+  &lt;p style=&quot;color: red; font-weight: 600;&quot;&gt;1. Inline CSS — this paragraph is red.&lt;/p&gt;
+  &lt;p class=&quot;internal&quot;&gt;2. Internal CSS — this paragraph is gray.&lt;/p&gt;
+  &lt;p class=&quot;external&quot;&gt;3. External CSS — this paragraph is navy.&lt;/p&gt;
+  &lt;p id=&quot;winner&quot; class=&quot;external&quot; style=&quot;color: purple;&quot;&gt;
+    Cascade test: same element has external + internal + inline. Inline wins (purple).
+  &lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Conclusion:&lt;/strong&gt; Inline beats internal/external for the same property.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><h4>external.css</h4><pre class='code'>body {
+  font-family: &quot;Poppins&quot;, Arial, sans-serif;
+  margin: 1.5rem;
+  background: #fafafa;
+}
+
+.external {
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+#winner {
+  color: navy;
+}
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab06/task3_methods.png' alt='Inline / internal / external demo'><p class='cap'>Inline / internal / external demo</p></figure><p><strong>Conclusion:</strong> When the same property is set three ways, inline CSS wins.</p></div><div class='task'><h3>TASK 4: Style Lab 03 profile with external stylesheet</h3><h4>css/style.css</h4><pre class='code'>@import url(&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap&quot;);
+
+body {
+  font-family: &quot;Poppins&quot;, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  margin: 0;
+  padding: 0 1.25rem 2rem;
+  background: #f3f4f6;
+}
+
+nav {
+  background: #1e3a8a;
+  padding: 0.75rem 1rem;
+  margin: 0 -1.25rem 1rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 0.75rem;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: #fde68a;
+}
+
+nav a:visited {
+  color: #c7d2fe;
+}
+
+h1 {
+  background-color: #1e3a8a;
+  color: white;
+  padding: 20px;
+  margin: 0 -1.25rem 1rem;
+  font-weight: 600;
+}
+
+.profile-card,
+figure {
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+#about {
+  border-left: 4px solid #1e3a8a;
+  padding-left: 1rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+ul, ol {
+  background: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: 6px;
+}
+
+figcaption {
+  font-style: italic;
+  color: #64748b;
+}
+
+blockquote {
+  border-left: 4px solid #f97316;
+  background: #fff7ed;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab06/task4_profile.png' alt='Styled profile (shared css/style.css)'><p class='cap'>Styled profile (shared css/style.css)</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab06/task4_hobbies.png' alt='Styled hobbies page from the same CSS file'><p class='cap'>Styled hobbies page from the same CSS file</p></figure></div><div class='task'><h3>TASK 5: Style department site and forms</h3><h4>dept.css</h4><pre class='code'>@import url(&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap&quot;);
+
+body {
+  font-family: &quot;Poppins&quot;, Arial, sans-serif;
+  margin: 0;
+  color: #333;
+  background: #f9fafb;
+}
+
+header {
+  background-color: #1e3a8a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+nav {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.75rem;
+}
+
+nav a {
+  color: #1e3a8a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #c2410c;
+}
+
+main {
+  max-width: 800px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  color: #64748b;
+}
+</pre><h4>forms.css</h4><pre class='code'>@import url(&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap&quot;);
+
+body {
+  font-family: &quot;Poppins&quot;, Arial, sans-serif;
+  margin: 2rem auto;
+  max-width: 480px;
+  color: #333;
+  background: #eef2ff;
+  padding: 0 1rem;
+}
+
+h1 {
+  color: #1e3a8a;
+  text-align: center;
+}
+
+form {
+  background: #fff;
+  padding: 1.25rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #1e3a8a;
+  outline-offset: 1px;
+}
+
+fieldset {
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+legend {
+  color: #1e3a8a;
+  font-weight: 600;
+  padding: 0 0.35rem;
+}
+
+input[type=&quot;submit&quot;], button {
+  margin-top: 0.75rem;
+  margin-right: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input[type=&quot;submit&quot;] {
+  background: #1e3a8a;
+  color: #fff;
+}
+
+button {
+  background: #e2e8f0;
+}
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab06/task5_dept.png' alt='Styled department page'><p class='cap'>Styled department page</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab06/task5_forms.png' alt='Styled registration form with focus/fieldset styles'><p class='cap'>Styled registration form with focus/fieldset styles</p></figure></div><div class='task'><h3>TASK 6: Specificity investigation</h3><h4>specificity.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Specificity Investigation&lt;/title&gt;
+  &lt;style&gt;
+    /* Order deliberately mixed — id should still win */
+    .lead { color: green; }
+    p { color: red; }
+    #intro { color: blue; }
+    body { font-family: Arial, sans-serif; margin: 1.5rem; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Specificity Investigation&lt;/h1&gt;
+  &lt;p id=&quot;intro&quot; class=&quot;lead&quot;&gt;Text&lt;/p&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Rule&lt;/th&gt;&lt;th&gt;Specificity&lt;/th&gt;&lt;th&gt;Predicted colour&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;code&gt;p&lt;/code&gt;&lt;/td&gt;&lt;td&gt;0-0-1&lt;/td&gt;&lt;td&gt;red&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;code&gt;.lead&lt;/code&gt;&lt;/td&gt;&lt;td&gt;0-1-0&lt;/td&gt;&lt;td&gt;green&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;code&gt;#intro&lt;/code&gt;&lt;/td&gt;&lt;td&gt;1-0-0&lt;/td&gt;&lt;td&gt;blue (wins)&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+  &lt;p&gt;&lt;strong&gt;Prediction:&lt;/strong&gt; text is blue because ID specificity is highest.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab06/task6_specificity.png' alt='Prediction table — text is blue'><p class='cap'>Prediction table — text is blue</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab06/task6_devtools.png' alt='DevTools struck-through lower-specificity rules'><p class='cap'>DevTools struck-through lower-specificity rules</p></figure></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Three ways of applying CSS — which is preferred?</strong><br>
+Inline, internal (&lt;style&gt;), and external (&lt;link&gt;). External is preferred because one file can style the whole site and is easier to maintain.</div>
+<div class="answer"><strong>2. Specificity of #nav ul li a:hover and .card p</strong><br>
+#nav ul li a:hover → 1-1-3 (one id, one pseudo-class, three elements).<br>
+.card p → 0-1-1 (one class, one element).</div>
+<div class="answer"><strong>3. Class vs id</strong><br>
+Classes are reusable on many elements; an id must be unique and has higher specificity.</div>
+<div class="answer"><strong>4. em vs rem</strong><br>
+em is relative to the parent’s font-size; rem is relative to the root (html) font-size.</div>
+<h2>6. Conclusion</h2>
+<p>I practised external stylesheets, selectors and pseudo-classes, compared the three CSS methods, styled prior lab pages, and verified that ID specificity beats class and element rules.</p>
+
+</body>
+</html>

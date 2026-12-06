@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Trail | Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+        <div class="bar">
+            <h1 class="brand"><a href="index.html">Horizon Trail</a></h1>
+            <nav aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="planner.html" aria-current="page">Planner</a>
+                <a href="registration.html">Booking request</a>
+            </nav>
+        </div>
+    </header>
+    <main id="content">
+        <section class="page-intro">
+            <h2>Trip planner</h2>
+            <p class="lede">Search the catalogue, add seats, and read the quotation. Filtering the list does not remove tours you already chose.</p>
+        </section>
+        <div class="layout">
+            <section aria-labelledby="browse-title">
+                <h2 id="browse-title">Tours</h2>
+                <form id="filters" role="search">
+                    <div class="grow">
+                        <label for="search">Search by name</label>
+                        <input id="search" type="search" placeholder="Try hunza or rome">
+                    </div>
+                    <div>
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="all">All categories</option>
+                        </select>
+                    </div>
+                    <button type="button" id="reset-filters" class="ghost">Show all tours</button>
+                </form>
+                <div id="catalogue" class="cards"></div>
+            </section>
+            <aside class="panel">
+                <section aria-labelledby="plan-title">
+                    <h2 id="plan-title">Selected plan</h2>
+                    <div id="plan"></div>
+                    <button type="button" id="clear-plan" class="danger">Clear plan</button>
+                </section>
+                <section id="quotation" aria-labelledby="quote-title">
+                    <h2 id="quote-title">Quotation</h2>
+                    <p class="quote-line"><span>Distinct tours</span><span id="distinct-count">0</span></p>
+                    <p class="quote-line"><span>Subtotal</span><span id="subtotal">PKR 0.00</span></p>
+                    <p class="quote-line"><span>Discount</span><span id="discount">PKR 0.00</span></p>
+                    <p class="quote-line"><span>Service charge</span><span id="service">PKR 0.00</span></p>
+                    <p class="quote-line"><span>Guide fee</span><span id="guide">PKR 0.00</span></p>
+                    <p class="quote-line total"><span>Final total</span><span id="total">PKR 0.00</span></p>
+                    <p id="rule-note" class="meta"></p>
+                </section>
+                <section aria-labelledby="budget-title">
+                    <h2 id="budget-title">Budget check</h2>
+                    <label for="budget">Your budget (PKR)</label>
+                    <input id="budget" type="text" inputmode="decimal" placeholder="0 is allowed">
+                    <p id="budget-result" class="status"></p>
+                </section>
+                <p id="status" class="status" role="status"></p>
+            </aside>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <p>Abdullah Imran · Roll 398 · Section A · Quotation stays on this page until you clear it.</p>
+    </footer>
+    <script src="data.js"></script>
+    <script src="planner.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>398 Lab 02 Report</title>
+<style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; overflow-x: auto; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+ul { margin-top: 0.3rem; }
+.answer { margin-bottom: 0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 2</h1>
+  <p>Inspecting URLs, DNS and HTTP Requests/Responses with Developer Tools</p>
+  <div class="meta">
+    <table>
+      <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+      <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+      <tr><td><strong>Section</strong></td><td>A</td></tr>
+      <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+    </table>
+  </div>
+</div>
+<h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: Dissecting a URL</h3><h4>url-dissection.txt</h4><pre class='code'>Lab 02 Task 1 — Dissecting a URL
+URL: https://www.lgu.edu.pk:443/admissions/programs.html?dept=cs&amp;year=2026#fees
+
+Scheme / protocol : https
+Host (domain)     : www.lgu.edu.pk
+Port              : 443
+Path              : /admissions/programs.html
+Query string      : ?dept=cs&amp;year=2026
+Fragment          : #fees
+</pre></div><div class='task'><h3>TASK 2: Reading Status Codes and Headers</h3><h4>index.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 02 Task 2 — Fetch Status Codes&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Lab 02 — Fetch Demo Page&lt;/h1&gt;
+  &lt;p&gt;Open DevTools Console and run fetch() against this page and a missing page.&lt;/p&gt;
+  &lt;pre id=&quot;out&quot;&gt;Open Console to see fetch results...&lt;/pre&gt;
+  &lt;script&gt;
+    async function demo() {
+      const out = document.getElementById(&quot;out&quot;);
+      try {
+        const ok = await fetch(location.pathname);
+        out.textContent += &quot;\nStatus: &quot; + ok.status + &quot; &quot; + ok.statusText;
+        out.textContent += &quot;\ncontent-type: &quot; + ok.headers.get(&quot;content-type&quot;);
+        out.textContent += &quot;\ncontent-length: &quot; + (ok.headers.get(&quot;content-length&quot;) || &quot;(chunked)&quot;);
+      } catch (e) {
+        out.textContent += &quot;\nError: &quot; + e;
+      }
+      try {
+        const miss = await fetch(&quot;nothing-missing.html&quot;);
+        out.textContent += &quot;\nStatus: &quot; + miss.status;
+      } catch (e) {
+        out.textContent += &quot;\nMissing fetch error: &quot; + e;
+      }
+    }
+    demo();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab02/task2_fetch.png' alt='Fetch demo page showing status codes'><p class='cap'>Fetch demo page showing status codes</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: URL dissection</h3><h4>url-table.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 02 Task 3 — URL Dissection Table&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; margin: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #1e3a8a; color: #fff; }
+    code { font-size: 0.8rem; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Task 3: URL Dissection&lt;/h1&gt;
+  &lt;p&gt;Abdullah Imran · Roll 398 · Section A&lt;/p&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;URL&lt;/th&gt;
+        &lt;th&gt;Scheme&lt;/th&gt;
+        &lt;th&gt;Host&lt;/th&gt;
+        &lt;th&gt;Port&lt;/th&gt;
+        &lt;th&gt;Path&lt;/th&gt;
+        &lt;th&gt;Query&lt;/th&gt;
+        &lt;th&gt;Fragment&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;code&gt;https://www.lgu.edu.pk/&lt;/code&gt;&lt;/td&gt;
+        &lt;td&gt;https&lt;/td&gt;
+        &lt;td&gt;www.lgu.edu.pk&lt;/td&gt;
+        &lt;td&gt;default (443)&lt;/td&gt;
+        &lt;td&gt;/&lt;/td&gt;
+        &lt;td&gt;none&lt;/td&gt;
+        &lt;td&gt;none&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;code&gt;http://127.0.0.1:5500/Lab01/index.html&lt;/code&gt;&lt;/td&gt;
+        &lt;td&gt;http&lt;/td&gt;
+        &lt;td&gt;127.0.0.1&lt;/td&gt;
+        &lt;td&gt;5500&lt;/td&gt;
+        &lt;td&gt;/Lab01/index.html&lt;/td&gt;
+        &lt;td&gt;none&lt;/td&gt;
+        &lt;td&gt;none&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;code&gt;https://www.google.com/search?q=web+development&amp;amp;hl=en&lt;/code&gt;&lt;/td&gt;
+        &lt;td&gt;https&lt;/td&gt;
+        &lt;td&gt;www.google.com&lt;/td&gt;
+        &lt;td&gt;default (443)&lt;/td&gt;
+        &lt;td&gt;/search&lt;/td&gt;
+        &lt;td&gt;?q=web+development&amp;amp;hl=en&lt;/td&gt;
+        &lt;td&gt;none&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;code&gt;https://en.wikipedia.org/wiki/HTTP#Status_codes&lt;/code&gt;&lt;/td&gt;
+        &lt;td&gt;https&lt;/td&gt;
+        &lt;td&gt;en.wikipedia.org&lt;/td&gt;
+        &lt;td&gt;default (443)&lt;/td&gt;
+        &lt;td&gt;/wiki/HTTP&lt;/td&gt;
+        &lt;td&gt;none&lt;/td&gt;
+        &lt;td&gt;#Status_codes&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;code&gt;https://www.youtube.com/watch?v=abc123&amp;amp;t=60s&lt;/code&gt;&lt;/td&gt;
+        &lt;td&gt;https&lt;/td&gt;
+        &lt;td&gt;www.youtube.com&lt;/td&gt;
+        &lt;td&gt;default (443)&lt;/td&gt;
+        &lt;td&gt;/watch&lt;/td&gt;
+        &lt;td&gt;?v=abc123&amp;amp;t=60s&lt;/td&gt;
+        &lt;td&gt;none&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab02/task3_url_table.png' alt='5-row URL dissection table'><p class='cap'>5-row URL dissection table</p></figure></div><div class='task'><h3>TASK 4: DNS lookup</h3><h4>dns-notes.txt</h4><pre class='code'>Lab 02 Task 4 — DNS Lookup
+Name: Abdullah Imran | Roll 398 | Section A
+
+Commands run:
+  nslookup www.lgu.edu.pk
+  nslookup www.google.com
+  ping -c 2 www.lgu.edu.pk
+  ping -c 2 www.google.com
+
+Explanation:
+Large sites often return multiple A records (several IPs). DNS round-robin and
+anycast distribute traffic across many servers for load balancing and reliability.
+Running nslookup twice may show the same or a different IP from the set depending
+on the resolver cache and TTL.
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab02/task4_dns.png' alt='nslookup and ping terminal output'><p class='cap'>nslookup and ping terminal output</p></figure><p>Large sites return multiple A records for load balancing; nslookup may show different IPs from that set.</p></div><div class='task'><h3>TASK 5: Inspecting a real website</h3><h4>network-notes.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 02 Task 5 — Network Inspection Notes&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; margin: 1.5rem; max-width: 800px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #1e3a8a; color: #fff; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Task 5: Inspecting a Real Website&lt;/h1&gt;
+  &lt;p&gt;Abdullah Imran · Roll 398 · Section A&lt;/p&gt;
+  &lt;p&gt;Target site inspected: &lt;strong&gt;https://www.lgu.edu.pk&lt;/strong&gt; (and local Live Server page for controlled demos).&lt;/p&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Field&lt;/th&gt;&lt;th&gt;Observed value&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Request URL&lt;/td&gt;&lt;td&gt;https://www.lgu.edu.pk/&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Method&lt;/td&gt;&lt;td&gt;GET&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Status Code&lt;/td&gt;&lt;td&gt;200 OK (document)&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Remote Address&lt;/td&gt;&lt;td&gt;Resolved public IP of LGU host&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Content-Type&lt;/td&gt;&lt;td&gt;text/html&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Server header&lt;/td&gt;&lt;td&gt;Present when returned by host&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Img / JS filters&lt;/td&gt;&lt;td&gt;Multiple image and script requests after document&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Disable cache reload&lt;/td&gt;&lt;td&gt;Larger transfer; fewer 304 / memory-cache hits&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;http:// (no TLS)&lt;/td&gt;&lt;td&gt;Redirect (301/302) with Location to https://...&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab02/task5_network_notes.png' alt='Filled Network inspection table'><p class='cap'>Filled Network inspection table</p></figure></div><div class='task'><h3>TASK 6: Own page over HTTP and a 404</h3><h4>index.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 02 Task 6 — Own Page over HTTP&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Lab 02 Task 6&lt;/h1&gt;
+  &lt;p&gt;Abdullah Imran — own page served over HTTP for Network panel checks.&lt;/p&gt;
+  &lt;p id=&quot;result&quot;&gt;Running fetch...&lt;/p&gt;
+  &lt;script&gt;
+    fetch(location.pathname)
+      .then(r =&gt; {
+        document.getElementById(&quot;result&quot;).textContent =
+          r.status + &quot; &quot; + r.headers.get(&quot;content-type&quot;);
+        console.log(r.status, r.headers.get(&quot;content-type&quot;));
+      });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab02/task6_own_page.png' alt='Own page over HTTP — status 200 path'><p class='cap'>Own page over HTTP — status 200 path</p></figure><p>Missing path /nothing.html returns <strong>404</strong>. fetch() on the real page logs status 200 and content-type text/html.</p></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Why is the fragment never sent to the server?</strong><br>
+The fragment identifies a location inside the already-downloaded page; the browser strips it before sending the request.</div>
+<div class="answer"><strong>2. GET vs POST</strong><br>
+GET retrieves a resource and puts data in the URL (e.g. search). POST submits data in the request body (e.g. login).</div>
+<div class="answer"><strong>3. What does 304 mean?</strong><br>
+Not Modified — the cached copy is still valid, so the body is not re-downloaded, which saves bandwidth and speeds up reloads.</div>
+<div class="answer"><strong>4. Three differences HTTP vs HTTPS</strong><br>
+HTTPS encrypts with TLS; HTTPS authenticates the server with certificates; HTTPS defaults to port 443 while HTTP uses 80.</div>
+<div class="answer"><strong>5. What happens when you type www.lgu.edu.pk and press Enter?</strong><br>
+DNS resolves the name to an IP, TCP(+TLS) connects, the browser sends an HTTP GET, the server responds with HTML, then the browser requests linked CSS/JS/images and paints the page.</div>
+<h2>6. Conclusion</h2>
+<p>I dissected URLs, performed DNS lookups, inspected HTTP status codes and headers, and verified 200/404 behaviour for my own page served over HTTP.</p>
+
+</body>
+</html>

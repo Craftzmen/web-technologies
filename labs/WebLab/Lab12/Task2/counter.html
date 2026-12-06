@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 12 Task 2 — Counter | Abdullah Imran</title>
+<style>
+body{font-family:Arial,sans-serif;padding:1.5rem;background:#eef2ff}
+.card{max-width:480px;margin:0 auto;background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #c7d2fe}
+h1{color:#1e3a8a;font-size:1.2rem}
+textarea{width:100%;min-height:90px;padding:.5rem;box-sizing:border-box}
+#count{font-weight:700;color:#1e3a8a}
+button{margin-top:.5rem;padding:.55rem 1rem;background:#1e3a8a;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+ul{margin-top:1rem;padding-left:1.2rem}
+</style></head>
+<body>
+<div class="card">
+<h1>Live Character Counter</h1>
+<p>Abdullah Imran · 398</p>
+<form id="f">
+<textarea id="msg" placeholder="Type a message..." maxlength="200"></textarea>
+<p>Characters: <span id="count">0</span></p>
+<button type="submit">Post message</button>
+</form>
+<ul id="list"></ul>
+</div>
+<script>
+const msg=document.getElementById('msg');
+const count=document.getElementById('count');
+const list=document.getElementById('list');
+msg.addEventListener('input',()=>{count.textContent=msg.value.length;});
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const text=msg.value.trim();
+  if(!text) return;
+  const li=document.createElement('li');
+  li.textContent=text;
+  list.appendChild(li);
+  msg.value=''; count.textContent='0';
+});
+</script></body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 07 Task 1 — Box Model | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: content-box; }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background: #f3f4f6;
+      color: #111;
+    }
+    h1 { margin-bottom: 1rem; color: #1e3a8a; }
+    .row { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .box {
+      width: 300px;
+      padding: 20px;
+      border: 5px solid #1e3a8a;
+      background: #dbeafe;
+    }
+    .content-box { box-sizing: content-box; }
+    .border-box { box-sizing: border-box; }
+    .label { font-weight: 700; margin-bottom: 0.5rem; }
+    #results {
+      background: #111;
+      color: #9f9;
+      padding: 1rem;
+      border-radius: 8px;
+      font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>Task 1: Understanding the Box Model</h1>
+  <p style="margin-bottom:1rem">Abdullah Imran · Roll 398 · Section A</p>
+
+  <div class="row">
+    <div>
+      <div class="label">content-box</div>
+      <div class="box content-box" id="cb">width:300 + padding:20×2 + border:5×2</div>
+    </div>
+    <div>
+      <div class="label">border-box</div>
+      <div class="box border-box" id="bb">width includes padding + border</div>
+    </div>
+  </div>
+
+  <pre id="results"></pre>
+
+  <script>
+    const cb = document.getElementById("cb");
+    const bb = document.getElementById("bb");
+    document.getElementById("results").textContent =
+      "box content-box -> " + cb.offsetWidth + "px\n" +
+      "box border-box  -> " + bb.offsetWidth + "px\n\n" +
+      "Explanation:\n" +
+      "content-box: 300 + 20+20 + 5+5 = 350px\n" +
+      "border-box: width already includes padding and border = 300px";
+  </script>
+</body>
+</html>

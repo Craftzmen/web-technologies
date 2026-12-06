@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specificity Investigation</title>
+  <style>
+    /* Order deliberately mixed — id should still win */
+    .lead { color: green; }
+    p { color: red; }
+    #intro { color: blue; }
+    body { font-family: Arial, sans-serif; margin: 1.5rem; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Specificity Investigation</h1>
+  <p id="intro" class="lead">Text</p>
+  <table>
+    <thead><tr><th>Rule</th><th>Specificity</th><th>Predicted colour</th></tr></thead>
+    <tbody>
+      <tr><td><code>p</code></td><td>0-0-1</td><td>red</td></tr>
+      <tr><td><code>.lead</code></td><td>0-1-0</td><td>green</td></tr>
+      <tr><td><code>#intro</code></td><td>1-0-0</td><td>blue (wins)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Prediction:</strong> text is blue because ID specificity is highest.</p>
+</body>
+</html>

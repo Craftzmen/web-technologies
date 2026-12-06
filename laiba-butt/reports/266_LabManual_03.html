@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>266 Lab Manual 03</title>
+<style>
+@page { size: A4; margin: 14mm 12mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: Calibri, Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  color: #134e4a;
+  margin: 0;
+}
+.band {
+  background: #0f766e;
+  color: #ecfdf5;
+  padding: 14px 18px;
+  margin: -2mm -2mm 18px -2mm;
+}
+.band h1 { margin: 0; font-size: 16pt; color: #fff; border: 0; padding: 0; }
+.band .sub { opacity: 0.9; font-size: 10pt; margin-top: 4px; }
+.student {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 18px;
+}
+.student strong { color: #0f766e; }
+h2 {
+  font-size: 13pt;
+  color: #0f766e;
+  border-left: 5px solid #0f766e;
+  padding-left: 10px;
+  margin: 1.3rem 0 0.7rem;
+}
+.card {
+  background: #fff;
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  margin: 0.9rem 0 1.1rem;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+.card-head {
+  background: #ccfbf1;
+  color: #0f766e;
+  font-weight: 700;
+  padding: 8px 12px;
+  font-size: 11pt;
+}
+.card-body { padding: 10px 12px 12px; }
+.label {
+  display: inline-block;
+  background: #0f766e;
+  color: #fff;
+  font-size: 8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin: 8px 0 4px;
+}
+.src-wrap { border: 1px solid #134e4a; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+.src-bar { background: #134e4a; color: #99f6e4; font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; padding: 5px 10px; }
+.src-wrap pre {
+  margin: 0;
+  background: #042f2e;
+  color: #ecfdf5;
+  padding: 10px;
+  font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.shot {
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.shot img { display: block; width: 100%; height: auto; }
+.shot .cap {
+  background: #0f766e;
+  color: #ecfdf5;
+  font-size: 8.5pt;
+  padding: 5px 10px;
+  margin: 0;
+}
+dl.qa { margin: 0.4rem 0 1rem; }
+dl.qa dt {
+  font-weight: 700;
+  color: #0f766e;
+  margin-top: 0.65rem;
+}
+dl.qa dd { margin: 0.2rem 0 0 0; color: #334155; }
+.conclusion {
+  background: #f0fdfa;
+  border-left: 5px solid #f59e0b;
+  padding: 10px 12px;
+  border-radius: 0 8px 8px 0;
+}
+</style></head><body>
+<div class="band">
+  <h1>Laboratory Manual 03</h1>
+  <div class="sub">Lahore Garrison University · Department of Computer Science · CDE6501</div>
+  <div class="sub">Personal Profile: Headings, Text, Links, Images, Lists</div>
+</div>
+<div class="student">
+  <div><strong>Name</strong><br>Laiba Butt</div>
+  <div><strong>Roll No.</strong><br>266</div>
+  <div><strong>Section</strong><br>A</div>
+  <div><strong>Instructor</strong><br>Areeb-ur-Rehman</div>
+</div>
+<h2>Laboratory Tasks</h2><section class='card'><div class='card-head'>Task 01 — Course page</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · course.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Course Info — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Web Development Technologies&lt;/h1&gt;
+  &lt;h2&gt;Code: &lt;abbr title=&quot;Course Designation&quot;&gt;CDE6501&lt;/abbr&gt;&lt;/h2&gt;
+  &lt;p&gt;
+    We study &lt;strong&gt;HTML&lt;/strong&gt;, &lt;em&gt;structure&lt;/em&gt;, and styling basics.
+    Completing each &lt;mark&gt;lab manual&lt;/mark&gt; is required.
+  &lt;/p&gt;
+  &lt;h3&gt;Topics covered so far&lt;/h3&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Environment &amp;amp; DevTools&lt;/li&gt;
+    &lt;li&gt;HTTP &amp;amp; DNS&lt;/li&gt;
+    &lt;li&gt;Profile pages
+      &lt;ul&gt;
+        &lt;li&gt;Text formatting&lt;/li&gt;
+        &lt;li&gt;Links &amp;amp; images&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Semantic sites&lt;/li&gt;
+    &lt;li&gt;Forms&lt;/li&gt;
+    &lt;li&gt;CSS foundations&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;p&gt;Prepared by Laiba Butt.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_03/t01_course.png' alt='course.html'><p class='cap'>course.html</p></figure></div></section><section class='card'><div class='card-head'>Task 02 — Links and images</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · links.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Links Demo — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Links &amp;amp; Images&lt;/h1&gt;
+  &lt;img src=&quot;https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;amp;fit=crop&amp;amp;w=200&amp;amp;h=200&amp;amp;q=80&quot;
+       alt=&quot;Portrait representing Laiba Butt&quot; width=&quot;200&quot; height=&quot;200&quot;&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;https://www.lgu.edu.pk&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;LGU (external)&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;../Task_01/course.html&quot;&gt;Course page (relative)&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;mailto:laiba.butt@example.com&quot;&gt;Email Laiba Butt&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#footer-note&quot;&gt;Jump to note&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p style=&quot;margin-top:35vh&quot;&gt;Scrolling space…&lt;/p&gt;
+  &lt;section id=&quot;footer-note&quot;&gt;&lt;h2&gt;Note&lt;/h2&gt;&lt;p&gt;In-page anchor reached.&lt;/p&gt;&lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_03/t02_links.png' alt='links.html'><p class='cap'>links.html</p></figure></div></section><h2>Conceptual Student Tasks</h2><section class='card'><div class='card-head'>Task 03 — Profile index.html</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · index.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Laiba Butt — Profile&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt; |
+    &lt;a href=&quot;#education&quot;&gt;Education&lt;/a&gt; |
+    &lt;a href=&quot;#skills&quot;&gt;Skills&lt;/a&gt; |
+    &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt; |
+    &lt;a href=&quot;hobbies.html&quot;&gt;Hobbies&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;h1&gt;Laiba Butt&lt;/h1&gt;
+  &lt;figure&gt;
+    &lt;img src=&quot;images/profile.jpg&quot; alt=&quot;Photo of Laiba Butt&quot; width=&quot;200&quot; height=&quot;200&quot;&gt;
+    &lt;figcaption&gt;Laiba Butt — BSCS · LGU · Roll 266&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;section id=&quot;about&quot;&gt;
+    &lt;h2&gt;About Me&lt;/h2&gt;
+    &lt;p&gt;I am learning to become a &lt;strong&gt;web developer&lt;/strong&gt;. I &lt;em&gt;enjoy&lt;/em&gt; building tidy pages.&lt;/p&gt;
+    &lt;p&gt;I study &lt;abbr title=&quot;Bachelor of Science in Computer Science&quot;&gt;BSCS&lt;/abbr&gt; at
+       &lt;abbr title=&quot;Lahore Garrison University&quot;&gt;LGU&lt;/abbr&gt;. Highlight: &lt;mark&gt;CGPA focus&lt;/mark&gt;.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;education&quot;&gt;
+    &lt;h2&gt;Education&lt;/h2&gt;
+    &lt;ol&gt;
+      &lt;li&gt;Matric&lt;/li&gt;
+      &lt;li&gt;Intermediate&lt;/li&gt;
+      &lt;li&gt;BS Computer Science
+        &lt;ul&gt;
+          &lt;li&gt;Lahore Garrison University&lt;/li&gt;
+          &lt;li&gt;Web Development Technologies&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;skills&quot;&gt;
+    &lt;h2&gt;Skills&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;ul&gt;&lt;li&gt;Semantic tags&lt;/li&gt;&lt;li&gt;Lists&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+      &lt;li&gt;CSS&lt;ul&gt;&lt;li&gt;Selectors&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+      &lt;li&gt;Teamwork&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;courses&quot;&gt;
+    &lt;h2&gt;Courses&lt;/h2&gt;
+    &lt;table border=&quot;1&quot;&gt;
+      &lt;caption&gt;Recent courses&lt;/caption&gt;
+      &lt;tr&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;OOP&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Data Structures&lt;/td&gt;&lt;td&gt;B+&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Databases&lt;/td&gt;&lt;td&gt;A-&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Web Technologies&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;contact&quot;&gt;
+    &lt;h2&gt;Contact&lt;/h2&gt;
+    &lt;dl&gt;
+      &lt;dt&gt;Email&lt;/dt&gt;&lt;dd&gt;&lt;a href=&quot;mailto:laiba.butt@example.com&quot;&gt;laiba.butt@example.com&lt;/a&gt;&lt;/dd&gt;
+      &lt;dt&gt;Phone&lt;/dt&gt;&lt;dd&gt;&lt;a href=&quot;tel:+923001112233&quot;&gt;+92-300-1112233&lt;/a&gt;&lt;/dd&gt;
+      &lt;dt&gt;GitHub&lt;/dt&gt;&lt;dd&gt;&lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;github.com&lt;/a&gt;&lt;/dd&gt;
+      &lt;dt&gt;Hobbies&lt;/dt&gt;&lt;dd&gt;&lt;a href=&quot;hobbies.html&quot;&gt;hobbies.html&lt;/a&gt;&lt;/dd&gt;
+    &lt;/dl&gt;
+  &lt;/section&gt;
+  &lt;p&gt;&lt;a href=&quot;#&quot;&gt;Back to top&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_03/t03_profile.png' alt='Profile page'><p class='cap'>Profile page</p></figure></div></section><section class='card'><div class='card-head'>Task 04 — Every link type</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · all-links.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;All Link Types — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Contact Links&lt;/h1&gt;
+  &lt;dl&gt;
+    &lt;dt&gt;Email&lt;/dt&gt;&lt;dd&gt;&lt;a href=&quot;mailto:laiba.butt@example.com&quot;&gt;laiba.butt@example.com&lt;/a&gt;&lt;/dd&gt;
+    &lt;dt&gt;Telephone&lt;/dt&gt;&lt;dd&gt;&lt;a href=&quot;tel:+923001112233&quot;&gt;+92-300-1112233&lt;/a&gt;&lt;/dd&gt;
+    &lt;dt&gt;Absolute (new tab)&lt;/dt&gt;&lt;dd&gt;&lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;&lt;/dd&gt;
+    &lt;dt&gt;Relative&lt;/dt&gt;&lt;dd&gt;&lt;a href=&quot;../Task_05/hobbies.html&quot;&gt;hobbies.html&lt;/a&gt;&lt;/dd&gt;
+  &lt;/dl&gt;
+  &lt;p&gt;&lt;a href=&quot;#&quot;&gt;Back to top&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_03/t04_links.png' alt='mailto, tel, absolute, relative'><p class='cap'>mailto, tel, absolute, relative</p></figure></div></section><section class='card'><div class='card-head'>Task 05 — hobbies.html</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · hobbies.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Hobbies — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;&lt;a href=&quot;index.html&quot;&gt;← Profile&lt;/a&gt;&lt;/p&gt;
+  &lt;h1&gt;Hobbies&lt;/h1&gt;
+  &lt;h2&gt;Sketching UI ideas&lt;/h2&gt;
+  &lt;p&gt;I sketch layout ideas before coding them.&lt;/p&gt;
+  &lt;img src=&quot;images/hobby1.jpg&quot; alt=&quot;Design hobby&quot; width=&quot;320&quot; height=&quot;200&quot;&gt;
+  &lt;h2&gt;Reading&lt;/h2&gt;
+  &lt;p&gt;Short articles about accessibility and HTML.&lt;/p&gt;
+  &lt;img src=&quot;images/hobby2.jpg&quot; alt=&quot;Reading hobby&quot; width=&quot;320&quot; height=&quot;200&quot;&gt;
+  &lt;blockquote&gt;“Make it work, make it right, make it fast.”&lt;/blockquote&gt;
+  &lt;p&gt;&lt;a href=&quot;index.html&quot;&gt;Back to index.html&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_03/t03_hobbies.png' alt='Hobbies page'><p class='cap'>Hobbies page</p></figure></div></section>
+<h2>Critical Thinking Questions</h2>
+<dl class="qa">
+  <dt>Q1. Heading levels</dt>
+  <dd>One &lt;h1&gt; for the page title; nest without skipping levels. Size belongs to CSS.</dd>
+  <dt>Q2. Relative vs absolute links</dt>
+  <dd>Absolute include the full URL; relative paths are from the current file.</dd>
+  <dt>Q3. Why alt text?</dt>
+  <dd>Accessibility for screen readers and fallback when images fail.</dd>
+  <dt>Q4. Description lists</dt>
+  <dd>&lt;dl&gt;/&lt;dt&gt;/&lt;dd&gt; pair terms with descriptions (good for contacts).</dd>
+</dl>
+<h2>Conclusion</h2>
+<div class="conclusion">I built course and profile pages with formatting tags, nested lists, images, and working navigation to hobbies.</div>
+</body></html>

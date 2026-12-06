@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  margin: 0;
+  padding: 0 1.25rem 2rem;
+  background: #f3f4f6;
+}
+
+nav {
+  background: #1e3a8a;
+  padding: 0.75rem 1rem;
+  margin: 0 -1.25rem 1rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 0.75rem;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: #fde68a;
+}
+
+nav a:visited {
+  color: #c7d2fe;
+}
+
+h1 {
+  background-color: #1e3a8a;
+  color: white;
+  padding: 20px;
+  margin: 0 -1.25rem 1rem;
+  font-weight: 600;
+}
+
+.profile-card,
+figure {
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+#about {
+  border-left: 4px solid #1e3a8a;
+  padding-left: 1rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+ul, ol {
+  background: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: 6px;
+}
+
+figcaption {
+  font-style: italic;
+  color: #64748b;
+}
+
+blockquote {
+  border-left: 4px solid #f97316;
+  background: #fff7ed;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}

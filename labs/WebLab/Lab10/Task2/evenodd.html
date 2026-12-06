@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 10 Task 2 — Even/Odd &amp; Table | Abdullah Imran</title>
+  <style>
+    body { font-family:Arial,sans-serif; background:#f8fafc; padding:1.5rem; }
+    .card { max-width:420px; margin:0 auto; background:#fff; padding:1.25rem; border-radius:12px; border:1px solid #e2e8f0; }
+    h1 { color:#1e3a8a; font-size:1.2rem; }
+    input, button { padding:.5rem; margin:.35rem 0; font-size:1rem; }
+    button { background:#1e3a8a; color:#fff; border:0; border-radius:6px; padding:.55rem 1rem; cursor:pointer; }
+    #parity { font-weight:700; margin:.5rem 0; }
+    #table { background:#0f172a; color:#86efac; padding:.75rem; border-radius:8px; font:13px/1.45 ui-monospace,Menlo,monospace; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Even / Odd + Multiplication Table</h1>
+    <p>Abdullah Imran · 398</p>
+    <input type="number" id="n" placeholder="Enter a number" value="7">
+    <button onclick="show()">Show</button>
+    <p id="parity"></p>
+    <pre id="table"></pre>
+  </div>
+  <script>
+    function show() {
+      const n = Number(document.getElementById('n').value);
+      const parity = document.getElementById('parity');
+      const table = document.getElementById('table');
+      if (Number.isNaN(n)) { parity.textContent = 'Enter a valid number.'; return; }
+      parity.textContent = (n % 2 === 0) ? n + ' is EVEN' : n + ' is ODD';
+      let lines = `Table printed for ${n}\n`;
+      for (let i = 1; i <= 10; i++) {
+        lines += `${n} x ${i} = ${n * i}\n`;
+        console.log(`${n} x ${i} = ${n * i}`);
+      }
+      table.textContent = lines;
+    }
+  </script>
+</body>
+</html>

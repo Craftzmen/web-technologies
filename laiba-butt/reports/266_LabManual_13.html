@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>266 Lab Manual 13</title><style>
+@page { size: A4; margin: 14mm 12mm; }
+body { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #134e4a; margin: 0; }
+.band { background: #0f766e; color: #ecfdf5; padding: 14px 18px; margin: -2mm -2mm 18px -2mm; }
+.band h1 { margin: 0; font-size: 16pt; color: #fff; border: 0; padding: 0; }
+.band .sub { opacity: .9; font-size: 10pt; margin-top: 4px; }
+.student { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.student strong { color: #0f766e; }
+h2 { font-size: 13pt; color: #0f766e; border-left: 5px solid #0f766e; padding-left: 10px; margin: 1.3rem 0 .7rem; }
+.card { background: #fff; border: 1px solid #99f6e4; border-radius: 12px; margin: .9rem 0 1.1rem; overflow: hidden; page-break-inside: avoid; }
+.card-head { background: #ccfbf1; color: #0f766e; font-weight: 700; padding: 8px 12px; font-size: 11pt; }
+.card-body { padding: 10px 12px 12px; }
+.label { display: inline-block; background: #0f766e; color: #fff; font-size: 8pt; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin: 8px 0 4px; }
+.src-wrap { border: 1px solid #134e4a; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+.src-bar { background: #134e4a; color: #99f6e4; font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; padding: 5px 10px; }
+.src-wrap pre { margin: 0; background: #042f2e; color: #ecfdf5; padding: 10px; font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot { border: 1px solid #99f6e4; border-radius: 10px; overflow: hidden; margin: 8px 0; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot .cap { background: #0f766e; color: #ecfdf5; font-size: 8.5pt; padding: 5px 10px; margin: 0; }
+dl.qa { margin: .4rem 0 1rem; }
+dl.qa dt { font-weight: 700; color: #0f766e; margin-top: .65rem; }
+dl.qa dd { margin: .2rem 0 0; color: #334155; }
+.conclusion { background: #f0fdfa; border-left: 5px solid #f59e0b; padding: 10px 12px; border-radius: 0 8px 8px 0; }
+</style></head><body>
+<div class="band"><h1>Laboratory Manual 13</h1>
+<div class="sub">Lahore Garrison University · Department of Computer Science · CDE6501</div>
+<div class="sub">Form Validation, Regular Expressions and Browser Storage</div></div>
+<div class="student">
+<div><strong>Name</strong><br>Laiba Butt</div>
+<div><strong>Roll No.</strong><br>266</div>
+<div><strong>Section</strong><br>A</div>
+<div><strong>Instructor</strong><br>Areeb-ur-Rehman</div>
+</div><h2>Laboratory Tasks</h2><section class='card'><div class='card-head'>Task 01 — Regex email/phone</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · check.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Regex Check — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;display:flex;justify-content:center;padding:2rem}
+form{background:#fff;padding:1.2rem;border-radius:14px;width:min(360px,100%);border:1px solid #99f6e4}
+h1{color:#0f766e;font-size:1.15rem} label{display:block;margin-top:.55rem;font-weight:700}
+input{width:100%;padding:.45rem;box-sizing:border-box} input.bad{border:2px solid #dc2626} input.ok{border:2px solid #16a34a}
+.err{color:#dc2626;font-size:.8rem;display:block;min-height:1em} button{margin-top:1rem;width:100%;padding:.6rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#fine{color:#0f766e;font-weight:700;margin-top:.7rem}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;form id=&quot;f&quot; novalidate&gt;&lt;h1&gt;Email / Phone&lt;/h1&gt;&lt;p&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;label&gt;Email&lt;/label&gt;&lt;input id=&quot;email&quot;&gt;&lt;small class=&quot;err&quot; id=&quot;emailE&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Phone&lt;/label&gt;&lt;input id=&quot;phone&quot; placeholder=&quot;03XXXXXXXXX&quot;&gt;&lt;small class=&quot;err&quot; id=&quot;phoneE&quot;&gt;&lt;/small&gt;
+&lt;button&gt;Check&lt;/button&gt;&lt;p id=&quot;fine&quot;&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;script&gt;
+const er=/^[^\s@]+@[^\s@]+\.[^\s@]+$/, pr=/^03[0-9]{9}$/;
+function fail(id,msg){document.getElementById(id+&#x27;E&#x27;).textContent=msg; document.getElementById(id).className=&#x27;bad&#x27;;}
+function pass(id){document.getElementById(id+&#x27;E&#x27;).textContent=&#x27;&#x27;; document.getElementById(id).className=&#x27;ok&#x27;;}
+document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{e.preventDefault(); let v=true; document.getElementById(&#x27;fine&#x27;).textContent=&#x27;&#x27;;
+const email=document.getElementById(&#x27;email&#x27;).value.trim(), phone=document.getElementById(&#x27;phone&#x27;).value.trim();
+if(!er.test(email)){fail(&#x27;email&#x27;,&#x27;Enter a valid email&#x27;); v=false;} else pass(&#x27;email&#x27;);
+if(!pr.test(phone)){fail(&#x27;phone&#x27;,&#x27;Must match 03XXXXXXXXX&#x27;); v=false;} else pass(&#x27;phone&#x27;);
+if(v) document.getElementById(&#x27;fine&#x27;).textContent=&#x27;Both look good ✓&#x27;;});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_13/t1.png' alt='Valid email &amp; phone'><p class='cap'>Valid email &amp; phone</p></figure></div></section><section class='card'><div class='card-head'>Task 02 — Memo pad (localStorage)</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · memo.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Memos — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;padding:1.4rem}
+.box{max-width:460px;margin:0 auto;background:#fff;border:1px solid #99f6e4;border-radius:14px;padding:1.2rem}
+h1{color:#0f766e;font-size:1.15rem} input{width:68%;padding:.45rem} button{padding:.45rem .7rem;margin-left:.3rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#wipe{background:#dc2626} #dump{margin-top:1rem;background:#042f2e;color:#5eead4;padding:.7rem;border-radius:8px;font:12px monospace;white-space:pre-wrap}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;div class=&quot;box&quot;&gt;&lt;h1&gt;Memo pad (localStorage)&lt;/h1&gt;&lt;p&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;input id=&quot;n&quot; placeholder=&quot;Memo&quot;&gt;&lt;button id=&quot;add&quot;&gt;Save&lt;/button&gt;&lt;button id=&quot;wipe&quot;&gt;Clear&lt;/button&gt;
+&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;&lt;pre id=&quot;dump&quot;&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;script&gt;
+const K=&#x27;notes&#x27;;
+const load=()=&gt;JSON.parse(localStorage.getItem(K)||&#x27;[]&#x27;);
+const save=a=&gt;{localStorage.setItem(K,JSON.stringify(a)); draw();};
+function draw(){const a=load(); document.getElementById(&#x27;list&#x27;).innerHTML=a.map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join(&#x27;&#x27;); document.getElementById(&#x27;dump&#x27;).textContent=&#x27;Local Storage\nKey: notes\nValue: &#x27;+JSON.stringify(a);}
+document.getElementById(&#x27;add&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{const t=document.getElementById(&#x27;n&#x27;).value.trim(); if(!t)return; const a=load(); a.push(t); save(a); document.getElementById(&#x27;n&#x27;).value=&#x27;&#x27;;});
+document.getElementById(&#x27;wipe&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{localStorage.removeItem(K); draw();});
+if(!localStorage.getItem(K)) save([&#x27;Revise regular expressions&#x27;,&#x27;Submit Lab 13 on GCR&#x27;]); else draw();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_13/t2.png' alt='Notes + JSON dump'><p class='cap'>Notes + JSON dump</p></figure></div></section><h2>Conceptual Student Tasks</h2><section class='card'><div class='card-head'>Task 03 — Signup validation</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · signup.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Signup — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;padding:1rem}
+form{max-width:420px;margin:0 auto;background:#fff;padding:1.2rem;border-radius:14px;border:1px solid #99f6e4}
+h1{color:#0f766e;font-size:1.15rem} label{display:block;margin-top:.5rem;font-weight:700;color:#0f766e}
+input,select{width:100%;padding:.4rem;box-sizing:border-box} input.bad{border:2px solid #dc2626} input.ok{border:2px solid #16a34a}
+.err{color:#dc2626;font-size:.78rem;display:block;min-height:1em} #meter{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-top:.3rem} #bar{height:100%;width:0}
+button{margin-top:1rem;width:100%;padding:.6rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer} #msg{color:#0f766e;font-weight:700;margin-top:.6rem}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;form id=&quot;reg&quot; novalidate&gt;&lt;h1&gt;Sign up · Laiba Butt&lt;/h1&gt;
+&lt;label&gt;Full name&lt;/label&gt;&lt;input id=&quot;fullname&quot;&gt;&lt;small class=&quot;err&quot; id=&quot;fullnameE&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Email&lt;/label&gt;&lt;input id=&quot;email&quot;&gt;&lt;small class=&quot;err&quot; id=&quot;emailE&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Phone&lt;/label&gt;&lt;input id=&quot;phone&quot;&gt;&lt;small class=&quot;err&quot; id=&quot;phoneE&quot;&gt;&lt;/small&gt;
+&lt;label&gt;CNIC&lt;/label&gt;&lt;input id=&quot;cnic&quot;&gt;&lt;small class=&quot;err&quot; id=&quot;cnicE&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Password&lt;/label&gt;&lt;input id=&quot;password&quot; type=&quot;password&quot;&gt;&lt;div id=&quot;meter&quot;&gt;&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;small id=&quot;st&quot;&gt;&lt;/small&gt;&lt;small class=&quot;err&quot; id=&quot;passwordE&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Confirm&lt;/label&gt;&lt;input id=&quot;confirm&quot; type=&quot;password&quot;&gt;&lt;small class=&quot;err&quot; id=&quot;confirmE&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Program&lt;/label&gt;&lt;select id=&quot;program&quot;&gt;&lt;option value=&quot;&quot;&gt;--&lt;/option&gt;&lt;option&gt;BSCS&lt;/option&gt;&lt;option&gt;BSSE&lt;/option&gt;&lt;option&gt;BSIT&lt;/option&gt;&lt;/select&gt;&lt;small class=&quot;err&quot; id=&quot;programE&quot;&gt;&lt;/small&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;g&quot; value=&quot;F&quot;&gt; Female&lt;/label&gt; &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;g&quot; value=&quot;M&quot;&gt; Male&lt;/label&gt;&lt;small class=&quot;err&quot; id=&quot;gE&quot;&gt;&lt;/small&gt;
+&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;terms&quot;&gt; Agree&lt;/label&gt;&lt;small class=&quot;err&quot; id=&quot;termsE&quot;&gt;&lt;/small&gt;
+&lt;button&gt;Create account&lt;/button&gt;&lt;p id=&quot;msg&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;../Task_05/signin.html&quot;&gt;Sign in&lt;/a&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;script src=&quot;../Task_04/store.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+const re={name:/^[A-Za-z ]{3,40}$/,email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,phone:/^03[0-9]{9}$/,cnic:/^[0-9]{5}-[0-9]{7}-[0-9]$/,pass:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/};
+function bad(id,m){document.getElementById(id+&#x27;E&#x27;).textContent=m; const el=document.getElementById(id); if(el){el.className=&#x27;bad&#x27;;}}
+function good(id){document.getElementById(id+&#x27;E&#x27;).textContent=&#x27;&#x27;; const el=document.getElementById(id); if(el){el.className=&#x27;ok&#x27;;}}
+function meter(p){let s=0; if(p.length&gt;=8)s++; if(/[A-Z]/.test(p))s++; if(/[a-z]/.test(p))s++; if(/\d/.test(p))s++; if(/[^A-Za-z0-9]/.test(p))s++;
+ const lab=[&#x27;&#x27;,&#x27;Weak&#x27;,&#x27;Weak&#x27;,&#x27;Medium&#x27;,&#x27;Strong&#x27;,&#x27;Strong&#x27;], col=[&#x27;&#x27;,&#x27;#dc2626&#x27;,&#x27;#dc2626&#x27;,&#x27;#f59e0b&#x27;,&#x27;#16a34a&#x27;,&#x27;#16a34a&#x27;];
+ document.getElementById(&#x27;bar&#x27;).style.width=(s*20)+&#x27;%&#x27;; document.getElementById(&#x27;bar&#x27;).style.background=col[s]||&#x27;#dc2626&#x27;; document.getElementById(&#x27;st&#x27;).textContent=lab[s]||&#x27;&#x27;;}
+document.getElementById(&#x27;password&#x27;).addEventListener(&#x27;input&#x27;,e=&gt;meter(e.target.value));
+function check(id){
+ const v=document.getElementById(id).value.trim();
+ if(id===&#x27;fullname&#x27;) return re.name.test(v)?(good(id),true):(bad(id,&#x27;3-40 letters/spaces&#x27;),false);
+ if(id===&#x27;email&#x27;){ if(!re.email.test(v)){bad(id,&#x27;Invalid email&#x27;);return false;} if(getUsers().some(u=&gt;u.email===v)){bad(id,&#x27;Email taken&#x27;);return false;} good(id); return true; }
+ if(id===&#x27;phone&#x27;) return re.phone.test(v)?(good(id),true):(bad(id,&#x27;03XXXXXXXXX&#x27;),false);
+ if(id===&#x27;cnic&#x27;) return re.cnic.test(v)?(good(id),true):(bad(id,&#x27;#####-#######-#&#x27;),false);
+ if(id===&#x27;password&#x27;) return re.pass.test(v)?(good(id),true):(bad(id,&#x27;Strong password needed&#x27;),false);
+ if(id===&#x27;confirm&#x27;) return v===document.getElementById(&#x27;password&#x27;).value?(good(id),true):(bad(id,&#x27;Must match&#x27;),false);
+}
+document.getElementById(&#x27;reg&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{
+ e.preventDefault(); let ok=true; [&#x27;fullname&#x27;,&#x27;email&#x27;,&#x27;phone&#x27;,&#x27;cnic&#x27;,&#x27;password&#x27;,&#x27;confirm&#x27;].forEach(id=&gt;{if(!check(id))ok=false;});
+ if(!document.getElementById(&#x27;program&#x27;).value){document.getElementById(&#x27;programE&#x27;).textContent=&#x27;Pick a program&#x27;; ok=false;} else document.getElementById(&#x27;programE&#x27;).textContent=&#x27;&#x27;;
+ if(!document.querySelector(&#x27;input[name=g]:checked&#x27;)){document.getElementById(&#x27;gE&#x27;).textContent=&#x27;Pick gender&#x27;; ok=false;} else document.getElementById(&#x27;gE&#x27;).textContent=&#x27;&#x27;;
+ if(!document.getElementById(&#x27;terms&#x27;).checked){document.getElementById(&#x27;termsE&#x27;).textContent=&#x27;Accept terms&#x27;; ok=false;} else document.getElementById(&#x27;termsE&#x27;).textContent=&#x27;&#x27;;
+ if(!ok) return;
+ const user={fullname:fullname.value.trim(),email:email.value.trim(),phone:phone.value.trim(),cnic:cnic.value.trim(),password:password.value,program:program.value,gender:document.querySelector(&#x27;input[name=g]:checked&#x27;).value};
+ const users=getUsers(); users.push(user); setUsers(users);
+ document.getElementById(&#x27;msg&#x27;).textContent=&#x27;Saved! Opening sign-in…&#x27;; setTimeout(()=&gt;location.href=&#x27;../Task_05/signin.html&#x27;,2000);
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_13/t3.png' alt='Registration with strength meter'><p class='cap'>Registration with strength meter</p></figure></div></section><section class='card'><div class='card-head'>Task 04 — users in localStorage</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · store.js</div><pre>function getUsers(){return JSON.parse(localStorage.getItem(&#x27;users&#x27;)||&#x27;[]&#x27;);}
+function setUsers(u){localStorage.setItem(&#x27;users&#x27;,JSON.stringify(u));}
+</pre></div><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · users.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Users Storage — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;background:#042f2e;color:#ccfbf1;padding:1.3rem} pre{background:#022c22;padding:1rem;border-radius:8px;white-space:pre-wrap}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;users in localStorage&lt;/h1&gt;&lt;p&gt;Laiba Butt · 266&lt;/p&gt;&lt;pre id=&quot;o&quot;&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;a style=&quot;color:#5eead4&quot; href=&quot;../Task_03/signup.html&quot;&gt;Signup&lt;/a&gt; · &lt;a style=&quot;color:#5eead4&quot; href=&quot;../Task_05/signin.html&quot;&gt;Sign in&lt;/a&gt;&lt;/p&gt;
+&lt;script src=&quot;store.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;if(!getUsers().length) setUsers([{fullname:&#x27;Laiba Butt&#x27;,email:&#x27;laiba@example.com&#x27;,phone:&#x27;03009876543&#x27;,cnic:&#x27;35202-7654321-1&#x27;,password:&#x27;Laiba@1234&#x27;,program:&#x27;BSCS&#x27;,gender:&#x27;F&#x27;}]);
+document.getElementById(&#x27;o&#x27;).textContent=&#x27;Key: users\n&#x27;+JSON.stringify(getUsers(),null,2);&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_13/t4.png' alt='Stored users JSON'><p class='cap'>Stored users JSON</p></figure></div></section><section class='card'><div class='card-head'>Task 05 — Sign in + home</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · signin.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Sign in — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;display:flex;justify-content:center;padding:2rem}
+form{background:#fff;padding:1.2rem;border-radius:14px;width:min(340px,100%);border:1px solid #99f6e4}
+h1{color:#0f766e} input{width:100%;padding:.45rem;box-sizing:border-box;margin:.3rem 0}
+button{width:100%;padding:.55rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;margin-top:.4rem}
+.err{color:#dc2626;font-weight:700}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;form id=&quot;f&quot;&gt;&lt;h1&gt;Sign in&lt;/h1&gt;&lt;p&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;input id=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;&lt;input id=&quot;password&quot; type=&quot;password&quot; placeholder=&quot;Password&quot;&gt;
+&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;show&quot;&gt; Show password&lt;/label&gt;
+&lt;button&gt;Enter&lt;/button&gt;&lt;p class=&quot;err&quot; id=&quot;err&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;../Task_03/signup.html&quot;&gt;Create account&lt;/a&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;script src=&quot;../Task_04/store.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+document.getElementById(&#x27;show&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;document.getElementById(&#x27;password&#x27;).type=e.target.checked?&#x27;text&#x27;:&#x27;password&#x27;);
+document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{e.preventDefault();
+ const emailV=document.getElementById(&#x27;email&#x27;).value.trim(), pass=document.getElementById(&#x27;password&#x27;).value;
+ const user=getUsers().find(u=&gt;u.email===emailV &amp;&amp; u.password===pass);
+ if(!user){document.getElementById(&#x27;err&#x27;).textContent=&#x27;Invalid email or password&#x27;; return;}
+ sessionStorage.setItem(&#x27;currentUser&#x27;, JSON.stringify({email:user.email,fullname:user.fullname,program:user.program,phone:user.phone}));
+ location.href=&#x27;home.html&#x27;;
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · home.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Home — Laiba Butt&lt;/title&gt;
+&lt;style&gt;:root{--bg:#f0fdfa;--fg:#134e4a;--card:#fff;--acc:#0f766e} body.night{--bg:#042f2e;--fg:#ccfbf1;--card:#134e4a;--acc:#5eead4}
+body{font-family:Calibri,Arial,sans-serif;background:var(--bg);color:var(--fg);padding:1.2rem}
+.card{background:var(--card);max-width:700px;margin:0 auto;padding:1.2rem;border-radius:14px}
+button{margin:.2rem .3rem .2rem 0;padding:.45rem .8rem;background:var(--acc);color:#042f2e;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:1rem} th,td{border:1px solid #99f6e4;padding:7px;text-align:left} th{background:var(--acc);color:#fff}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;div class=&quot;card&quot;&gt;&lt;h1 id=&quot;hi&quot;&gt;Home&lt;/h1&gt;&lt;p id=&quot;info&quot;&gt;&lt;/p&gt;
+&lt;button id=&quot;theme&quot;&gt;Dark mode&lt;/button&gt;&lt;button id=&quot;out&quot;&gt;Logout&lt;/button&gt;&lt;button id=&quot;del&quot; style=&quot;background:#dc2626;color:#fff&quot;&gt;Delete account&lt;/button&gt;
+&lt;h2&gt;Users&lt;/h2&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Program&lt;/th&gt;&lt;th&gt;Phone&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;tb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;script src=&quot;../Task_04/store.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+const cur=JSON.parse(sessionStorage.getItem(&#x27;currentUser&#x27;)||&#x27;null&#x27;); if(!cur) location.href=&#x27;signin.html&#x27;;
+document.getElementById(&#x27;hi&#x27;).textContent=`Hello, ${cur.fullname}`;
+document.getElementById(&#x27;info&#x27;).textContent=`${cur.email} · ${cur.program} · ${cur.phone}`;
+function draw(){document.getElementById(&#x27;tb&#x27;).innerHTML=getUsers().map(u=&gt;`&lt;tr&gt;&lt;td&gt;${u.fullname}&lt;/td&gt;&lt;td&gt;${u.email}&lt;/td&gt;&lt;td&gt;${u.program}&lt;/td&gt;&lt;td&gt;${u.phone}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);}
+draw(); if(localStorage.getItem(&#x27;theme&#x27;)===&#x27;dark&#x27;) document.body.classList.add(&#x27;night&#x27;);
+document.getElementById(&#x27;theme&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{document.body.classList.toggle(&#x27;night&#x27;); localStorage.setItem(&#x27;theme&#x27;, document.body.classList.contains(&#x27;night&#x27;)?&#x27;dark&#x27;:&#x27;light&#x27;);});
+document.getElementById(&#x27;out&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{sessionStorage.removeItem(&#x27;currentUser&#x27;); location.href=&#x27;signin.html&#x27;;});
+document.getElementById(&#x27;del&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{setUsers(getUsers().filter(u=&gt;u.email!==cur.email)); sessionStorage.removeItem(&#x27;currentUser&#x27;); alert(&#x27;Deleted&#x27;); location.href=&#x27;../Task_03/signup.html&#x27;;});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_13/t5_login.png' alt='Sign in'><p class='cap'>Sign in</p></figure><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_13/t5_home.png' alt='Home after sessionStorage'><p class='cap'>Home after sessionStorage</p></figure></div></section><section class='card'><div class='card-head'>Task 06 — Preferences</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · README.txt</div><pre>Task 6 preferences live on Task_05/home.html (theme + delete). Laiba Butt · 266
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_13/t6.png' alt='Dark theme preference'><p class='cap'>Dark theme preference</p></figure></div></section>
+<h2>Critical Thinking Questions</h2>
+<dl class="qa">
+<dt>Q1. localStorage vs sessionStorage vs cookies</dt>
+<dd>localStorage persists for the origin; sessionStorage lasts for the tab; cookies are small and travel with HTTP requests.</dd>
+<dt>Q2. Why JSON.stringify before storing?</dt>
+<dd>Storage APIs only keep strings — stringify objects/arrays, then parse when reading.</dd>
+<dt>Q3. Why isn’t client-side validation enough?</dt>
+<dd>It can be bypassed; the server must validate again to protect data.</dd>
+<dt>Q4. Explain /^03[0-9]{9}$/</dt>
+<dd>Whole-string match for a Pakistani mobile: starts with 03 then exactly nine more digits.</dd>
+</dl>
+<h2>Conclusion</h2>
+<div class="conclusion">I validated forms with regex, persisted memos and users in localStorage, signed in with sessionStorage, and remembered a theme preference.</div>
+</body></html>

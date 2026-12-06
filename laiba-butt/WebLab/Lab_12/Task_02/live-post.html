@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Post — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;padding:1.4rem}
+.box{max-width:460px;margin:0 auto;background:#fff;border:1px solid #99f6e4;border-radius:14px;padding:1.2rem}
+h1{color:#0f766e;font-size:1.2rem} textarea{width:100%;min-height:85px;box-sizing:border-box;padding:.5rem}
+button{margin-top:.5rem;padding:.55rem 1rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}</style></head>
+<body><div class="box"><h1>Character counter + posts</h1><p>Laiba Butt · 266</p>
+<form id="f"><textarea id="t" maxlength="180"></textarea><p>Count: <b id="c">0</b></p><button>Post</button></form>
+<ul id="list"></ul></div>
+<script>
+const t=document.getElementById('t'), c=document.getElementById('c'), list=document.getElementById('list');
+t.addEventListener('input',()=>c.textContent=t.value.length);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const v=t.value.trim(); if(!v)return; const li=document.createElement('li'); li.textContent=v; list.appendChild(li); t.value=''; c.textContent='0';});
+</script></body></html>

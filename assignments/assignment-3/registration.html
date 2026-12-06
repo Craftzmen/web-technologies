@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Trail | Booking request</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+        <div class="bar">
+            <h1 class="brand"><a href="index.html">Horizon Trail</a></h1>
+            <nav aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="planner.html">Planner</a>
+                <a href="registration.html" aria-current="page">Booking request</a>
+            </nav>
+        </div>
+    </header>
+    <main id="content">
+        <section class="page-intro">
+            <h2>Booking request</h2>
+            <p class="lede">Tell the desk who is travelling. This form does not create an account. Use sample details.</p>
+        </section>
+        <form id="request-form" novalidate>
+            <div class="field">
+                <label for="fullname">Full name</label>
+                <input id="fullname" name="fullname" type="text" autocomplete="name">
+                <small class="error" id="fullname-error"></small>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email">
+                <small class="error" id="email-error"></small>
+            </div>
+            <div class="field">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" inputmode="numeric" min="16" max="65">
+                <small class="error" id="age-error"></small>
+            </div>
+            <div class="field">
+                <label for="preferred-date">Preferred date</label>
+                <input id="preferred-date" name="preferred-date" type="date">
+                <small class="error" id="preferred-date-error"></small>
+            </div>
+            <div class="field">
+                <label for="destination">Destination focus</label>
+                <select id="destination" name="destination">
+                    <option value="">Select a focus</option>
+                    <option>Domestic north</option>
+                    <option>Regional city break</option>
+                    <option>Long-haul</option>
+                </select>
+                <small class="error" id="destination-error"></small>
+            </div>
+            <fieldset>
+                <legend>Travel style</legend>
+                <label class="radio"><input type="radio" name="style" value="Guided group"> Guided group</label>
+                <label class="radio"><input type="radio" name="style" value="Independent"> Independent</label>
+                <small class="error" id="style-error"></small>
+            </fieldset>
+            <fieldset>
+                <legend>Add-ons (choose at least one)</legend>
+                <label class="check"><input type="checkbox" name="addon" value="Airport transfer"> Airport transfer</label>
+                <label class="check"><input type="checkbox" name="addon" value="Travel insurance"> Travel insurance</label>
+                <label class="check"><input type="checkbox" name="addon" value="Guided walk"> Guided walk</label>
+                <small class="error" id="addon-error"></small>
+            </fieldset>
+            <div class="field">
+                <label for="comments">Comments</label>
+                <textarea id="comments" name="comments" rows="4" maxlength="200"></textarea>
+                <p class="count" id="comment-count">0 / 200</p>
+                <small class="error" id="comments-error"></small>
+            </div>
+            <div class="form-actions">
+                <button type="submit">Submit request</button>
+                <button type="reset" class="ghost">Reset</button>
+            </div>
+        </form>
+        <section id="summary" class="summary" hidden>
+            <h2>Request summary</h2>
+            <div id="summary-body"></div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>Abdullah Imran · Roll 398 · Section A · Dummy booking form</p>
+    </footer>
+    <script src="registration.js"></script>
+</body>
+</html>

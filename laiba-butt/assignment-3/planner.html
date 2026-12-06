@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northline Academy | Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <h1 class="brand"><a href="index.html">Northline Academy</a></h1>
+            <nav aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="planner.html" aria-current="page">Course planner</a>
+                <a href="registration.html">Registration</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="intro">
+            <h2>Course planner</h2>
+            <p>Filter the timetable, add places, and read the fee. The selection stays put when you search.</p>
+        </section>
+        <div class="split">
+            <section>
+                <h2>Courses</h2>
+                <form id="filters" class="tools" role="search">
+                    <div>
+                        <label for="search">Search by name</label>
+                        <input id="search" type="search" placeholder="python or writing">
+                    </div>
+                    <div>
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="all">All categories</option>
+                        </select>
+                    </div>
+                    <button type="button" id="reset-filters" class="plain">Show every course</button>
+                </form>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Fee</th>
+                                <th>Places</th>
+                                <th>Add</th>
+                            </tr>
+                        </thead>
+                        <tbody id="catalogue"></tbody>
+                    </table>
+                </div>
+                <p id="empty-note" class="muted" hidden>Nothing matches. Clear the search to see every course.</p>
+            </section>
+            <aside class="side">
+                <h2>Your selection</h2>
+                <div id="plan"></div>
+                <button type="button" id="clear-plan" class="warn">Clear selection</button>
+                <h2>Quotation</h2>
+                <p class="line"><span>Distinct courses</span><span id="distinct-count">0</span></p>
+                <p class="line"><span>Subtotal</span><span id="subtotal">PKR 0.00</span></p>
+                <p class="line"><span>Discount</span><span id="discount">PKR 0.00</span></p>
+                <p class="line"><span>Service charge</span><span id="service">PKR 0.00</span></p>
+                <p class="line"><span>Materials fee</span><span id="materials">PKR 0.00</span></p>
+                <p class="line final"><span>Final total</span><span id="total">PKR 0.00</span></p>
+                <p id="rule-note" class="muted"></p>
+                <h2>Budget</h2>
+                <label for="budget">Amount you can spend</label>
+                <input id="budget" type="text" inputmode="decimal" placeholder="0 is allowed">
+                <p id="budget-result" class="status"></p>
+                <p id="status" class="status" role="status"></p>
+            </aside>
+        </div>
+    </main>
+    <footer>
+        <p>Laiba Butt · Roll 266 · Section A · Fees are calculated in the browser only.</p>
+    </footer>
+    <script src="data.js"></script>
+    <script src="planner.js"></script>
+</body>
+</html>

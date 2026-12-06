@@ -1,0 +1,7 @@
+{
+  "name": "lab14-t3-laiba",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

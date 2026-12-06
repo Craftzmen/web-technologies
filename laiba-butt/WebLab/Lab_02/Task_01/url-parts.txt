@@ -1,0 +1,8 @@
+URL: https://www.lgu.edu.pk:443/admissions/programs.html?dept=cs&year=2026#fees
+
+Scheme   : https
+Host     : www.lgu.edu.pk
+Port     : 443
+Path     : /admissions/programs.html
+Query    : ?dept=cs&year=2026
+Fragment : #fees

@@ -1,0 +1,10 @@
+body { font-family: Calibri, Arial, sans-serif; margin: 1.5rem; max-width: 640px; }
+nav { display: flex; background: #0f766e; }
+nav a { flex: 1; text-align: center; color: #fff; text-decoration: none; padding: 0.7rem; }
+nav a:hover { background: #f59e0b; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #99f6e4; padding: 8px; }
+tr:nth-child(even) { background: #ccfbf1; }
+input[type="text"] { border: 2px solid #0f766e; padding: 0.45rem; width: 100%; max-width: 300px; }
+.text { color: #16a34a; }
+#demo { color: blue; font-weight: 700; }

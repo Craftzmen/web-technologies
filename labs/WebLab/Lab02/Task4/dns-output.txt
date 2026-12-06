@@ -1,0 +1,50 @@
+=== nslookup www.lgu.edu.pk ===
+Server:		8.8.8.8
+Address:	8.8.8.8#53
+
+Non-authoritative answer:
+Name:	www.lgu.edu.pk
+Address: 104.21.32.73
+Name:	www.lgu.edu.pk
+Address: 172.67.184.100
+
+
+=== nslookup www.google.com ===
+Server:		8.8.8.8
+Address:	8.8.8.8#53
+
+Non-authoritative answer:
+Name:	www.google.com
+Address: 142.251.153.119
+Name:	www.google.com
+Address: 142.251.154.119
+Name:	www.google.com
+Address: 142.251.156.119
+Name:	www.google.com
+Address: 142.251.151.119
+Name:	www.google.com
+Address: 142.251.152.119
+Name:	www.google.com
+Address: 142.251.150.119
+Name:	www.google.com
+Address: 142.251.155.119
+Name:	www.google.com
+Address: 142.251.157.119
+
+=== ping www.google.com ===
+PING www.google.com (142.251.153.119): 56 data bytes
+64 bytes from 142.251.153.119: icmp_seq=0 ttl=115 time=39.781 ms
+64 bytes from 142.251.153.119: icmp_seq=1 ttl=115 time=50.805 ms
+
+--- www.google.com ping statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 39.781/45.293/50.805/5.512 ms
+
+=== ping www.lgu.edu.pk ===
+PING www.lgu.edu.pk (104.21.32.73): 56 data bytes
+Request timeout for icmp_seq 0
+64 bytes from 104.21.32.73: icmp_seq=1 ttl=52 time=152.592 ms
+
+--- www.lgu.edu.pk ping statistics ---
+2 packets transmitted, 1 packets received, 50.0% packet loss
+round-trip min/avg/max/stddev = 152.592/152.592/152.592/nan ms

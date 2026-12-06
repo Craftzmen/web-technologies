@@ -1,0 +1,7 @@
+Lab 09 Task 5 — Before / After comparison
+Width     | Before                              | After
+360px     | Horizontal scroll, fixed nav/table  | Single column, hamburger, table-wrap
+768px     | Cramped two columns                 | 2-col cards, horizontal nav
+1024px    | Acceptable but rigid                | Main+sidebar, 3-col cards, max-width
+1280px    | Fixed 1100px feel                   | Fluid container, no overflow
+Landscape | Nav/image overflow risk             | Layout adapts; media bars verified

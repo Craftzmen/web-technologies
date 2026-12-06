@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 13 Task 1 — Regex Validation | Abdullah Imran</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2ff;display:flex;justify-content:center;padding:2rem}
+form{background:#fff;padding:1.25rem;border-radius:12px;width:min(380px,100%);border:1px solid #c7d2fe}
+h1{color:#1e3a8a;font-size:1.15rem}
+label{display:block;margin-top:.6rem;font-weight:700}
+input{width:100%;padding:.5rem;box-sizing:border-box}
+input.invalid{border:2px solid #dc2626} input.valid{border:2px solid #16a34a}
+.error{color:#dc2626;font-size:.85rem;min-height:1.1em;display:block}
+button{margin-top:1rem;width:100%;padding:.6rem;background:#1e3a8a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#ok{color:#0f766e;font-weight:700;margin-top:.75rem}
+</style></head>
+<body>
+<form id="f" novalidate>
+<h1>Email &amp; Phone Check</h1><p>Abdullah Imran · 398</p>
+<label for="email">Email</label>
+<input id="email" name="email">
+<small class="error" id="emailErr"></small>
+<label for="phone">Phone (03XXXXXXXXX)</label>
+<input id="phone" name="phone">
+<small class="error" id="phoneErr"></small>
+<button>Validate</button>
+<p id="ok"></p>
+</form>
+<script>
+const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; const phoneRe=/^03[0-9]{9}$/;
+function show(id,msg){document.getElementById(id+'Err').textContent=msg; document.getElementById(id).classList.add('invalid'); document.getElementById(id).classList.remove('valid');}
+function clear(id){document.getElementById(id+'Err').textContent=''; document.getElementById(id).classList.remove('invalid'); document.getElementById(id).classList.add('valid');}
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault(); let valid=true; document.getElementById('ok').textContent='';
+  const email=document.getElementById('email').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  if(!emailRe.test(email)){show('email','Enter a valid email address'); valid=false;} else clear('email');
+  if(!phoneRe.test(phone)){show('phone','Phone must match 03XXXXXXXXX'); valid=false;} else clear('phone');
+  if(valid) document.getElementById('ok').textContent='Both fields are valid ✓';
+});
+</script></body></html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM Basics — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;padding:1.4rem;background:#f0fdfa;color:#134e4a}
+h1{color:#0f766e}.mark{background:#fde68a;padding:.15rem .35rem;border-radius:4px}.hide{display:none}
+button{margin:.2rem;padding:.5rem .85rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#panel{margin-top:1rem;padding:1rem;background:#fff;border:1px solid #99f6e4;border-radius:12px}</style></head>
+<body>
+<h1 id="heading">DOM Demo</h1>
+<p id="blurb">Laiba Butt · Roll 266</p>
+<button id="t1">Change text</button><button id="t2">Toggle highlight</button><button id="t3">Hide / Show</button>
+<div id="panel"><p id="line">This line reacts to the buttons.</p></div>
+<script>
+const h=document.querySelector('#heading'), line=document.querySelector('#line');
+document.getElementById('t1').addEventListener('click',()=>h.textContent='Heading changed via DOM');
+document.getElementById('t2').addEventListener('click',()=>h.classList.toggle('mark'));
+document.getElementById('t3').addEventListener('click',()=>line.classList.toggle('hide'));
+</script></body></html>

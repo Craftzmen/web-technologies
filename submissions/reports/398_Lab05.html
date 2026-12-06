@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>398 Lab 05 Report</title>
+<style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; overflow-x: auto; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+ul { margin-top: 0.3rem; }
+.answer { margin-bottom: 0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 5</h1>
+  <p>HTML Forms: Student Registration, Login and Feedback Forms</p>
+  <div class="meta">
+    <table>
+      <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+      <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+      <tr><td><strong>Section</strong></td><td>A</td></tr>
+      <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+    </table>
+  </div>
+</div>
+<h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: Newsletter Sign-up Form</h3><h4>signup.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Newsletter Sign-up&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Newsletter Sign-up&lt;/h1&gt;
+  &lt;form action=&quot;../Task6/thanks.html&quot; method=&quot;get&quot;&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;name&quot;&gt;Name:&lt;/label&gt;
+      &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+      &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+    &lt;/p&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Frequency&lt;/legend&gt;
+      &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;freq&quot; value=&quot;daily&quot;&gt; Daily&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;freq&quot; value=&quot;weekly&quot; checked&gt; Weekly&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;freq&quot; value=&quot;monthly&quot;&gt; Monthly&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Interests&lt;/legend&gt;
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;topics&quot; value=&quot;web&quot;&gt; Web&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;topics&quot; value=&quot;ai&quot;&gt; AI&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;topics&quot; value=&quot;security&quot;&gt; Security&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;city&quot;&gt;City:&lt;/label&gt;
+      &lt;select id=&quot;city&quot; name=&quot;city&quot;&gt;
+        &lt;option value=&quot;Lahore&quot;&gt;Lahore&lt;/option&gt;
+        &lt;option value=&quot;Karachi&quot;&gt;Karachi&lt;/option&gt;
+        &lt;option value=&quot;Islamabad&quot;&gt;Islamabad&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/p&gt;
+    &lt;button type=&quot;submit&quot;&gt;Subscribe&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab05/task1_signup.png' alt='signup.html form'><p class='cap'>signup.html form</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab05/task6_thanks_get.png' alt='Address bar after GET submit with name=value pairs'><p class='cap'>Address bar after GET submit with name=value pairs</p></figure></div><div class='task'><h3>TASK 2: Event Booking Form with HTML5 Validation</h3><h4>booking.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Event Booking Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Event Booking&lt;/h1&gt;
+  &lt;form action=&quot;../Task6/thanks.html&quot; method=&quot;get&quot;&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Booking Details&lt;/legend&gt;
+      &lt;p&gt;
+        &lt;label for=&quot;event-date&quot;&gt;Event date (future):&lt;/label&gt;
+        &lt;input type=&quot;date&quot; id=&quot;event-date&quot; name=&quot;event-date&quot; min=&quot;2026-10-25&quot; required&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        &lt;label for=&quot;seats&quot;&gt;Seats (1–5):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;seats&quot; name=&quot;seats&quot; min=&quot;1&quot; max=&quot;5&quot; required&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        &lt;label for=&quot;phone&quot;&gt;Phone (03XXXXXXXXX):&lt;/label&gt;
+        &lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; pattern=&quot;03[0-9]{9}&quot; placeholder=&quot;03XXXXXXXXX&quot; required&gt;
+      &lt;/p&gt;
+    &lt;/fieldset&gt;
+    &lt;button type=&quot;submit&quot;&gt;Book&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab05/task2_booking.png' alt='booking.html showing validation for invalid seats/phone'><p class='cap'>booking.html showing validation for invalid seats/phone</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: Student registration form</h3><h4>register.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Student Registration&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Registration&lt;/h1&gt;
+  &lt;form action=&quot;../Task6/thanks.html&quot; method=&quot;get&quot;&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Personal&lt;/legend&gt;
+      &lt;p&gt;&lt;label for=&quot;fullname&quot;&gt;Full Name:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;fullname&quot; name=&quot;fullname&quot; required&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for=&quot;father&quot;&gt;Father Name:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;father&quot; name=&quot;father&quot; required&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for=&quot;cnic&quot;&gt;CNIC:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;cnic&quot; name=&quot;cnic&quot; pattern=&quot;[0-9]{5}-[0-9]{7}-[0-9]&quot; placeholder=&quot;#####-#######-#&quot; required&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for=&quot;dob&quot;&gt;Date of Birth:&lt;/label&gt;
+        &lt;input type=&quot;date&quot; id=&quot;dob&quot; name=&quot;dob&quot; required&gt;&lt;/p&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Gender&lt;/legend&gt;
+        &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;M&quot; required&gt; Male&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;F&quot;&gt; Female&lt;/label&gt;
+      &lt;/fieldset&gt;
+      &lt;p&gt;&lt;label for=&quot;photo&quot;&gt;Photo:&lt;/label&gt;
+        &lt;input type=&quot;file&quot; id=&quot;photo&quot; name=&quot;photo&quot; accept=&quot;image/*&quot;&gt;&lt;/p&gt;
+    &lt;/fieldset&gt;
+
+    &lt;fieldset&gt;
+      &lt;legend&gt;Academic&lt;/legend&gt;
+      &lt;p&gt;&lt;label for=&quot;roll&quot;&gt;Roll Number:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;roll&quot; name=&quot;roll&quot; pattern=&quot;FA[0-9]{2}-BSCS-[0-9]{3}&quot; placeholder=&quot;FA23-BSCS-001&quot; required&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for=&quot;program&quot;&gt;Program:&lt;/label&gt;
+        &lt;select id=&quot;program&quot; name=&quot;program&quot; required&gt;
+          &lt;option value=&quot;&quot;&gt;--Select--&lt;/option&gt;
+          &lt;option&gt;BSCS&lt;/option&gt;
+          &lt;option&gt;BSSE&lt;/option&gt;
+          &lt;option&gt;BSIT&lt;/option&gt;
+        &lt;/select&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for=&quot;semester&quot;&gt;Semester (1–8):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;semester&quot; name=&quot;semester&quot; min=&quot;1&quot; max=&quot;8&quot; required&gt;&lt;/p&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Courses&lt;/legend&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;courses&quot; value=&quot;web&quot;&gt; Web&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;courses&quot; value=&quot;db&quot;&gt; Database&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;courses&quot; value=&quot;os&quot;&gt; OS&lt;/label&gt;
+      &lt;/fieldset&gt;
+    &lt;/fieldset&gt;
+
+    &lt;fieldset&gt;
+      &lt;legend&gt;Contact&lt;/legend&gt;
+      &lt;p&gt;&lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+        &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for=&quot;phone&quot;&gt;Phone:&lt;/label&gt;
+        &lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; pattern=&quot;03[0-9]{9}&quot; required&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for=&quot;address&quot;&gt;Address:&lt;/label&gt;
+        &lt;textarea id=&quot;address&quot; name=&quot;address&quot; rows=&quot;3&quot; required&gt;&lt;/textarea&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;terms&quot; value=&quot;yes&quot; required&gt; I agree to the terms&lt;/label&gt;&lt;/p&gt;
+    &lt;/fieldset&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+    &lt;button type=&quot;reset&quot;&gt;Reset&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab05/task3_register.png' alt='register.html with fieldsets and validation attributes'><p class='cap'>register.html with fieldsets and validation attributes</p></figure></div><div class='task'><h3>TASK 4: Login form</h3><h4>login.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Login&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Login&lt;/h1&gt;
+  &lt;form action=&quot;../Task6/thanks.html&quot; method=&quot;post&quot;&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;user&quot;&gt;Email / Username:&lt;/label&gt;
+      &lt;input type=&quot;text&quot; id=&quot;user&quot; name=&quot;user&quot; required&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;pwd&quot;&gt;Password:&lt;/label&gt;
+      &lt;input type=&quot;password&quot; id=&quot;pwd&quot; name=&quot;pwd&quot; minlength=&quot;8&quot; required&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;remember&quot; value=&quot;1&quot;&gt; Remember me&lt;/label&gt;
+    &lt;/p&gt;
+    &lt;p&gt;&lt;a href=&quot;#&quot;&gt;Forgot password?&lt;/a&gt;&lt;/p&gt;
+    &lt;button type=&quot;submit&quot;&gt;Login&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab05/task4_login.png' alt='Compact login form (method=post)'><p class='cap'>Compact login form (method=post)</p></figure></div><div class='task'><h3>TASK 5: Feedback / contact form</h3><h4>feedback.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Feedback Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Feedback / Contact&lt;/h1&gt;
+  &lt;form action=&quot;../Task6/thanks.html&quot; method=&quot;get&quot;&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;source&quot; value=&quot;web&quot;&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;name&quot;&gt;Name:&lt;/label&gt;
+      &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+      &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;subject&quot;&gt;Subject:&lt;/label&gt;
+      &lt;select id=&quot;subject&quot; name=&quot;subject&quot;&gt;
+        &lt;option&gt;General&lt;/option&gt;
+        &lt;option&gt;Labs&lt;/option&gt;
+        &lt;option&gt;Complaint&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;rating&quot;&gt;Rating (1–10):&lt;/label&gt;
+      &lt;input type=&quot;range&quot; id=&quot;rating&quot; name=&quot;rating&quot; min=&quot;1&quot; max=&quot;10&quot; value=&quot;8&quot;&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;ctime&quot;&gt;Preferred contact time:&lt;/label&gt;
+      &lt;input type=&quot;time&quot; id=&quot;ctime&quot; name=&quot;ctime&quot;&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;msg&quot;&gt;Message:&lt;/label&gt;
+      &lt;textarea id=&quot;msg&quot; name=&quot;msg&quot; rows=&quot;5&quot; maxlength=&quot;500&quot; required&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+    &lt;button type=&quot;submit&quot;&gt;Send Feedback&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab05/task5_feedback.png' alt='Working feedback form'><p class='cap'>Working feedback form</p></figure></div><div class='task'><h3>TASK 6: Observe GET and POST</h3><h4>thanks.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Thank You&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Thank you&lt;/h1&gt;
+  &lt;p&gt;Your form was submitted. Check the address bar (GET) or Network Payload (POST).&lt;/p&gt;
+  &lt;pre id=&quot;qs&quot;&gt;&lt;/pre&gt;
+  &lt;script&gt;
+    document.getElementById(&quot;qs&quot;).textContent = location.search || &quot;(no query — likely POST body)&quot;;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab05/task6_thanks_get.png' alt='GET — query string visible in address bar'><p class='cap'>GET — query string visible in address bar</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab05/task6_post_payload.png' alt='POST — Network Payload fields (405 from static server is acceptable)'><p class='cap'>POST — Network Payload fields (405 from static server is acceptable)</p></figure><p><strong>Difference:</strong> GET appends data to the URL; POST places data in the request body (safer for passwords).</p></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Why must every control have a name?</strong><br>
+The name becomes the key in the submitted name=value pairs; without it the control is not sent.</div>
+<div class="answer"><strong>2. Radio vs checkbox</strong><br>
+Use radios when exactly one option must be chosen; use checkboxes when multiple options may be selected.</div>
+<div class="answer"><strong>3. Why never send passwords with GET?</strong><br>
+GET puts data in the URL, history, logs and Referer headers — passwords would be exposed.</div>
+<div class="answer"><strong>4. Why is HTML validation alone not enough?</strong><br>
+It can be bypassed by editing the page or crafting requests; the server must still validate and sanitise all input.</div>
+<h2>6. Conclusion</h2>
+<p>I built sign-up, booking, registration, login and feedback forms with labels, fieldsets and HTML5 validation, and compared GET query strings with POST payloads.</p>
+
+</body>
+</html>

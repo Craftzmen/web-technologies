@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Abdullah Imran</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2ff;display:flex;justify-content:center;padding:2rem}
+form{background:#fff;padding:1.25rem;border-radius:12px;width:min(360px,100%);border:1px solid #c7d2fe}
+h1{color:#1e3a8a} input{width:100%;padding:.5rem;box-sizing:border-box;margin:.35rem 0}
+button{width:100%;padding:.6rem;background:#1e3a8a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;margin-top:.5rem}
+.err{color:#dc2626;font-weight:700;min-height:1.2em}
+</style></head>
+<body>
+<form id="login">
+<h1>Login</h1><p>Abdullah Imran · 398</p>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<label><input type="checkbox" id="show"> Show password</label>
+<button>Login</button>
+<p class="err" id="err"></p>
+<p><a href="../Task3/register.html">Create account</a></p>
+</form>
+<script src="../Task4/auth.js"></script>
+<script>
+document.getElementById('show').addEventListener('change',e=>{
+  document.getElementById('password').type=e.target.checked?'text':'password';
+});
+document.getElementById('login').addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  const user=getUsers().find(u=>u.email===email && u.password===password);
+  if(!user){ document.getElementById('err').textContent='Invalid email or password'; return; }
+  sessionStorage.setItem('currentUser', JSON.stringify({email:user.email,fullname:user.fullname,program:user.program,phone:user.phone}));
+  location.href='dashboard.html';
+});
+</script></body></html>

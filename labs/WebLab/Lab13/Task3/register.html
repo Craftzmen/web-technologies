@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | Abdullah Imran</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2ff;padding:1rem}
+form{max-width:440px;margin:0 auto;background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #c7d2fe}
+h1{color:#1e3a8a;font-size:1.2rem} label{display:block;margin-top:.55rem;font-weight:700;color:#1e3a8a}
+input,select{width:100%;padding:.45rem;box-sizing:border-box}
+input.invalid{border:2px solid #dc2626} input.valid{border:2px solid #16a34a}
+.error{color:#dc2626;font-size:.8rem;display:block;min-height:1em}
+#meter{height:8px;background:#e2e8f0;border-radius:4px;margin-top:.35rem;overflow:hidden}
+#meter>div{height:100%;width:0;background:#dc2626;transition:width .2s}
+button{margin-top:1rem;width:100%;padding:.65rem;background:#1e3a8a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#msg{margin-top:.75rem;font-weight:700;color:#0f766e}
+</style></head>
+<body>
+<form id="regForm" novalidate>
+<h1>Registration · Abdullah Imran</h1>
+<label>Full name</label><input id="fullname"><small class="error" id="fullnameErr"></small>
+<label>Email</label><input id="email" type="email"><small class="error" id="emailErr"></small>
+<label>Phone</label><input id="phone" placeholder="03XXXXXXXXX"><small class="error" id="phoneErr"></small>
+<label>CNIC</label><input id="cnic" placeholder="#####-#######-#"><small class="error" id="cnicErr"></small>
+<label>Password</label><input id="password" type="password"><div id="meter"><div id="bar"></div></div><small id="strength"></small><small class="error" id="passwordErr"></small>
+<label>Confirm password</label><input id="confirm" type="password"><small class="error" id="confirmErr"></small>
+<label>Program</label><select id="program"><option value="">--Select--</option><option>BSCS</option><option>BSSE</option><option>BSIT</option></select><small class="error" id="programErr"></small>
+<label>Gender</label>
+<label style="font-weight:400"><input type="radio" name="gender" value="M"> Male</label>
+<label style="font-weight:400"><input type="radio" name="gender" value="F"> Female</label>
+<small class="error" id="genderErr"></small>
+<label style="font-weight:400"><input type="checkbox" id="terms"> I agree to terms</label><small class="error" id="termsErr"></small>
+<button>Register</button>
+<p id="msg"></p>
+<p><a href="../Task5/login.html">Already have an account? Login</a></p>
+</form>
+<script src="../Task4/auth.js"></script>
+<script>
+const re={name:/^[A-Za-z ]{3,40}$/,email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,phone:/^03[0-9]{9}$/,cnic:/^[0-9]{5}-[0-9]{7}-[0-9]$/,pass:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/};
+function show(id,msg){document.getElementById(id+'Err').textContent=msg; const el=document.getElementById(id); if(el){el.classList.add('invalid');el.classList.remove('valid');}}
+function clear(id){document.getElementById(id+'Err').textContent=''; const el=document.getElementById(id); if(el){el.classList.remove('invalid');el.classList.add('valid');}}
+function strength(p){
+  let s=0; if(p.length>=8)s++; if(/[A-Z]/.test(p))s++; if(/[a-z]/.test(p))s++; if(/\d/.test(p))s++; if(/[^A-Za-z0-9]/.test(p))s++;
+  const labels=['','Weak','Weak','Medium','Strong','Strong']; const colors=['','#dc2626','#dc2626','#f59e0b','#16a34a','#16a34a'];
+  document.getElementById('bar').style.width=(s*20)+'%'; document.getElementById('bar').style.background=colors[s]||'#dc2626';
+  document.getElementById('strength').textContent=labels[s]||'';
+}
+document.getElementById('password').addEventListener('input',e=>strength(e.target.value));
+['fullname','email','phone','cnic','password','confirm'].forEach(id=>document.getElementById(id).addEventListener('input',()=>validateField(id)));
+function validateField(id){
+  const v=document.getElementById(id).value.trim();
+  if(id==='fullname') return re.name.test(v)?(clear(id),true):(show(id,'Letters/spaces, 3-40 chars'),false);
+  if(id==='email'){
+    if(!re.email.test(v)){show(id,'Enter a valid email');return false;}
+    if(getUsers().some(u=>u.email===v)){show(id,'Email already registered');return false;}
+    clear(id); return true;
+  }
+  if(id==='phone') return re.phone.test(v)?(clear(id),true):(show(id,'Use 03XXXXXXXXX'),false);
+  if(id==='cnic') return re.cnic.test(v)?(clear(id),true):(show(id,'Format #####-#######-#'),false);
+  if(id==='password') return re.pass.test(v)?(clear(id),true):(show(id,'8+ with upper, lower, digit, symbol'),false);
+  if(id==='confirm') return v===document.getElementById('password').value?(clear(id),true):(show(id,'Passwords must match'),false);
+}
+document.getElementById('regForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  ['fullname','email','phone','cnic','password','confirm'].forEach(id=>{ if(!validateField(id)) ok=false; });
+  if(!document.getElementById('program').value){document.getElementById('programErr').textContent='Select a program'; ok=false;} else document.getElementById('programErr').textContent='';
+  if(!document.querySelector('input[name=gender]:checked')){document.getElementById('genderErr').textContent='Select gender'; ok=false;} else document.getElementById('genderErr').textContent='';
+  if(!document.getElementById('terms').checked){document.getElementById('termsErr').textContent='Accept terms'; ok=false;} else document.getElementById('termsErr').textContent='';
+  if(!ok) return;
+  const user={fullname:document.getElementById('fullname').value.trim(),email:document.getElementById('email').value.trim(),phone:document.getElementById('phone').value.trim(),cnic:document.getElementById('cnic').value.trim(),password:document.getElementById('password').value,program:document.getElementById('program').value,gender:document.querySelector('input[name=gender]:checked').value};
+  const users=getUsers(); users.push(user); localStorage.setItem('users', JSON.stringify(users));
+  document.getElementById('msg').textContent='Registered! Redirecting to login…';
+  setTimeout(()=>location.href='../Task5/login.html',2000);
+});
+</script></body></html>

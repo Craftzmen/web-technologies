@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Form</title>
+</head>
+<body>
+  <h1>Feedback / Contact</h1>
+  <form action="../Task6/thanks.html" method="get">
+    <input type="hidden" name="source" value="web">
+    <p>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+    </p>
+    <p>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+    </p>
+    <p>
+      <label for="subject">Subject:</label>
+      <select id="subject" name="subject">
+        <option>General</option>
+        <option>Labs</option>
+        <option>Complaint</option>
+      </select>
+    </p>
+    <p>
+      <label for="rating">Rating (1–10):</label>
+      <input type="range" id="rating" name="rating" min="1" max="10" value="8">
+    </p>
+    <p>
+      <label for="ctime">Preferred contact time:</label>
+      <input type="time" id="ctime" name="ctime">
+    </p>
+    <p>
+      <label for="msg">Message:</label>
+      <textarea id="msg" name="msg" rows="5" maxlength="500" required></textarea>
+    </p>
+    <button type="submit">Send Feedback</button>
+  </form>
+</body>
+</html>

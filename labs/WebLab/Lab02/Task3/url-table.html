@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 02 Task 3 — URL Dissection Table</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #1e3a8a; color: #fff; }
+    code { font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>Task 3: URL Dissection</h1>
+  <p>Abdullah Imran · Roll 398 · Section A</p>
+  <table>
+    <thead>
+      <tr>
+        <th>URL</th>
+        <th>Scheme</th>
+        <th>Host</th>
+        <th>Port</th>
+        <th>Path</th>
+        <th>Query</th>
+        <th>Fragment</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>https://www.lgu.edu.pk/</code></td>
+        <td>https</td>
+        <td>www.lgu.edu.pk</td>
+        <td>default (443)</td>
+        <td>/</td>
+        <td>none</td>
+        <td>none</td>
+      </tr>
+      <tr>
+        <td><code>http://127.0.0.1:5500/Lab01/index.html</code></td>
+        <td>http</td>
+        <td>127.0.0.1</td>
+        <td>5500</td>
+        <td>/Lab01/index.html</td>
+        <td>none</td>
+        <td>none</td>
+      </tr>
+      <tr>
+        <td><code>https://www.google.com/search?q=web+development&amp;hl=en</code></td>
+        <td>https</td>
+        <td>www.google.com</td>
+        <td>default (443)</td>
+        <td>/search</td>
+        <td>?q=web+development&amp;hl=en</td>
+        <td>none</td>
+      </tr>
+      <tr>
+        <td><code>https://en.wikipedia.org/wiki/HTTP#Status_codes</code></td>
+        <td>https</td>
+        <td>en.wikipedia.org</td>
+        <td>default (443)</td>
+        <td>/wiki/HTTP</td>
+        <td>none</td>
+        <td>#Status_codes</td>
+      </tr>
+      <tr>
+        <td><code>https://www.youtube.com/watch?v=abc123&amp;t=60s</code></td>
+        <td>https</td>
+        <td>www.youtube.com</td>
+        <td>default (443)</td>
+        <td>/watch</td>
+        <td>?v=abc123&amp;t=60s</td>
+        <td>none</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

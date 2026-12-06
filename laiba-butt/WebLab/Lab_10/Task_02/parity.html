@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parity &amp; Table — Laiba Butt</title>
+<style>
+body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;padding:1.4rem}
+.panel{max-width:420px;margin:0 auto;background:#fff;border:1px solid #99f6e4;border-radius:12px;padding:1.2rem}
+h1{color:#0f766e;font-size:1.15rem}
+input,button{padding:.5rem;margin:.3rem 0;font-size:1rem}
+button{background:#0f766e;color:#fff;border:0;border-radius:8px;padding:.55rem 1rem;cursor:pointer;font-weight:700}
+#parity{font-weight:700;margin:.5rem 0}
+#board{background:#042f2e;color:#5eead4;padding:.75rem;border-radius:8px;font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+</style></head>
+<body>
+<div class="panel">
+<h1>Even / Odd + Times Table</h1>
+<p>Laiba Butt · 266</p>
+<input id="num" type="number" value="7">
+<button onclick="go()">Show</button>
+<p id="parity"></p>
+<pre id="board"></pre>
+</div>
+<script>
+function go(){
+  const n=Number(document.getElementById('num').value);
+  const parity=document.getElementById('parity');
+  const board=document.getElementById('board');
+  if(Number.isNaN(n)){parity.textContent='Please type a number.';return;}
+  parity.textContent = n%2===0 ? `${n} is EVEN` : `${n} is ODD`;
+  let lines=`Times table for ${n}\n`;
+  for(let i=1;i<=10;i++){ const row=`${n} × ${i} = ${n*i}`; lines+=row+'\n'; console.log(row); }
+  board.textContent=lines;
+}
+</script></body></html>

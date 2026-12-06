@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newsletter Sign-up</title>
+</head>
+<body>
+  <h1>Newsletter Sign-up</h1>
+  <form action="../Task6/thanks.html" method="get">
+    <p>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+    </p>
+    <p>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+    </p>
+    <fieldset>
+      <legend>Frequency</legend>
+      <label><input type="radio" name="freq" value="daily"> Daily</label>
+      <label><input type="radio" name="freq" value="weekly" checked> Weekly</label>
+      <label><input type="radio" name="freq" value="monthly"> Monthly</label>
+    </fieldset>
+    <fieldset>
+      <legend>Interests</legend>
+      <label><input type="checkbox" name="topics" value="web"> Web</label>
+      <label><input type="checkbox" name="topics" value="ai"> AI</label>
+      <label><input type="checkbox" name="topics" value="security"> Security</label>
+    </fieldset>
+    <p>
+      <label for="city">City:</label>
+      <select id="city" name="city">
+        <option value="Lahore">Lahore</option>
+        <option value="Karachi">Karachi</option>
+        <option value="Islamabad">Islamabad</option>
+      </select>
+    </p>
+    <button type="submit">Subscribe</button>
+  </form>
+</body>
+</html>

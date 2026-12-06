@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 12 Task 5 — Mouse/Keyboard | Abdullah Imran</title>
+<style>
+body{font-family:Arial,sans-serif;padding:1.25rem;background:#0f172a;color:#e2e8f0}
+.box{width:220px;height:120px;background:#1e3a8a;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.thumbs{display:flex;gap:8px;margin:.5rem 0}
+.thumbs img{width:72px;height:50px;object-fit:cover;cursor:pointer;border-radius:4px;border:2px solid transparent}
+.thumbs img.active{border-color:#fbbf24}
+#large{width:320px;height:200px;object-fit:cover;border-radius:8px;transition:transform .2s}
+#large.zoom{transform:scale(1.25)}
+section{margin-bottom:1.5rem;background:#1e293b;padding:1rem;border-radius:10px}
+</style></head>
+<body>
+<h1 style="color:#93c5fd">Mouse &amp; Keyboard · Abdullah Imran</h1>
+<section>
+<h2>A · Hover box</h2>
+<div class="box" id="box">Move mouse here</div>
+<p id="coords">x: —, y: —</p>
+</section>
+<section>
+<h2>B · Gallery</h2>
+<div class="thumbs">
+<img class="active" src="images/t1.jpg" data-full="images/t1.jpg" alt="1">
+<img src="images/t2.jpg" data-full="images/t2.jpg" alt="2">
+<img src="images/t3.jpg" data-full="images/t3.jpg" alt="3">
+<img src="images/t4.jpg" data-full="images/t4.jpg" alt="4">
+</div>
+<img id="large" src="images/t1.jpg" alt="Large">
+</section>
+<section>
+<h2>C · Keyboard</h2>
+<p>Last key: <strong id="key">—</strong> · Presses: <strong id="kc">0</strong></p>
+</section>
+<script>
+const box=document.getElementById('box');
+box.addEventListener('mouseover',()=>box.style.background='#0f766e');
+box.addEventListener('mouseout',()=>box.style.background='#1e3a8a');
+box.addEventListener('mousemove',e=>{document.getElementById('coords').textContent=`x: ${e.clientX}, y: ${e.clientY}`;});
+const large=document.getElementById('large');
+document.querySelector('.thumbs').addEventListener('click',e=>{
+  if(e.target.tagName!=='IMG') return;
+  document.querySelectorAll('.thumbs img').forEach(i=>i.classList.remove('active'));
+  e.target.classList.add('active'); large.src=e.target.dataset.full;
+});
+large.addEventListener('dblclick',()=>large.classList.toggle('zoom'));
+let kc=0;
+document.addEventListener('keydown',e=>{
+  document.getElementById('key').textContent=e.key;
+  document.getElementById('kc').textContent=++kc;
+});
+</script></body></html>

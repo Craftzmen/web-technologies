@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;padding:1rem}
+form{max-width:420px;margin:0 auto;background:#fff;padding:1.2rem;border-radius:14px;border:1px solid #99f6e4}
+h1{color:#0f766e;font-size:1.15rem} label{display:block;margin-top:.5rem;font-weight:700;color:#0f766e}
+input,select{width:100%;padding:.4rem;box-sizing:border-box} input.bad{border:2px solid #dc2626} input.ok{border:2px solid #16a34a}
+.err{color:#dc2626;font-size:.78rem;display:block;min-height:1em} #meter{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-top:.3rem} #bar{height:100%;width:0}
+button{margin-top:1rem;width:100%;padding:.6rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer} #msg{color:#0f766e;font-weight:700;margin-top:.6rem}</style></head>
+<body><form id="reg" novalidate><h1>Sign up · Laiba Butt</h1>
+<label>Full name</label><input id="fullname"><small class="err" id="fullnameE"></small>
+<label>Email</label><input id="email"><small class="err" id="emailE"></small>
+<label>Phone</label><input id="phone"><small class="err" id="phoneE"></small>
+<label>CNIC</label><input id="cnic"><small class="err" id="cnicE"></small>
+<label>Password</label><input id="password" type="password"><div id="meter"><div id="bar"></div></div><small id="st"></small><small class="err" id="passwordE"></small>
+<label>Confirm</label><input id="confirm" type="password"><small class="err" id="confirmE"></small>
+<label>Program</label><select id="program"><option value="">--</option><option>BSCS</option><option>BSSE</option><option>BSIT</option></select><small class="err" id="programE"></small>
+<label><input type="radio" name="g" value="F"> Female</label> <label><input type="radio" name="g" value="M"> Male</label><small class="err" id="gE"></small>
+<label><input type="checkbox" id="terms"> Agree</label><small class="err" id="termsE"></small>
+<button>Create account</button><p id="msg"></p>
+<p><a href="../Task_05/signin.html">Sign in</a></p></form>
+<script src="../Task_04/store.js"></script>
+<script>
+const re={name:/^[A-Za-z ]{3,40}$/,email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,phone:/^03[0-9]{9}$/,cnic:/^[0-9]{5}-[0-9]{7}-[0-9]$/,pass:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/};
+function bad(id,m){document.getElementById(id+'E').textContent=m; const el=document.getElementById(id); if(el){el.className='bad';}}
+function good(id){document.getElementById(id+'E').textContent=''; const el=document.getElementById(id); if(el){el.className='ok';}}
+function meter(p){let s=0; if(p.length>=8)s++; if(/[A-Z]/.test(p))s++; if(/[a-z]/.test(p))s++; if(/\d/.test(p))s++; if(/[^A-Za-z0-9]/.test(p))s++;
+ const lab=['','Weak','Weak','Medium','Strong','Strong'], col=['','#dc2626','#dc2626','#f59e0b','#16a34a','#16a34a'];
+ document.getElementById('bar').style.width=(s*20)+'%'; document.getElementById('bar').style.background=col[s]||'#dc2626'; document.getElementById('st').textContent=lab[s]||'';}
+document.getElementById('password').addEventListener('input',e=>meter(e.target.value));
+function check(id){
+ const v=document.getElementById(id).value.trim();
+ if(id==='fullname') return re.name.test(v)?(good(id),true):(bad(id,'3-40 letters/spaces'),false);
+ if(id==='email'){ if(!re.email.test(v)){bad(id,'Invalid email');return false;} if(getUsers().some(u=>u.email===v)){bad(id,'Email taken');return false;} good(id); return true; }
+ if(id==='phone') return re.phone.test(v)?(good(id),true):(bad(id,'03XXXXXXXXX'),false);
+ if(id==='cnic') return re.cnic.test(v)?(good(id),true):(bad(id,'#####-#######-#'),false);
+ if(id==='password') return re.pass.test(v)?(good(id),true):(bad(id,'Strong password needed'),false);
+ if(id==='confirm') return v===document.getElementById('password').value?(good(id),true):(bad(id,'Must match'),false);
+}
+document.getElementById('reg').addEventListener('submit',e=>{
+ e.preventDefault(); let ok=true; ['fullname','email','phone','cnic','password','confirm'].forEach(id=>{if(!check(id))ok=false;});
+ if(!document.getElementById('program').value){document.getElementById('programE').textContent='Pick a program'; ok=false;} else document.getElementById('programE').textContent='';
+ if(!document.querySelector('input[name=g]:checked')){document.getElementById('gE').textContent='Pick gender'; ok=false;} else document.getElementById('gE').textContent='';
+ if(!document.getElementById('terms').checked){document.getElementById('termsE').textContent='Accept terms'; ok=false;} else document.getElementById('termsE').textContent='';
+ if(!ok) return;
+ const user={fullname:fullname.value.trim(),email:email.value.trim(),phone:phone.value.trim(),cnic:cnic.value.trim(),password:password.value,program:program.value,gender:document.querySelector('input[name=g]:checked').value};
+ const users=getUsers(); users.push(user); setUsers(users);
+ document.getElementById('msg').textContent='Saved! Opening sign-in…'; setTimeout(()=>location.href='../Task_05/signin.html',2000);
+});
+</script></body></html>

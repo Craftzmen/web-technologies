@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Register — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;padding:1.3rem} form{max-width:400px;background:#fff;padding:1.2rem;border-radius:14px;border:1px solid #99f6e4}
+label{display:block;margin-top:.45rem;font-weight:700;color:#0f766e} input,select{width:100%;padding:.4rem;box-sizing:border-box}
+button{margin-top:.9rem;padding:.55rem 1rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700}</style></head>
+<body><h1>Server registration</h1><p>Laiba Butt · 266</p>
+<form action="/register" method="POST">
+<label>Name</label><input name="name"><label>Email</label><input name="email" type="email">
+<label>Phone</label><input name="phone"><label>Program</label><select name="program"><option>BSCS</option><option>BSSE</option><option>BSIT</option></select>
+<label>Semester</label><input name="semester" type="number" min="1" max="8" value="5">
+<button>Submit</button></form>
+<p><a href="/students">Students</a> · <a href="/search?program=BSCS">Search BSCS</a></p></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;display:flex;justify-content:center;padding:2rem}
+form{background:#fff;padding:1.2rem;border-radius:14px;width:min(340px,100%);border:1px solid #99f6e4}
+h1{color:#0f766e} input{width:100%;padding:.45rem;box-sizing:border-box;margin:.3rem 0}
+button{width:100%;padding:.55rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;margin-top:.4rem}
+.err{color:#dc2626;font-weight:700}</style></head>
+<body><form id="f"><h1>Sign in</h1><p>Laiba Butt · 266</p>
+<input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
+<label><input type="checkbox" id="show"> Show password</label>
+<button>Enter</button><p class="err" id="err"></p>
+<p><a href="../Task_03/signup.html">Create account</a></p></form>
+<script src="../Task_04/store.js"></script>
+<script>
+document.getElementById('show').addEventListener('change',e=>document.getElementById('password').type=e.target.checked?'text':'password');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+ const emailV=document.getElementById('email').value.trim(), pass=document.getElementById('password').value;
+ const user=getUsers().find(u=>u.email===emailV && u.password===pass);
+ if(!user){document.getElementById('err').textContent='Invalid email or password'; return;}
+ sessionStorage.setItem('currentUser', JSON.stringify({email:user.email,fullname:user.fullname,program:user.program,phone:user.phone}));
+ location.href='home.html';
+});
+</script></body></html>

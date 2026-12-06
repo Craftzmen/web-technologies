@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>266 Lab Manual 04</title>
+<style>
+@page { size: A4; margin: 14mm 12mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: Calibri, Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  color: #134e4a;
+  margin: 0;
+}
+.band {
+  background: #0f766e;
+  color: #ecfdf5;
+  padding: 14px 18px;
+  margin: -2mm -2mm 18px -2mm;
+}
+.band h1 { margin: 0; font-size: 16pt; color: #fff; border: 0; padding: 0; }
+.band .sub { opacity: 0.9; font-size: 10pt; margin-top: 4px; }
+.student {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 18px;
+}
+.student strong { color: #0f766e; }
+h2 {
+  font-size: 13pt;
+  color: #0f766e;
+  border-left: 5px solid #0f766e;
+  padding-left: 10px;
+  margin: 1.3rem 0 0.7rem;
+}
+.card {
+  background: #fff;
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  margin: 0.9rem 0 1.1rem;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+.card-head {
+  background: #ccfbf1;
+  color: #0f766e;
+  font-weight: 700;
+  padding: 8px 12px;
+  font-size: 11pt;
+}
+.card-body { padding: 10px 12px 12px; }
+.label {
+  display: inline-block;
+  background: #0f766e;
+  color: #fff;
+  font-size: 8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin: 8px 0 4px;
+}
+.src-wrap { border: 1px solid #134e4a; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+.src-bar { background: #134e4a; color: #99f6e4; font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; padding: 5px 10px; }
+.src-wrap pre {
+  margin: 0;
+  background: #042f2e;
+  color: #ecfdf5;
+  padding: 10px;
+  font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.shot {
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.shot img { display: block; width: 100%; height: auto; }
+.shot .cap {
+  background: #0f766e;
+  color: #ecfdf5;
+  font-size: 8.5pt;
+  padding: 5px 10px;
+  margin: 0;
+}
+dl.qa { margin: 0.4rem 0 1rem; }
+dl.qa dt {
+  font-weight: 700;
+  color: #0f766e;
+  margin-top: 0.65rem;
+}
+dl.qa dd { margin: 0.2rem 0 0 0; color: #334155; }
+.conclusion {
+  background: #f0fdfa;
+  border-left: 5px solid #f59e0b;
+  padding: 10px 12px;
+  border-radius: 0 8px 8px 0;
+}
+</style></head><body>
+<div class="band">
+  <h1>Laboratory Manual 04</h1>
+  <div class="sub">Lahore Garrison University · Department of Computer Science · CDE6501</div>
+  <div class="sub">Semantic Website, Tables &amp; Multimedia</div>
+</div>
+<div class="student">
+  <div><strong>Name</strong><br>Laiba Butt</div>
+  <div><strong>Roll No.</strong><br>266</div>
+  <div><strong>Section</strong><br>A</div>
+  <div><strong>Instructor</strong><br>Areeb-ur-Rehman</div>
+</div>
+<h2>Laboratory Tasks</h2><section class='card'><div class='card-head'>Task 01 — Semantic news</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · news.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;CS News — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;CS Department News&lt;/h1&gt;&lt;/header&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;../Task_03/index.html&quot;&gt;Home&lt;/a&gt; |
+    &lt;a href=&quot;../Task_04/faculty.html&quot;&gt;Faculty&lt;/a&gt; |
+    &lt;a href=&quot;../Task_05/programs.html&quot;&gt;Programs&lt;/a&gt; |
+    &lt;a href=&quot;../Task_06/contact.html&quot;&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Workshop: Responsive Design&lt;/h2&gt;
+      &lt;p&gt;&lt;time datetime=&quot;2026-03-18&quot;&gt;18 March 2026&lt;/time&gt;&lt;/p&gt;
+      &lt;p&gt;Hands-on session for juniors.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Lab Submission Reminder&lt;/h2&gt;
+      &lt;p&gt;&lt;time datetime=&quot;2026-03-22&quot;&gt;22 March 2026&lt;/time&gt;&lt;/p&gt;
+      &lt;p&gt;Upload manuals 1–6 on Google Classroom.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;&lt;h3&gt;Notice&lt;/h3&gt;&lt;p&gt;Bring laptops to the next lab.&lt;/p&gt;&lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;&amp;copy; 2026 CS · prepared by Laiba Butt&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_04/t01_news.png' alt='news.html'><p class='cap'>news.html</p></figure></div></section><section class='card'><div class='card-head'>Task 02 — Schedule + video</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · schedule.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Schedule — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Exam Schedule&lt;/h1&gt;
+  &lt;table border=&quot;1&quot;&gt;
+    &lt;caption&gt;Midterms&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Day&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th colspan=&quot;2&quot;&gt;Session&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td rowspan=&quot;2&quot;&gt;Monday&lt;/td&gt;
+        &lt;td&gt;Web Tech&lt;/td&gt;&lt;td&gt;AM&lt;/td&gt;&lt;td&gt;09:00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Databases&lt;/td&gt;&lt;td&gt;PM&lt;/td&gt;&lt;td&gt;14:00&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Tuesday&lt;/td&gt;&lt;td&gt;OS&lt;/td&gt;&lt;td&gt;AM&lt;/td&gt;&lt;td&gt;09:00&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+  &lt;h2&gt;Clip&lt;/h2&gt;
+  &lt;video controls width=&quot;420&quot;
+    src=&quot;https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4&quot;&gt;
+  &lt;/video&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_04/t02_schedule.png' alt='Table spans and video'><p class='cap'>Table spans and video</p></figure></div></section><h2>Conceptual Student Tasks</h2><section class='card'><div class='card-head'>Task 03 — Home</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · index.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;CS Home — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Department of Computer Science&lt;/h1&gt;
+    &lt;p&gt;Lahore Garrison University&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt; |
+    &lt;a href=&quot;../Task_04/faculty.html&quot;&gt;Faculty&lt;/a&gt; |
+    &lt;a href=&quot;../Task_05/programs.html&quot;&gt;Programs&lt;/a&gt; |
+    &lt;a href=&quot;../Task_06/contact.html&quot;&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Welcome&lt;/h2&gt;
+      &lt;p&gt;Practical computing programmes with strong lab focus.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;article&gt;
+      &lt;h3&gt;Open Day&lt;/h3&gt;
+      &lt;p&gt;&lt;time datetime=&quot;2026-04-10&quot;&gt;10 April 2026&lt;/time&gt; — campus tours.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;article&gt;
+      &lt;h3&gt;Seminar&lt;/h3&gt;
+      &lt;p&gt;&lt;time datetime=&quot;2026-04-15&quot;&gt;15 April 2026&lt;/time&gt; — career paths in web.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;
+      &lt;h3&gt;Announcements&lt;/h3&gt;
+      &lt;ul&gt;&lt;li&gt;Labs due soon&lt;/li&gt;&lt;li&gt;Library hours extended&lt;/li&gt;&lt;/ul&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;
+    &lt;address&gt;CS Dept · DHA Lahore · &lt;a href=&quot;mailto:cs@lgu.edu.pk&quot;&gt;cs@lgu.edu.pk&lt;/a&gt;&lt;/address&gt;
+    &lt;p&gt;&amp;copy; 2026 LGU&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_04/t03_home.png' alt='Semantic home'><p class='cap'>Semantic home</p></figure></div></section><section class='card'><div class='card-head'>Task 04 — Faculty tables</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · faculty.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Faculty — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Faculty&lt;/h1&gt;&lt;/header&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;../Task_03/index.html&quot;&gt;Home&lt;/a&gt; |
+    &lt;a href=&quot;faculty.html&quot;&gt;Faculty&lt;/a&gt; |
+    &lt;a href=&quot;../Task_05/programs.html&quot;&gt;Programs&lt;/a&gt; |
+    &lt;a href=&quot;../Task_06/contact.html&quot;&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;table border=&quot;1&quot;&gt;
+      &lt;caption&gt;Faculty Members&lt;/caption&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Role&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Dr. Ali&lt;/td&gt;&lt;td&gt;Professor&lt;/td&gt;&lt;td&gt;AI&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Ms. Sara&lt;/td&gt;&lt;td rowspan=&quot;2&quot;&gt;Lecturer&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;HCI&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Mr. Hassan&lt;/td&gt;&lt;td&gt;Lecturer&lt;/td&gt;&lt;td&gt;DB&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Ms. Noor&lt;/td&gt;&lt;td&gt;Assistant Professor&lt;/td&gt;&lt;td&gt;Networks&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Dr. Farah&lt;/td&gt;&lt;td&gt;Associate Professor&lt;/td&gt;&lt;td&gt;OS&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+      &lt;tfoot&gt;&lt;tr&gt;&lt;td colspan=&quot;3&quot;&gt;Five faculty profiles listed&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+    &lt;/table&gt;
+    &lt;h2&gt;Lab Timetable&lt;/h2&gt;
+    &lt;table border=&quot;1&quot;&gt;
+      &lt;caption&gt;Weekly labs&lt;/caption&gt;
+      &lt;tr&gt;&lt;th&gt;Slot&lt;/th&gt;&lt;th&gt;Mon&lt;/th&gt;&lt;th&gt;Tue&lt;/th&gt;&lt;th&gt;Wed&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;09–11&lt;/td&gt;
+        &lt;td rowspan=&quot;2&quot;&gt;Lab set A&lt;/td&gt;
+        &lt;td&gt;Lab 03&lt;/td&gt;
+        &lt;td&gt;Lab 04&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;11–13&lt;/td&gt;
+        &lt;td colspan=&quot;2&quot;&gt;Combined Lab 05–06&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_04/t04_faculty.png' alt='Faculty + timetable'><p class='cap'>Faculty + timetable</p></figure></div></section><section class='card'><div class='card-head'>Task 05 — Programs + media</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · programs.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Programs — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Programs&lt;/h1&gt;&lt;/header&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;../Task_03/index.html&quot;&gt;Home&lt;/a&gt; |
+    &lt;a href=&quot;../Task_04/faculty.html&quot;&gt;Faculty&lt;/a&gt; |
+    &lt;a href=&quot;programs.html&quot;&gt;Programs&lt;/a&gt; |
+    &lt;a href=&quot;../Task_06/contact.html&quot;&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;section&gt;&lt;h2&gt;BSCS&lt;/h2&gt;&lt;p&gt;Core computer science degree.&lt;/p&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;BSSE&lt;/h2&gt;&lt;p&gt;Software engineering focus.&lt;/p&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;BSIT&lt;/h2&gt;&lt;p&gt;Information technology track.&lt;/p&gt;&lt;/section&gt;
+    &lt;figure&gt;
+      &lt;img src=&quot;https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&amp;amp;fit=crop&amp;amp;w=480&amp;amp;h=240&amp;amp;q=80&quot;
+           alt=&quot;Students in a computer lab&quot; width=&quot;480&quot; height=&quot;240&quot;&gt;
+      &lt;figcaption&gt;Lab session at the department&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;iframe width=&quot;480&quot; height=&quot;270&quot; title=&quot;Intro video&quot;
+      src=&quot;https://www.youtube.com/embed/dQw4w9WgXcQ&quot; allowfullscreen&gt;&lt;/iframe&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_04/t05_programs.png' alt='Programs with iframe'><p class='cap'>Programs with iframe</p></figure></div></section><section class='card'><div class='card-head'>Task 06 — Contact + map</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · contact.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Contact — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Contact&lt;/h1&gt;&lt;/header&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;../Task_03/index.html&quot;&gt;Home&lt;/a&gt; |
+    &lt;a href=&quot;../Task_04/faculty.html&quot;&gt;Faculty&lt;/a&gt; |
+    &lt;a href=&quot;../Task_05/programs.html&quot;&gt;Programs&lt;/a&gt; |
+    &lt;a href=&quot;contact.html&quot;&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;address&gt;
+      Lahore Garrison University&lt;br&gt;
+      Sector-C Phase-VI, DHA Lahore&lt;br&gt;
+      &lt;a href=&quot;tel:+924211111111&quot;&gt;+92-42-111-111-111&lt;/a&gt;&lt;br&gt;
+      &lt;a href=&quot;mailto:cs@lgu.edu.pk&quot;&gt;cs@lgu.edu.pk&lt;/a&gt;
+    &lt;/address&gt;
+    &lt;h2&gt;Map&lt;/h2&gt;
+    &lt;iframe title=&quot;Campus map&quot; width=&quot;560&quot; height=&quot;300&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;
+      src=&quot;https://maps.google.com/maps?q=Lahore%20Garrison%20University&amp;amp;output=embed&quot;&gt;&lt;/iframe&gt;
+    &lt;p&gt;Pages checked for valid HTML5 structure by Laiba Butt.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_04/t06_contact.png' alt='Contact with map'><p class='cap'>Contact with map</p></figure><p>Pages use HTML5 DOCTYPE, lang, single main, and semantic landmarks for validator-friendly structure.</p></div></section>
+<h2>Critical Thinking Questions</h2>
+<dl class="qa">
+  <dt>Q1. section vs article vs div</dt>
+  <dd>section = thematic group; article = self-contained piece; div = generic box.</dd>
+  <dt>Q2. Why avoid layout tables?</dt>
+  <dd>They harm accessibility and responsive design; CSS should handle layout.</dd>
+  <dt>Q3. rowspan / colspan</dt>
+  <dd>Merge cells vertically / horizontally.</dd>
+  <dt>Q4. Benefits of semantic HTML</dt>
+  <dd>Better accessibility and clearer meaning for SEO/developers.</dd>
+</dl>
+<h2>Conclusion</h2>
+<div class="conclusion">I assembled a multi-page semantic department site with spanned tables and embedded media.</div>
+</body></html>

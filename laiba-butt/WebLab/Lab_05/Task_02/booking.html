@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking — Laiba Butt</title>
+</head>
+<body>
+  <h1>Event Booking</h1>
+  <form action="../Task_06/thanks.html" method="get">
+    <fieldset>
+      <legend>Details</legend>
+      <p><label for="event-date">Date:</label>
+         <input type="date" id="event-date" name="event-date" min="2026-10-25" required></p>
+      <p><label for="seats">Seats (1–5):</label>
+         <input type="number" id="seats" name="seats" min="1" max="5" required></p>
+      <p><label for="phone">Phone 03XXXXXXXXX:</label>
+         <input type="tel" id="phone" name="phone" pattern="03[0-9]{9}" required></p>
+    </fieldset>
+    <button type="submit">Book</button>
+  </form>
+</body>
+</html>

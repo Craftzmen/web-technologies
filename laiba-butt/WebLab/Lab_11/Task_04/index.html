@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arrays — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;padding:1.1rem;background:#042f2e;color:#ccfbf1} pre{background:#022c22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style>
+</head><body><h1>Array operations</h1><p>Laiba Butt · 266</p><pre id="out"></pre>
+<script src="marks.js"></script>
+<script>
+const marks=[56,89,34,72,95,48,67,81]; const sum=marks.reduce((s,m)=>s+m,0);
+document.getElementById('out').textContent=['length='+marks.length,'sum='+sum,'avg='+(sum/marks.length).toFixed(2),'high='+Math.max(...marks),'passed='+marks.filter(m=>m>=50).join(','),'first>90='+marks.find(m=>m>90),'includes34='+marks.includes(34)].join('\n');
+</script></body></html>

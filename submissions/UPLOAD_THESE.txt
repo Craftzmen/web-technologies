@@ -1,0 +1,36 @@
+Abdullah Imran — Roll 398 — Section A
+Web Technologies Lab I — Upload package
+
+GOOGLE CLASSROOM (primary) — PDFs in this folder:
+  398_Lab01.pdf
+  398_Lab02.pdf
+  398_Lab03.pdf
+  398_Lab04.pdf
+  398_Lab05.pdf
+  398_Lab06.pdf
+
+OPTIONAL source zips (if instructor asks) — in zips/:
+  zips/398_Lab01.zip … zips/398_Lab06.zip
+
+Source trees: labs/WebLab/Lab01 … Lab06
+
+Lab 07 added:
+  398_Lab07.pdf
+  zips/398_Lab07.zip
+
+Lab 08 added:
+  398_Lab08.pdf
+  zips/398_Lab08.zip
+
+Labs 09–11 added:
+  398_Lab09.pdf / 398_Lab10.pdf / 398_Lab11.pdf
+  zips/398_Lab09.zip … 398_Lab11.zip
+
+Labs 12–14 added:
+  398_Lab12.pdf / 398_Lab13.pdf / 398_Lab14.pdf
+  zips/398_Lab12.zip … 398_Lab14.zip
+
+Assignment 3:
+  assignments/assignment-3/  (Horizon Trail)
+  zips/398_Assignment3.zip
+

@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Users Storage — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#042f2e;color:#ccfbf1;padding:1.3rem} pre{background:#022c22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style></head>
+<body><h1>users in localStorage</h1><p>Laiba Butt · 266</p><pre id="o"></pre>
+<p><a style="color:#5eead4" href="../Task_03/signup.html">Signup</a> · <a style="color:#5eead4" href="../Task_05/signin.html">Sign in</a></p>
+<script src="store.js"></script>
+<script>if(!getUsers().length) setUsers([{fullname:'Laiba Butt',email:'laiba@example.com',phone:'03009876543',cnic:'35202-7654321-1',password:'Laiba@1234',program:'BSCS',gender:'F'}]);
+document.getElementById('o').textContent='Key: users\n'+JSON.stringify(getUsers(),null,2);</script></body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 07 Task 6 — Basic Page Layout | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      line-height: 1.6;
+    }
+    a { color: #1e3a8a; }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e3a8a;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    nav a {
+      color: #e0e7ff;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: #fde68a; }
+
+    .hero {
+      height: 60vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("images/campus.jpg") center / cover;
+      color: #fff;
+      text-align: center;
+      padding-top: 20vh;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero p { opacity: 0.95; max-width: 520px; margin: 0 auto; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 16px 3rem;
+      overflow: auto;
+    }
+    .content {
+      float: left;
+      width: 70%;
+      padding-right: 1.25rem;
+    }
+    .sidebar {
+      float: right;
+      width: 28%;
+    }
+    .section {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .section h2 {
+      color: #1e3a8a;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar .notice {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.75rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+    footer {
+      clear: both;
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.25rem 16px;
+      font-size: 0.9rem;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: #1e3a8a;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .back-top:hover { background: #1e40af; }
+
+    /* spacer so page is tall enough to demonstrate sticky + scroll */
+    .spacer { height: 40vh; }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#top">CS · LGU</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#notices">Notices</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Department of Computer Science</h1>
+    <p>Lahore Garrison University — Lab 07 layout by Abdullah Imran (398)</p>
+  </section>
+
+  <div class="container">
+    <main class="content">
+      <section class="section" id="about">
+        <h2>About the Department</h2>
+        <p>
+          We offer undergraduate programmes focused on practical software skills,
+          web development, and systems foundations. This page demonstrates a sticky
+          header, hero overlay, floated content/sidebar, and a fixed back-to-top button.
+        </p>
+      </section>
+      <section class="section" id="programs">
+        <h2>Featured Programs</h2>
+        <p>
+          BSCS, BSSE and BSIT prepare students for careers in computing. Lab manuals
+          build HTML, CSS layout and later Flexbox/Grid skills in Lab 08.
+        </p>
+      </section>
+      <div class="spacer" aria-hidden="true"></div>
+    </main>
+
+    <aside class="sidebar" id="notices">
+      <div class="section">
+        <h2>Notices</h2>
+        <div class="notice">Lab 07 due on Google Classroom.</div>
+        <div class="notice">Midterm schedule will be posted soon.</div>
+        <div class="notice">Bring laptops for the next lab session.</div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Department of Computer Science · Abdullah Imran · Roll 398</p>
+  </footer>
+
+  <a class="back-top" href="#top">↑ Top</a>
+</body>
+</html>

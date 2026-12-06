@@ -1,0 +1,13 @@
+Lab Manual 1 — Task 3 Environment Setup
+Student: Laiba Butt | Roll: 266 | Section: A
+
+Installed VS Code extensions:
+- Live Server
+- Prettier - Code formatter
+
+Folder tree:
+WebLab/
+  Lab_01/
+    Task_01/ … Task_06/
+
+Format On Save: ON · Default formatter: Prettier

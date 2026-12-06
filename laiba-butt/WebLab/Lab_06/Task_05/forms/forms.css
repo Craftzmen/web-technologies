@@ -1,0 +1,11 @@
+body { font-family: Calibri, Arial, sans-serif; max-width: 440px; margin: 2rem auto; background: #ecfdf5; }
+h1 { color: #0f766e; text-align: center; }
+form { background: #fff; padding: 1.2rem; border-radius: 10px; border: 1px solid #99f6e4; }
+label { display: block; margin-top: 0.7rem; font-weight: 700; color: #0f766e; }
+input { width: 100%; padding: 0.45rem; box-sizing: border-box; border: 1px solid #99f6e4; border-radius: 6px; }
+input:focus { outline: 2px solid #0f766e; }
+fieldset { border: 1px solid #5eead4; border-radius: 8px; }
+legend { color: #0f766e; font-weight: 700; }
+input[type="submit"], button { width: auto; margin-top: 0.8rem; margin-right: 0.4rem; padding: 0.5rem 1rem; border: 0; border-radius: 6px; font-weight: 700; }
+input[type="submit"] { background: #0f766e; color: #fff; }
+button { background: #e2e8f0; }

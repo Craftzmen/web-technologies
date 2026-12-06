@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 13 Task 2 — Notes | Abdullah Imran</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f8fafc;padding:1.5rem}
+.card{max-width:480px;margin:0 auto;background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #e2e8f0}
+h1{color:#1e3a8a;font-size:1.2rem}
+input{width:70%;padding:.5rem} button{padding:.5rem .8rem;margin-left:.35rem;background:#1e3a8a;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:700}
+#clear{background:#dc2626}
+li{padding:.4rem 0;border-bottom:1px solid #e2e8f0}
+#dump{margin-top:1rem;background:#0f172a;color:#86efac;padding:.75rem;border-radius:8px;font:12px monospace;white-space:pre-wrap}
+</style></head>
+<body>
+<div class="card">
+<h1>Notes (localStorage)</h1><p>Abdullah Imran · 398</p>
+<input id="note" placeholder="Write a note"><button id="add">Save</button><button id="clear">Clear all</button>
+<ul id="list"></ul>
+<pre id="dump"></pre>
+</div>
+<script>
+const KEY='notes';
+function load(){ return JSON.parse(localStorage.getItem(KEY)||'[]'); }
+function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); render(); }
+function render(){
+  const arr=load();
+  document.getElementById('list').innerHTML=arr.map(n=>`<li>${n}</li>`).join('');
+  document.getElementById('dump').textContent='Application > Local Storage\nKey: notes\nValue: '+JSON.stringify(arr);
+}
+document.getElementById('add').addEventListener('click',()=>{
+  const t=document.getElementById('note').value.trim(); if(!t) return;
+  const arr=load(); arr.push(t); save(arr); document.getElementById('note').value='';
+});
+document.getElementById('clear').addEventListener('click',()=>{ localStorage.removeItem(KEY); render(); });
+if(!localStorage.getItem(KEY)) save(['Revise regular expressions','Submit Lab 13 on GCR']);
+else render();
+</script></body></html>

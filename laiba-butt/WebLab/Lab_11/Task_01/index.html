@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#042f2e;color:#ccfbf1;padding:1.2rem} pre{background:#022c22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style>
+</head><body><h1>Cart methods</h1><p>Laiba Butt · 266</p><pre id="out"></pre>
+<script src="cart.js"></script>
+<script>
+const basket=[{name:'Notebook',price:250,qty:4},{name:'Mouse',price:1200,qty:1},{name:'USB Cable',price:450,qty:2},{name:'Keyboard',price:2500,qty:1}];
+const lines=basket.map(i=>`${i.name}: Rs. ${i.price*i.qty}`);
+const pricey=basket.filter(i=>i.price>1000).map(i=>i.name);
+const bill=basket.reduce((s,i)=>s+i.price*i.qty,0);
+document.getElementById('out').textContent=JSON.stringify(lines,null,2)+'\nExpensive: '+JSON.stringify(pricey)+'\nTotal bill: Rs. '+bill+'\n'+JSON.stringify(basket.find(i=>i.name==='Mouse'),null,2);
+</script></body></html>

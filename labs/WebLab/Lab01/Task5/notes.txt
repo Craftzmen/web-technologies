@@ -1,0 +1,13 @@
+Lab 01 Task 5 — file:// versus Live Server
+Name: Abdullah Imran | Roll 398 | Section A
+
+file:// address (double-click):
+file:///Users/apple/University/web-tech/labs/WebLab/Lab01/Task4/index.html
+
+Live Server address:
+http://127.0.0.1:5500/Lab01/Task4/index.html
+
+Difference:
+Live Server uses the HTTP protocol through a local web server and auto-reloads
+when the file is saved. The file:// method opens the file directly from disk
+with no server and does not auto-reload on save.

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>398 Lab 07 Report</title>
+<style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; overflow-x: auto; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+.answer { margin-bottom: 0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 7</h1>
+  <p>CSS Box Model, Positioning, Cards, Content Sections and Basic Page Layout</p>
+  <div class="meta">
+    <table>
+      <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+      <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+      <tr><td><strong>Section</strong></td><td>A</td></tr>
+      <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>3. Laboratory Tasks</h2>
+<div class="task">
+  <h3>TASK 1: Understanding the Box Model</h3>
+  <h4>boxmodel.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 07 Task 1 — Box Model | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: content-box; }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background: #f3f4f6;
+      color: #111;
+    }
+    h1 { margin-bottom: 1rem; color: #1e3a8a; }
+    .row { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .box {
+      width: 300px;
+      padding: 20px;
+      border: 5px solid #1e3a8a;
+      background: #dbeafe;
+    }
+    .content-box { box-sizing: content-box; }
+    .border-box { box-sizing: border-box; }
+    .label { font-weight: 700; margin-bottom: 0.5rem; }
+    #results {
+      background: #111;
+      color: #9f9;
+      padding: 1rem;
+      border-radius: 8px;
+      font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Task 1: Understanding the Box Model&lt;/h1&gt;
+  &lt;p style=&quot;margin-bottom:1rem&quot;&gt;Abdullah Imran · Roll 398 · Section A&lt;/p&gt;
+
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;label&quot;&gt;content-box&lt;/div&gt;
+      &lt;div class=&quot;box content-box&quot; id=&quot;cb&quot;&gt;width:300 + padding:20×2 + border:5×2&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;label&quot;&gt;border-box&lt;/div&gt;
+      &lt;div class=&quot;box border-box&quot; id=&quot;bb&quot;&gt;width includes padding + border&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;pre id=&quot;results&quot;&gt;&lt;/pre&gt;
+
+  &lt;script&gt;
+    const cb = document.getElementById(&quot;cb&quot;);
+    const bb = document.getElementById(&quot;bb&quot;);
+    document.getElementById(&quot;results&quot;).textContent =
+      &quot;box content-box -&gt; &quot; + cb.offsetWidth + &quot;px\n&quot; +
+      &quot;box border-box  -&gt; &quot; + bb.offsetWidth + &quot;px\n\n&quot; +
+      &quot;Explanation:\n&quot; +
+      &quot;content-box: 300 + 20+20 + 5+5 = 350px\n&quot; +
+      &quot;border-box: width already includes padding and border = 300px&quot;;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab07/task1_boxmodel.png' alt='content-box 350px vs border-box 300px (address bar visible)'><p class='cap'>content-box 350px vs border-box 300px (address bar visible)</p></figure>
+</div>
+<div class="task">
+  <h3>TASK 2: Product Card with Badge and Hover Effect</h3>
+  <h4>card.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 07 Task 2 — Product Card | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      position: relative;
+      width: 280px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      z-index: 2;
+    }
+    .card-body { padding: 16px; }
+    .card-body h3 { color: #1e3a8a; margin-bottom: 0.35rem; }
+    .price {
+      color: #0f766e;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn:hover { background: #1e40af; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;span class=&quot;badge&quot;&gt;SALE&lt;/span&gt;
+    &lt;img src=&quot;images/product.jpg&quot; alt=&quot;Web course product&quot;&gt;
+    &lt;div class=&quot;card-body&quot;&gt;
+      &lt;h3&gt;Web Technologies Kit&lt;/h3&gt;
+      &lt;p class=&quot;price&quot;&gt;Rs. 2,499&lt;/p&gt;
+      &lt;p style=&quot;margin-bottom:0.85rem;color:#475569;font-size:0.95rem;&quot;&gt;
+        HTML, CSS starter pack for Lab 07 practice.
+      &lt;/p&gt;
+      &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Buy now&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab07/task2_card.png' alt='Product card with SALE badge and hover lift'><p class='cap'>Product card with SALE badge and hover lift</p></figure>
+</div>
+
+<h2>4. Conceptual Student Tasks</h2>
+<div class="task">
+  <h3>TASK 3: Box model experiment</h3>
+  <h4>box-experiment.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 07 Task 3 — Box Model Experiment | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background: #f8fafc;
+      color: #111;
+    }
+    h1, h2 { color: #1e3a8a; }
+    .box {
+      width: 300px;
+      padding: 20px;
+      border: 5px solid #1e3a8a;
+      background: #e0e7ff;
+      margin-bottom: 1rem;
+    }
+    .content-box { box-sizing: content-box; }
+    .border-box { box-sizing: border-box; }
+    .collapse-demo {
+      max-width: 480px;
+      margin-top: 1.5rem;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 1rem;
+    }
+    .collapse-demo p {
+      background: #fef3c7;
+      margin: 20px 0 30px;
+      /* adjacent vertical margins collapse to max(20,30)=30 */
+      padding: 8px;
+    }
+    #out {
+      background: #0f172a;
+      color: #86efac;
+      padding: 1rem;
+      border-radius: 8px;
+      font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      margin-top: 1rem;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Task 3: Box Model Experiment&lt;/h1&gt;
+  &lt;p&gt;Abdullah Imran · Roll 398&lt;/p&gt;
+
+  &lt;div class=&quot;box content-box&quot; id=&quot;a&quot;&gt;content-box (expect 350px)&lt;/div&gt;
+  &lt;div class=&quot;box border-box&quot; id=&quot;b&quot;&gt;border-box (expect 300px)&lt;/div&gt;
+
+  &lt;div class=&quot;collapse-demo&quot;&gt;
+    &lt;h2&gt;Margin collapsing&lt;/h2&gt;
+    &lt;p&gt;Paragraph A — margin-bottom: 20px (via shorthand above)&lt;/p&gt;
+    &lt;p style=&quot;margin-top:30px;margin-bottom:0;&quot;&gt;Paragraph B — margin-top: 30px. Combined gap ≈ 30px (not 50px).&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;
+  &lt;script&gt;
+    const a = document.getElementById(&quot;a&quot;);
+    const b = document.getElementById(&quot;b&quot;);
+    document.getElementById(&quot;out&quot;).textContent =
+      &quot;DevTools / offsetWidth:\n&quot; +
+      &quot;content-box -&gt; &quot; + a.offsetWidth + &quot;px  (300+40+10)\n&quot; +
+      &quot;border-box  -&gt; &quot; + b.offsetWidth + &quot;px  (width includes padding+border)\n\n&quot; +
+      &quot;Margin collapsing: vertical margins of adjacent blocks merge into the larger value.&quot;;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab07/task3_experiment.png' alt='Widths 350px / 300px plus margin collapsing demo'><p class='cap'>Widths 350px / 300px plus margin collapsing demo</p></figure>
+</div>
+<div class="task">
+  <h3>TASK 4: Profile card</h3>
+  <h4>profile-card.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 07 Task 4 — Profile Card | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+      padding: 2rem;
+    }
+    .profile-card {
+      position: relative;
+      width: 320px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .profile-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    }
+    .online {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #1e3a8a;
+      margin-bottom: 0.85rem;
+    }
+    h2 { color: #1e3a8a; margin-bottom: 0.2rem; }
+    .title { color: #64748b; font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .bio { color: #334155; font-size: 0.92rem; margin-bottom: 1.1rem; line-height: 1.5; }
+    .social { display: flex; gap: 0.5rem; justify-content: center; }
+    .social a {
+      display: inline-block;
+      padding: 8px 12px;
+      background: #1e3a8a;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .social a:hover { background: #1e40af; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;article class=&quot;profile-card&quot;&gt;
+    &lt;span class=&quot;online&quot;&gt;Online&lt;/span&gt;
+    &lt;img class=&quot;avatar&quot; src=&quot;images/avatar.jpg&quot; alt=&quot;Photo of Abdullah Imran&quot;&gt;
+    &lt;h2&gt;Abdullah Imran&lt;/h2&gt;
+    &lt;p class=&quot;title&quot;&gt;BSCS Student · Roll 398&lt;/p&gt;
+    &lt;p class=&quot;bio&quot;&gt;Frontend learner at Lahore Garrison University. Building Lab 07 cards and layouts.&lt;/p&gt;
+    &lt;div class=&quot;social&quot;&gt;
+      &lt;a href=&quot;#&quot;&gt;GitHub&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;LinkedIn&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;Email&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab07/task4_profile.png' alt='Centred profile card with Online badge'><p class='cap'>Centred profile card with Online badge</p></figure>
+</div>
+<div class="task">
+  <h3>TASK 5: Course cards section</h3>
+  <h4>courses.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 07 Task 5 — Course Cards | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2rem 1rem 3rem;
+    }
+    h1 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 1.75rem;
+    }
+    .cards {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .card {
+      width: 280px;
+      display: inline-block;
+      vertical-align: top;
+      margin: 10px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body { padding: 16px; }
+    .card-body h3 { color: #1e3a8a; margin-bottom: 0.4rem; font-size: 1.05rem; }
+    .card-body p { color: #475569; font-size: 0.92rem; margin-bottom: 0.9rem; line-height: 1.45; }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;CS Department Courses&lt;/h1&gt;
+  &lt;p class=&quot;subtitle&quot;&gt;Abdullah Imran · Lab 07 Task 5 · reusable .card class&lt;/p&gt;
+
+  &lt;div class=&quot;cards&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course1.jpg&quot; alt=&quot;Web Technologies&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Web Technologies&lt;/h3&gt;
+        &lt;p&gt;Learn HTML, CSS and JavaScript fundamentals.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course2.jpg&quot; alt=&quot;Database Systems&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Database Systems&lt;/h3&gt;
+        &lt;p&gt;Relational modelling, SQL queries and transactions.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course3.jpg&quot; alt=&quot;Operating Systems&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Operating Systems&lt;/h3&gt;
+        &lt;p&gt;Processes, memory management and file systems.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course4.jpg&quot; alt=&quot;Computer Networks&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Computer Networks&lt;/h3&gt;
+        &lt;p&gt;TCP/IP, routing, and application-layer protocols.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course5.jpg&quot; alt=&quot;Software Engineering&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Software Engineering&lt;/h3&gt;
+        &lt;p&gt;Requirements, design patterns and testing practices.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course6.jpg&quot; alt=&quot;Artificial Intelligence&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Artificial Intelligence&lt;/h3&gt;
+        &lt;p&gt;Search, knowledge representation and ML basics.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab07/task5_courses.png' alt='Six reusable .card course cards in rows'><p class='cap'>Six reusable .card course cards in rows</p></figure>
+</div>
+<div class="task">
+  <h3>TASK 6: Basic page layout</h3>
+  <h4>layout.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 07 Task 6 — Basic Page Layout | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      line-height: 1.6;
+    }
+    a { color: #1e3a8a; }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e3a8a;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    nav a {
+      color: #e0e7ff;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: #fde68a; }
+
+    .hero {
+      height: 60vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url(&quot;images/campus.jpg&quot;) center / cover;
+      color: #fff;
+      text-align: center;
+      padding-top: 20vh;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero p { opacity: 0.95; max-width: 520px; margin: 0 auto; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 16px 3rem;
+      overflow: auto;
+    }
+    .content {
+      float: left;
+      width: 70%;
+      padding-right: 1.25rem;
+    }
+    .sidebar {
+      float: right;
+      width: 28%;
+    }
+    .section {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .section h2 {
+      color: #1e3a8a;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar .notice {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.75rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+    footer {
+      clear: both;
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.25rem 16px;
+      font-size: 0.9rem;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: #1e3a8a;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .back-top:hover { background: #1e40af; }
+
+    /* spacer so page is tall enough to demonstrate sticky + scroll */
+    .spacer { height: 40vh; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body id=&quot;top&quot;&gt;
+  &lt;header class=&quot;site-header&quot;&gt;
+    &lt;div class=&quot;header-inner&quot;&gt;
+      &lt;a class=&quot;logo&quot; href=&quot;#top&quot;&gt;CS · LGU&lt;/a&gt;
+      &lt;nav&gt;
+        &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;
+        &lt;a href=&quot;#programs&quot;&gt;Programs&lt;/a&gt;
+        &lt;a href=&quot;#notices&quot;&gt;Notices&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;section class=&quot;hero&quot;&gt;
+    &lt;h1&gt;Department of Computer Science&lt;/h1&gt;
+    &lt;p&gt;Lahore Garrison University — Lab 07 layout by Abdullah Imran (398)&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;main class=&quot;content&quot;&gt;
+      &lt;section class=&quot;section&quot; id=&quot;about&quot;&gt;
+        &lt;h2&gt;About the Department&lt;/h2&gt;
+        &lt;p&gt;
+          We offer undergraduate programmes focused on practical software skills,
+          web development, and systems foundations. This page demonstrates a sticky
+          header, hero overlay, floated content/sidebar, and a fixed back-to-top button.
+        &lt;/p&gt;
+      &lt;/section&gt;
+      &lt;section class=&quot;section&quot; id=&quot;programs&quot;&gt;
+        &lt;h2&gt;Featured Programs&lt;/h2&gt;
+        &lt;p&gt;
+          BSCS, BSSE and BSIT prepare students for careers in computing. Lab manuals
+          build HTML, CSS layout and later Flexbox/Grid skills in Lab 08.
+        &lt;/p&gt;
+      &lt;/section&gt;
+      &lt;div class=&quot;spacer&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;/main&gt;
+
+    &lt;aside class=&quot;sidebar&quot; id=&quot;notices&quot;&gt;
+      &lt;div class=&quot;section&quot;&gt;
+        &lt;h2&gt;Notices&lt;/h2&gt;
+        &lt;div class=&quot;notice&quot;&gt;Lab 07 due on Google Classroom.&lt;/div&gt;
+        &lt;div class=&quot;notice&quot;&gt;Midterm schedule will be posted soon.&lt;/div&gt;
+        &lt;div class=&quot;notice&quot;&gt;Bring laptops for the next lab session.&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Department of Computer Science · Abdullah Imran · Roll 398&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;a class=&quot;back-top&quot; href=&quot;#top&quot;&gt;↑ Top&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab07/task6_layout.png' alt='Sticky header, hero, 70/28 content/sidebar, fixed Back to top'><p class='cap'>Sticky header, hero, 70/28 content/sidebar, fixed Back to top</p></figure>
+</div>
+
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Total width (content-box): width 200px, padding 15px, border 3px, margin 10px</strong><br>
+Content + padding + border = 200 + 15+15 + 3+3 = <strong>236px</strong> occupied by the border box.
+Including horizontal margins: 236 + 10+10 = <strong>256px</strong> of total space used in the layout.</div>
+<div class="answer"><strong>2. Absolute vs fixed positioning</strong><br>
+<strong>absolute</strong> is positioned relative to the nearest positioned ancestor and scrolls with the page.
+<strong>fixed</strong> is positioned relative to the viewport and stays in place while scrolling.</div>
+<div class="answer"><strong>3. Effect of overflow: hidden on a card with an image</strong><br>
+It clips content that overflows the card’s padding box — so a full-width image is clipped to the card’s border-radius (rounded corners).</div>
+<div class="answer"><strong>4. inline vs inline-block</strong><br>
+<strong>inline</strong> flows in text and ignores width/height. <strong>inline-block</strong> also flows inline but accepts width, height, padding and margins like a block.</div>
+
+<h2>6. Conclusion</h2>
+<p>I compared content-box and border-box widths, built product and profile cards with absolute badges and hover lift, created a reusable course-card section, and assembled a sticky-header page layout with hero, floated columns and a fixed back-to-top button.</p>
+
+</body>
+</html>

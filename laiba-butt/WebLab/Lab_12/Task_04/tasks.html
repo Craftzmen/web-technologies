@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasks — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;padding:1.4rem}
+.box{max-width:460px;margin:0 auto;background:#fff;border:1px solid #99f6e4;border-radius:14px;padding:1.2rem}
+h1{color:#0f766e;font-size:1.2rem} .row{display:flex;gap:.4rem} input{flex:1;padding:.45rem}
+button{padding:.45rem .8rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+li{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #ccfbf1;cursor:pointer}
+li.done span{text-decoration:line-through;color:#64748b} .x{background:#dc2626}</style></head>
+<body><div class="box"><h1>Task list</h1><p>Laiba Butt · 266</p>
+<div class="row"><input id="in" placeholder="New task"><button id="add">Add</button></div>
+<ul id="list"></ul><p id="stats">0 of 0 done</p></div>
+<script>
+const list=document.getElementById('list'), input=document.getElementById('in'), stats=document.getElementById('stats');
+function upd(){const a=list.querySelectorAll('li').length,d=list.querySelectorAll('li.done').length; stats.textContent=`${d} of ${a} done`;}
+function add(){const t=input.value.trim(); if(!t)return; const li=document.createElement('li'); li.innerHTML=`<span>${t}</span><button class="x" type="button">✕</button>`; list.appendChild(li); input.value=''; upd();}
+document.getElementById('add').addEventListener('click',add);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')add();});
+list.addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.parentElement.remove();upd();} else if(e.target.closest('li')){e.target.closest('li').classList.toggle('done');upd();}});
+</script></body></html>

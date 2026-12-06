@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 07 Task 2 — Product Card | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      position: relative;
+      width: 280px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      z-index: 2;
+    }
+    .card-body { padding: 16px; }
+    .card-body h3 { color: #1e3a8a; margin-bottom: 0.35rem; }
+    .price {
+      color: #0f766e;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn:hover { background: #1e40af; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">SALE</span>
+    <img src="images/product.jpg" alt="Web course product">
+    <div class="card-body">
+      <h3>Web Technologies Kit</h3>
+      <p class="price">Rs. 2,499</p>
+      <p style="margin-bottom:0.85rem;color:#475569;font-size:0.95rem;">
+        HTML, CSS starter pack for Lab 07 practice.
+      </p>
+      <a href="#" class="btn">Buy now</a>
+    </div>
+  </div>
+</body>
+</html>

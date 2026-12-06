@@ -1,11 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3 | Student Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lab-3.css">
 </head>
 <body>
-    
+  <header>
+    <p class="eyebrow">Lab 03 — HTML Profile</p>
+    <h1>Student Profile</h1>
+  </header>
+
+  <main>
+    <section class="profile-card" aria-labelledby="profile-heading">
+      <img
+        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=200&amp;h=200&amp;q=80"
+        alt="Abdullah Imran profile photo"
+        width="120"
+        height="120"
+        class="avatar">
+      <div>
+        <h2 id="profile-heading">Abdullah Imran</h2>
+        <p class="program">BS Computer Science · Lahore Garrison University</p>
+        <p>
+          I am a <strong>Frontend Engineer</strong> who enjoys building modern web
+          applications using technologies like React and Next.js. I am
+          <em>passionate about learning new technologies</em> and improving
+          my programming skills. I am currently studying
+          <abbr title="Bachelor of Science in Computer Science">BSCS</abbr>
+          and I enjoy reading <cite>Clean Code</cite> to improve my development skills.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <ul class="skills">
+        <li>HTML &amp; CSS</li>
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>Git</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Degree</th>
+            <th>Institution</th>
+            <th>Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BSCS</td>
+            <td>Lahore Garrison University</td>
+            <td>2022 – Present</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p>Email: <a href="mailto:abdullah.imran@example.com">abdullah.imran@example.com</a></p>
+      <p>Portfolio: <a href="https://example.com" target="_blank" rel="noopener">example.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Abdullah Imran</p>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>266 Lab Manual 02</title>
+<style>
+@page { size: A4; margin: 14mm 12mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: Calibri, Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  color: #134e4a;
+  margin: 0;
+}
+.band {
+  background: #0f766e;
+  color: #ecfdf5;
+  padding: 14px 18px;
+  margin: -2mm -2mm 18px -2mm;
+}
+.band h1 { margin: 0; font-size: 16pt; color: #fff; border: 0; padding: 0; }
+.band .sub { opacity: 0.9; font-size: 10pt; margin-top: 4px; }
+.student {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 18px;
+}
+.student strong { color: #0f766e; }
+h2 {
+  font-size: 13pt;
+  color: #0f766e;
+  border-left: 5px solid #0f766e;
+  padding-left: 10px;
+  margin: 1.3rem 0 0.7rem;
+}
+.card {
+  background: #fff;
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  margin: 0.9rem 0 1.1rem;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+.card-head {
+  background: #ccfbf1;
+  color: #0f766e;
+  font-weight: 700;
+  padding: 8px 12px;
+  font-size: 11pt;
+}
+.card-body { padding: 10px 12px 12px; }
+.label {
+  display: inline-block;
+  background: #0f766e;
+  color: #fff;
+  font-size: 8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin: 8px 0 4px;
+}
+.src-wrap { border: 1px solid #134e4a; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+.src-bar { background: #134e4a; color: #99f6e4; font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; padding: 5px 10px; }
+.src-wrap pre {
+  margin: 0;
+  background: #042f2e;
+  color: #ecfdf5;
+  padding: 10px;
+  font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.shot {
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.shot img { display: block; width: 100%; height: auto; }
+.shot .cap {
+  background: #0f766e;
+  color: #ecfdf5;
+  font-size: 8.5pt;
+  padding: 5px 10px;
+  margin: 0;
+}
+dl.qa { margin: 0.4rem 0 1rem; }
+dl.qa dt {
+  font-weight: 700;
+  color: #0f766e;
+  margin-top: 0.65rem;
+}
+dl.qa dd { margin: 0.2rem 0 0 0; color: #334155; }
+.conclusion {
+  background: #f0fdfa;
+  border-left: 5px solid #f59e0b;
+  padding: 10px 12px;
+  border-radius: 0 8px 8px 0;
+}
+</style></head><body>
+<div class="band">
+  <h1>Laboratory Manual 02</h1>
+  <div class="sub">Lahore Garrison University · Department of Computer Science · CDE6501</div>
+  <div class="sub">URLs, DNS and HTTP with Developer Tools</div>
+</div>
+<div class="student">
+  <div><strong>Name</strong><br>Laiba Butt</div>
+  <div><strong>Roll No.</strong><br>266</div>
+  <div><strong>Section</strong><br>A</div>
+  <div><strong>Instructor</strong><br>Areeb-ur-Rehman</div>
+</div>
+<h2>Laboratory Tasks</h2><section class='card'><div class='card-head'>Task 01 — Dissecting a URL</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · url-parts.txt</div><pre>URL: https://www.lgu.edu.pk:443/admissions/programs.html?dept=cs&amp;year=2026#fees
+
+Scheme   : https
+Host     : www.lgu.edu.pk
+Port     : 443
+Path     : /admissions/programs.html
+Query    : ?dept=cs&amp;year=2026
+Fragment : #fees
+</pre></div></div></section><section class='card'><div class='card-head'>Task 02 — Status codes via fetch</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · index.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Fetch Status Demo — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;HTTP Status Demo&lt;/h1&gt;
+  &lt;p&gt;Prepared by Laiba Butt. Check Console / page output for fetch results.&lt;/p&gt;
+  &lt;pre id=&quot;log&quot;&gt;Loading…&lt;/pre&gt;
+  &lt;script&gt;
+    (async () =&gt; {
+      const log = document.getElementById(&#x27;log&#x27;);
+      const ok = await fetch(location.pathname);
+      log.textContent = &#x27;Status: &#x27; + ok.status + &#x27; &#x27; + ok.statusText +
+        &#x27;\ncontent-type: &#x27; + ok.headers.get(&#x27;content-type&#x27;);
+      const miss = await fetch(&#x27;missing-page.html&#x27;);
+      log.textContent += &#x27;\nStatus: &#x27; + miss.status;
+    })();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_02/t02_fetch.png' alt='200 and 404 statuses'><p class='cap'>200 and 404 statuses</p></figure></div></section><h2>Conceptual Student Tasks</h2><section class='card'><div class='card-head'>Task 03 — URL table</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · url-table.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;URL Table — Laiba Butt&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Calibri, Arial, sans-serif; margin: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { border: 1px solid #94a3b8; padding: 7px; text-align: left; }
+    th { background: #0f766e; color: #fff; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;URL Dissection Table&lt;/h1&gt;
+  &lt;p&gt;Laiba Butt · Roll 266 · Section A&lt;/p&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;URL&lt;/th&gt;&lt;th&gt;Scheme&lt;/th&gt;&lt;th&gt;Host&lt;/th&gt;&lt;th&gt;Port&lt;/th&gt;&lt;th&gt;Path&lt;/th&gt;&lt;th&gt;Query&lt;/th&gt;&lt;th&gt;Fragment&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;https://www.lgu.edu.pk/&lt;/td&gt;&lt;td&gt;https&lt;/td&gt;&lt;td&gt;www.lgu.edu.pk&lt;/td&gt;&lt;td&gt;default&lt;/td&gt;&lt;td&gt;/&lt;/td&gt;&lt;td&gt;none&lt;/td&gt;&lt;td&gt;none&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;http://127.0.0.1:5500/Lab_01/index.html&lt;/td&gt;&lt;td&gt;http&lt;/td&gt;&lt;td&gt;127.0.0.1&lt;/td&gt;&lt;td&gt;5500&lt;/td&gt;&lt;td&gt;/Lab_01/index.html&lt;/td&gt;&lt;td&gt;none&lt;/td&gt;&lt;td&gt;none&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;https://www.google.com/search?q=web+development&amp;amp;hl=en&lt;/td&gt;&lt;td&gt;https&lt;/td&gt;&lt;td&gt;www.google.com&lt;/td&gt;&lt;td&gt;default&lt;/td&gt;&lt;td&gt;/search&lt;/td&gt;&lt;td&gt;?q=web+development&amp;amp;hl=en&lt;/td&gt;&lt;td&gt;none&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;https://en.wikipedia.org/wiki/HTTP#Status_codes&lt;/td&gt;&lt;td&gt;https&lt;/td&gt;&lt;td&gt;en.wikipedia.org&lt;/td&gt;&lt;td&gt;default&lt;/td&gt;&lt;td&gt;/wiki/HTTP&lt;/td&gt;&lt;td&gt;none&lt;/td&gt;&lt;td&gt;#Status_codes&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;https://www.youtube.com/watch?v=abc123&amp;amp;t=60s&lt;/td&gt;&lt;td&gt;https&lt;/td&gt;&lt;td&gt;www.youtube.com&lt;/td&gt;&lt;td&gt;default&lt;/td&gt;&lt;td&gt;/watch&lt;/td&gt;&lt;td&gt;?v=abc123&amp;amp;t=60s&lt;/td&gt;&lt;td&gt;none&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_02/t03_urls.png' alt='Five-row dissection table'><p class='cap'>Five-row dissection table</p></figure></div></section><section class='card'><div class='card-head'>Task 04 — DNS lookup</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · dns-notes.txt</div><pre>DNS Lookup notes — Laiba Butt (266)
+
+Commands: nslookup / ping for www.lgu.edu.pk and www.google.com
+
+Large sites publish several A records. Resolvers may return different IPs
+from that set because of caching (TTL) and load balancing.
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_02/t04_dns.png' alt='nslookup / ping output'><p class='cap'>nslookup / ping output</p></figure></div></section><section class='card'><div class='card-head'>Task 05 — Network inspection</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · network-summary.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Network Summary — Laiba Butt&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Calibri, Arial, sans-serif; margin: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #94a3b8; padding: 8px; }
+    th { background: #0f766e; color: #fff; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Network Panel Summary&lt;/h1&gt;
+  &lt;p&gt;Target: https://www.lgu.edu.pk — recorded by Laiba Butt&lt;/p&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Field&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Method&lt;/td&gt;&lt;td&gt;GET&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Document status&lt;/td&gt;&lt;td&gt;200 OK&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Content-Type&lt;/td&gt;&lt;td&gt;text/html&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;http (no s)&lt;/td&gt;&lt;td&gt;Redirect to https (301/302 + Location)&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Disable cache&lt;/td&gt;&lt;td&gt;Higher transfer size; fewer 304 hits&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_02/t05_network.png' alt='Summary table for LGU site'><p class='cap'>Summary table for LGU site</p></figure></div></section><section class='card'><div class='card-head'>Task 06 — Own page 200 / 404</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · index.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Own Page HTTP — Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Lab 02 Task 6&lt;/h1&gt;
+  &lt;p&gt;Page by Laiba Butt for Network / fetch checks.&lt;/p&gt;
+  &lt;p id=&quot;out&quot;&gt;…&lt;/p&gt;
+  &lt;script&gt;
+    fetch(location.pathname).then(r =&gt; {
+      document.getElementById(&#x27;out&#x27;).textContent = r.status + &#x27; · &#x27; + r.headers.get(&#x27;content-type&#x27;);
+      console.log(r.status, r.headers.get(&#x27;content-type&#x27;));
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_02/t06_http.png' alt='Own page over HTTP'><p class='cap'>Own page over HTTP</p></figure></div></section>
+<h2>Critical Thinking Questions</h2>
+<dl class="qa">
+  <dt>Q1. Why is the fragment never sent?</dt>
+  <dd>It only positions content inside the page after download; the browser omits it from the request.</dd>
+  <dt>Q2. GET vs POST</dt>
+  <dd>GET retrieves data (often via query string). POST sends data in the body (e.g. login).</dd>
+  <dt>Q3. Meaning of 304?</dt>
+  <dd>Not Modified — cached copy is reused, so less data is transferred.</dd>
+  <dt>Q4. HTTP vs HTTPS (three differences)</dt>
+  <dd>Encryption, certificate authentication, default ports 80 vs 443.</dd>
+  <dt>Q5. Typing www.lgu.edu.pk and pressing Enter</dt>
+  <dd>DNS → TCP/TLS → HTTP GET → HTML response → more requests for CSS/JS/images → render.</dd>
+</dl>
+<h2>Conclusion</h2>
+<div class="conclusion">I broke down URLs, ran DNS lookups, and verified HTTP statuses for both a real site and my local page.</div>
+</body></html>

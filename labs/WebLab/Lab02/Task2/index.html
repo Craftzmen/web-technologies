@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 02 Task 2 — Fetch Status Codes</title>
+</head>
+<body>
+  <h1>Lab 02 — Fetch Demo Page</h1>
+  <p>Open DevTools Console and run fetch() against this page and a missing page.</p>
+  <pre id="out">Open Console to see fetch results...</pre>
+  <script>
+    async function demo() {
+      const out = document.getElementById("out");
+      try {
+        const ok = await fetch(location.pathname);
+        out.textContent += "\nStatus: " + ok.status + " " + ok.statusText;
+        out.textContent += "\ncontent-type: " + ok.headers.get("content-type");
+        out.textContent += "\ncontent-length: " + (ok.headers.get("content-length") || "(chunked)");
+      } catch (e) {
+        out.textContent += "\nError: " + e;
+      }
+      try {
+        const miss = await fetch("nothing-missing.html");
+        out.textContent += "\nStatus: " + miss.status;
+      } catch (e) {
+        out.textContent += "\nMissing fetch error: " + e;
+      }
+    }
+    demo();
+  </script>
+</body>
+</html>

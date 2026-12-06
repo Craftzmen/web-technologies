@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>398 Lab 14 Report</title><style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+.answer { margin-bottom: 0.8rem; }
+</style></head><body>
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 14</h1>
+  <p>Node.js and Express: Building a Simple Server-Side Form Processor</p>
+  <div class="meta"><table>
+    <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+    <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+    <tr><td><strong>Section</strong></td><td>A</td></tr>
+    <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+  </table></div>
+</div><h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: First Express Server with Routes</h3><h4>app.js</h4><pre class='code'>const express = require(&quot;express&quot;);
+const app = express();
+const PORT = 3001;
+app.get(&quot;/&quot;, (req, res) =&gt; res.send(&quot;&lt;h1&gt;Lab 14 Task 1 — Abdullah Imran&lt;/h1&gt;&lt;p&gt;&lt;a href=&#x27;/greet?name=Ali&#x27;&gt;/greet?name=Ali&lt;/a&gt; · &lt;a href=&#x27;/square/7&#x27;&gt;/square/7&lt;/a&gt;&lt;/p&gt;&quot;));
+app.get(&quot;/greet&quot;, (req, res) =&gt; {
+  const name = req.query.name || &quot;Guest&quot;;
+  res.send(`&lt;h1&gt;Hello, ${name}!&lt;/h1&gt;&lt;p&gt;Query string demo · Roll 398&lt;/p&gt;`);
+});
+app.get(&quot;/square/:n&quot;, (req, res) =&gt; {
+  const n = Number(req.params.n);
+  res.send(`&lt;h1&gt;${n}² = ${n * n}&lt;/h1&gt;`);
+});
+app.listen(PORT, () =&gt; console.log(`Server running at http://localhost:${PORT}`));
+</pre><h4>package.json</h4><pre class='code'>{
+  &quot;name&quot;: &quot;lab14-task1-abdullah&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;main&quot;: &quot;app.js&quot;,
+  &quot;dependencies&quot;: {
+    &quot;express&quot;: &quot;^4.22.3&quot;
+  }
+}
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t1_home.png' alt='Home with route links'><p class='cap'>Home with route links</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t1_greet.png' alt='/greet?name=Ali'><p class='cap'>/greet?name=Ali</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t1_square.png' alt='/square/7'><p class='cap'>/square/7</p></figure></div><div class='task'><h3>TASK 2: Processing a Contact Form on the Server</h3><h4>server.js</h4><pre class='code'>const express = require(&quot;express&quot;);
+const app = express();
+const PORT = 3002;
+app.use(express.static(&quot;public&quot;));
+app.use(express.urlencoded({ extended: true }));
+app.post(&quot;/contact&quot;, (req, res) =&gt; {
+  const { name, message } = req.body;
+  console.log(`New message from ${name || &quot;(empty)&quot;}`);
+  if (!name || !message) {
+    return res.status(400).send(&quot;&lt;h1&gt;400 Invalid data&lt;/h1&gt;&lt;p&gt;Name and message required. &lt;a href=&#x27;/contact.html&#x27;&gt;Go back&lt;/a&gt;&lt;/p&gt;&quot;);
+  }
+  res.send(`&lt;h1&gt;Thank you, ${name}!&lt;/h1&gt;&lt;p&gt;We received: ${message}&lt;/p&gt;&lt;p&gt;Abdullah Imran Lab 14 Task 2&lt;/p&gt;`);
+});
+app.listen(PORT, () =&gt; console.log(`Open http://localhost:${PORT}/contact.html`));
+</pre><h4>public/contact.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Contact | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;body{font-family:Arial,sans-serif;padding:1.5rem;background:#eef2ff} form{max-width:400px;background:#fff;padding:1.25rem;border-radius:12px}
+input,textarea{width:100%;padding:.5rem;margin:.35rem 0;box-sizing:border-box} button{padding:.55rem 1rem;background:#1e3a8a;color:#fff;border:0;border-radius:6px;font-weight:700}&lt;/style&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Contact Form&lt;/h1&gt;&lt;p&gt;Abdullah Imran · 398&lt;/p&gt;
+&lt;form action=&quot;/contact&quot; method=&quot;POST&quot;&gt;
+&lt;input name=&quot;name&quot; placeholder=&quot;Your name&quot;&gt;
+&lt;textarea name=&quot;message&quot; rows=&quot;4&quot; placeholder=&quot;Message&quot;&gt;&lt;/textarea&gt;
+&lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t2_form.png' alt='Contact form'><p class='cap'>Contact form</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t2_ok.png' alt='POST /contact thank-you'><p class='cap'>POST /contact thank-you</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: Setup and first route</h3><h4>server.js</h4><pre class='code'>const express=require(&quot;express&quot;); const app=express(); const PORT=3003;
+app.use(express.static(&quot;public&quot;));
+app.get(&quot;/about&quot;,(req,res)=&gt;res.send(&quot;&lt;h1&gt;About&lt;/h1&gt;&lt;p&gt;Node + Express setup by Abdullah Imran&lt;/p&gt;&quot;));
+app.listen(PORT,()=&gt;console.log(`Server running at http://localhost:${PORT}`));
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t3.png' alt='Static home + /about'><p class='cap'>Static home + /about</p></figure></div><div class='task'><h3>TASK 4: Process registration form data</h3><h4>server.js</h4><pre class='code'>const express = require(&quot;express&quot;);
+const fs = require(&quot;fs&quot;);
+const path = require(&quot;path&quot;);
+const app = express();
+const PORT = 3004;
+const FILE = path.join(__dirname, &quot;data&quot;, &quot;students.json&quot;);
+app.use(express.static(&quot;public&quot;));
+app.use(express.urlencoded({ extended: true }));
+app.use((req, res, next) =&gt; { console.log(req.method, req.url); next(); });
+
+const escapeHtml = (s=&quot;&quot;) =&gt; String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, c =&gt; ({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;})[c]);
+const readAll = () =&gt; fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, &quot;utf8&quot;)) : [];
+const writeAll = list =&gt; fs.writeFileSync(FILE, JSON.stringify(list, null, 2));
+
+app.post(&quot;/register&quot;, (req, res) =&gt; {
+  const { name, email, phone, program, semester } = req.body;
+  const errors = [];
+  if (!name || !name.trim()) errors.push(&quot;Name is required&quot;);
+  if (!email || !email.includes(&quot;@&quot;)) errors.push(&quot;Valid email is required&quot;);
+  if (!/^03[0-9]{9}$/.test(phone || &quot;&quot;)) errors.push(&quot;Phone must be 03XXXXXXXXX&quot;);
+  const sem = Number(semester);
+  if (!sem || sem &lt; 1 || sem &gt; 8) errors.push(&quot;Semester must be 1-8&quot;);
+  if (errors.length) {
+    return res.status(400).send(`&lt;h1&gt;400 Bad Request&lt;/h1&gt;&lt;ul&gt;${errors.map(e=&gt;`&lt;li&gt;${escapeHtml(e)}&lt;/li&gt;`).join(&quot;&quot;)}&lt;/ul&gt;&lt;a href=&quot;/&quot;&gt;Go back&lt;/a&gt;`);
+  }
+  const record = { id: Date.now(), name: name.trim(), email, phone, program, semester: sem, createdAt: new Date().toISOString() };
+  const all = readAll(); all.push(record); writeAll(all);
+  res.send(`&lt;h1&gt;Registered&lt;/h1&gt;&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot;&gt;&lt;tr&gt;&lt;th&gt;Field&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;ID&lt;/td&gt;&lt;td&gt;${record.id}&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Name&lt;/td&gt;&lt;td&gt;${escapeHtml(record.name)}&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Email&lt;/td&gt;&lt;td&gt;${escapeHtml(record.email)}&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Phone&lt;/td&gt;&lt;td&gt;${escapeHtml(record.phone)}&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Program&lt;/td&gt;&lt;td&gt;${escapeHtml(record.program)}&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Semester&lt;/td&gt;&lt;td&gt;${record.semester}&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+  &lt;p&gt;&lt;a href=&quot;/students&quot;&gt;All students&lt;/a&gt;&lt;/p&gt;`);
+});
+
+app.get(&quot;/students&quot;, (req, res) =&gt; {
+  const all = readAll();
+  const rows = all.map(s =&gt; `&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;/students/${s.id}&quot;&gt;${s.id}&lt;/a&gt;&lt;/td&gt;&lt;td&gt;${escapeHtml(s.name)}&lt;/td&gt;&lt;td&gt;${escapeHtml(s.email)}&lt;/td&gt;&lt;td&gt;${escapeHtml(s.program)}&lt;/td&gt;&lt;td&gt;${s.semester}&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;);
+  res.send(`&lt;h1&gt;Students (${all.length})&lt;/h1&gt;&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot;&gt;&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Program&lt;/th&gt;&lt;th&gt;Sem&lt;/th&gt;&lt;/tr&gt;${rows}&lt;/table&gt;&lt;p&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/p&gt;`);
+});
+
+app.get(&quot;/students/:id&quot;, (req, res) =&gt; {
+  const s = readAll().find(x =&gt; String(x.id) === req.params.id);
+  if (!s) return res.status(404).send(&quot;&lt;h1&gt;404 Not Found&lt;/h1&gt;&quot;);
+  res.send(`&lt;h1&gt;Student ${s.id}&lt;/h1&gt;&lt;pre&gt;${escapeHtml(JSON.stringify(s, null, 2))}&lt;/pre&gt;&lt;a href=&quot;/students&quot;&gt;Back&lt;/a&gt;`);
+});
+
+app.get(&quot;/search&quot;, (req, res) =&gt; {
+  const program = (req.query.program || &quot;&quot;).toUpperCase();
+  const hits = readAll().filter(s =&gt; (s.program || &quot;&quot;).toUpperCase() === program);
+  res.send(`&lt;h1&gt;Search program=${escapeHtml(program)} (${hits.length})&lt;/h1&gt;&lt;ul&gt;${hits.map(s=&gt;`&lt;li&gt;${escapeHtml(s.name)} — ${escapeHtml(s.email)}&lt;/li&gt;`).join(&quot;&quot;)}&lt;/ul&gt;`);
+});
+
+app.listen(PORT, () =&gt; console.log(`Server running at http://localhost:${PORT}`));
+</pre><h4>public/index.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Register Server | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;body{font-family:Arial,sans-serif;background:#eef2ff;padding:1.5rem} form{max-width:420px;background:#fff;padding:1.25rem;border-radius:12px}
+label{display:block;margin-top:.5rem;font-weight:700;color:#1e3a8a} input,select{width:100%;padding:.45rem;box-sizing:border-box}
+button{margin-top:1rem;padding:.6rem 1rem;background:#1e3a8a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}&lt;/style&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Server Registration&lt;/h1&gt;&lt;p&gt;Abdullah Imran · 398&lt;/p&gt;
+&lt;form action=&quot;/register&quot; method=&quot;POST&quot;&gt;
+&lt;label&gt;Name&lt;/label&gt;&lt;input name=&quot;name&quot;&gt;
+&lt;label&gt;Email&lt;/label&gt;&lt;input name=&quot;email&quot; type=&quot;email&quot;&gt;
+&lt;label&gt;Phone&lt;/label&gt;&lt;input name=&quot;phone&quot; placeholder=&quot;03XXXXXXXXX&quot;&gt;
+&lt;label&gt;Program&lt;/label&gt;&lt;select name=&quot;program&quot;&gt;&lt;option&gt;BSCS&lt;/option&gt;&lt;option&gt;BSSE&lt;/option&gt;&lt;option&gt;BSIT&lt;/option&gt;&lt;/select&gt;
+&lt;label&gt;Semester&lt;/label&gt;&lt;input name=&quot;semester&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;8&quot; value=&quot;5&quot;&gt;
+&lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+&lt;p&gt;&lt;a href=&quot;/students&quot;&gt;View students&lt;/a&gt; · &lt;a href=&quot;/search?program=BSCS&quot;&gt;Search BSCS&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t4_form.png' alt='Registration form'><p class='cap'>Registration form</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t4_ok.png' alt='Server validation + save'><p class='cap'>Server validation + save</p></figure></div><div class='task'><h3>TASK 5: Display submitted data</h3><h4>README.txt</h4><pre class='code'>Lab 14 Task 5 uses Task4/server.js routes:
+GET /students, GET /students/:id, GET /search?program=BSCS
+Run: cd ../Task4 &amp;&amp; node server.js
+Student: Abdullah Imran · 398
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t5_list.png' alt='/students list'><p class='cap'>/students list</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t5_search.png' alt='/search?program=BSCS'><p class='cap'>/search?program=BSCS</p></figure></div><div class='task'><h3>TASK 6: Observe the traffic</h3><h4>README.txt</h4><pre class='code'>Lab 14 Task 6 — Observe traffic
+With Task4 server running, submit the form with Network panel open.
+Server logs each request via middleware: console.log(req.method, req.url)
+Student: Abdullah Imran · 398
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab14/t6.png' alt='Form ready for Network panel observation'><p class='cap'>Form ready for Network panel observation</p></figure></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. What does express.urlencoded() do? What happens without it?</strong><br>
+It parses application/x-www-form-urlencoded POST bodies into req.body. Without it, req.body is undefined and form fields are unavailable.</div>
+<div class="answer"><strong>2. Why must the server validate data even if the browser already did?</strong><br>
+Browser checks can be bypassed. The server is the trusted boundary that must reject invalid or malicious input before saving.</div>
+<div class="answer"><strong>3. Differentiate req.query, req.params and req.body with examples.</strong><br>
+req.query: /greet?name=Ali → Ali. req.params: /square/7 → 7. req.body: fields from a POST form after urlencoded middleware.</div>
+<div class="answer"><strong>4. What is the role of package.json and node_modules?</strong><br>
+package.json lists the project name, scripts and dependencies. node_modules holds the installed packages (e.g. express) that npm install creates.</div>
+<h2>6. Conclusion</h2>
+<p>I set up Express apps with static files, GET query/params routes, POST form handling, server-side validation, and a JSON file store with list/detail/search routes.</p>
+</body></html>

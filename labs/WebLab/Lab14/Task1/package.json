@@ -1,0 +1,8 @@
+{
+  "name": "lab14-task1-abdullah",
+  "version": "1.0.0",
+  "main": "app.js",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

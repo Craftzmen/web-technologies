@@ -1,0 +1,7 @@
+Task 5 retest — Laiba Butt
+Width   | Observation after fix
+360px   | Single column, burger nav, table scrolls in wrapper
+768px   | Two-column tiles, horizontal nav
+1024px  | Main + panel grid, three tiles, capped container
+1280px  | Comfortable desktop, no overflow
+Landscape | Banner/nav usable; media-query behaviour confirmed

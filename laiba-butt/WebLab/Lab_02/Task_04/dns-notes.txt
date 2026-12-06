@@ -1,0 +1,6 @@
+DNS Lookup notes — Laiba Butt (266)
+
+Commands: nslookup / ping for www.lgu.edu.pk and www.google.com
+
+Large sites publish several A records. Resolvers may return different IPs
+from that set because of caching (TTL) and load balancing.

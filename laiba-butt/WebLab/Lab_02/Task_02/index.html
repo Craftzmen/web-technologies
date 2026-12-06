@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fetch Status Demo — Laiba Butt</title>
+</head>
+<body>
+  <h1>HTTP Status Demo</h1>
+  <p>Prepared by Laiba Butt. Check Console / page output for fetch results.</p>
+  <pre id="log">Loading…</pre>
+  <script>
+    (async () => {
+      const log = document.getElementById('log');
+      const ok = await fetch(location.pathname);
+      log.textContent = 'Status: ' + ok.status + ' ' + ok.statusText +
+        '\ncontent-type: ' + ok.headers.get('content-type');
+      const miss = await fetch('missing-page.html');
+      log.textContent += '\nStatus: ' + miss.status;
+    })();
+  </script>
+</body>
+</html>

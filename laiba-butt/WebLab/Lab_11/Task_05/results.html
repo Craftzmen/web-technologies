@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Results — Laiba Butt</title>
+<style>
+body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;padding:1rem;color:#134e4a}
+h1{color:#0f766e;font-size:1.25rem}
+button{margin:.25rem .3rem .7rem 0;padding:.5rem .85rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+.wrap{overflow-x:auto;background:#fff;border:1px solid #99f6e4;border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{border:1px solid #99f6e4;padding:7px 8px;font-size:.9rem;text-align:left}
+th{background:#0f766e;color:#fff}
+tr.fail{background:#fee2e2;color:#991b1b}
+#stats{margin-top:1rem;background:#ccfbf1;border-left:4px solid #0f766e;padding:.75rem 1rem;border-radius:0 10px 10px 0;font-weight:700}
+</style></head>
+<body>
+<h1>Class Result Sheet</h1>
+<p>Laiba Butt · Roll 266</p>
+<button onclick="sortByPct()">Sort by percentage</button>
+<button onclick="showPassed()">Show only passed</button>
+<button onclick="showAll()">Show all</button>
+<div class="wrap"><table>
+<thead><tr><th>Roll</th><th>Name</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>Total</th><th>%</th><th>Grade</th><th>Status</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+<p id="stats"></p>
+<script src="results.js"></script>
+</body></html>

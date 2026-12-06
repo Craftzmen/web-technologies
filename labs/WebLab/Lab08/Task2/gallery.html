@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 Task 2 — Grid Gallery | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.5rem;
+    }
+    h1 { margin-bottom: 1rem; font-size: 1.35rem; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+    }
+    .featured { grid-column: span 2; }
+    .featured img { height: 220px; }
+    @media (max-width: 480px) {
+      .featured { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Photo Gallery — auto-fit · minmax(200px, 1fr)</h1>
+  <p style="margin-bottom:1rem;opacity:.8">Abdullah Imran · Roll 398 · first item spans 2 columns</p>
+  <div class="gallery">
+    <div class="featured"><img src="images/photo1.jpg" alt="Featured campus photo"></div>
+    <div><img src="images/photo2.jpg" alt="Gallery photo 2"></div>
+    <div><img src="images/photo3.jpg" alt="Gallery photo 3"></div>
+    <div><img src="images/photo4.jpg" alt="Gallery photo 4"></div>
+    <div><img src="images/photo5.jpg" alt="Gallery photo 5"></div>
+    <div><img src="images/photo6.jpg" alt="Gallery photo 6"></div>
+    <div><img src="images/photo7.jpg" alt="Gallery photo 7"></div>
+    <div><img src="images/photo8.jpg" alt="Gallery photo 8"></div>
+  </div>
+</body>
+</html>

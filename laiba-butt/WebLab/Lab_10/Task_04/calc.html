@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator — Laiba Butt</title>
+<style>
+body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+.panel{background:#fff;width:min(360px,100%);padding:1.2rem;border-radius:16px;border:1px solid #99f6e4;box-shadow:0 10px 28px rgba(15,118,110,.15)}
+h1{color:#0f766e;font-size:1.15rem}
+input{width:100%;padding:.55rem;margin:.3rem 0;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:.7rem}
+button{padding:.55rem;border:0;border-radius:8px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer}
+#out{margin-top:1rem;font-weight:700;min-height:1.3em}
+.bad{color:#dc2626}.good{color:#0f766e}
+</style></head>
+<body>
+<div class="panel">
+<h1>Quick Calculator</h1>
+<p style="color:#64748b">Laiba Butt · 266</p>
+<input id="x" type="number" placeholder="First value">
+<input id="y" type="number" placeholder="Second value">
+<div class="grid">
+<button onclick="doOp('+')">+</button><button onclick="doOp('-')">−</button><button onclick="doOp('*')">×</button>
+<button onclick="doOp('/')">÷</button><button onclick="doOp('%')">%</button><button onclick="doOp('**')">xʸ</button>
+</div>
+<p id="out"></p>
+</div>
+<script>
+function doOp(op){
+  const aRaw=document.getElementById('x').value.trim();
+  const bRaw=document.getElementById('y').value.trim();
+  const out=document.getElementById('out');
+  if(aRaw===''||bRaw===''){out.className='bad';out.textContent='Both fields are required.';return;}
+  const a=Number(aRaw), b=Number(bRaw);
+  if(Number.isNaN(a)||Number.isNaN(b)){out.className='bad';out.textContent='Numbers only.';return;}
+  if(op==='/'&&b===0){out.className='bad';out.textContent='Division by zero is not allowed.';return;}
+  let r; switch(op){case'+':r=a+b;break;case'-':r=a-b;break;case'*':r=a*b;break;case'/':r=a/b;break;case'%':r=a%b;break;case'**':r=a**b;break;default:r='?';}
+  out.className='good'; out.textContent=`Answer: ${r}`;
+}
+</script></body></html>

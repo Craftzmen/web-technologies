@@ -1,0 +1,14 @@
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  margin: 1.5rem;
+  background: #fafafa;
+}
+
+.external {
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+#winner {
+  color: navy;
+}

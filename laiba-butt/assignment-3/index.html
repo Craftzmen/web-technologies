@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northline Academy | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <h1 class="brand"><a href="index.html">Northline Academy</a></h1>
+            <nav aria-label="Main">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="planner.html">Course planner</a>
+                <a href="registration.html">Registration</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="intro">
+            <h2>Plan a term before you register</h2>
+            <p>Northline Academy runs evening certificates, short courses, and weekend workshops in Lahore. This page counts the courses currently listed and shows the cheapest and dearest fee. The planner is where you choose seats and compare the fee with a budget.</p>
+            <button type="button" onclick="alert('Welcome to Northline Academy. Laiba Butt, roll 266. The course planner prices a selection for you.')">Welcome note</button>
+            <p class="callout">The course planner needs JavaScript. If scripting is switched off, email registrar@northline.example and the office will calculate the same fees by hand.</p>
+        </section>
+        <section>
+            <h2>Catalogue snapshot</h2>
+            <ul class="metrics">
+                <li><span>Courses listed</span><strong id="record-count">…</strong></li>
+                <li><span>Lowest fee</span><strong id="lowest-price">…</strong></li>
+                <li><span>Highest fee</span><strong id="highest-price">…</strong></li>
+            </ul>
+            <p class="callout" id="rules-blurb"></p>
+        </section>
+    </main>
+    <footer>
+        <p>Laiba Butt · Roll 266 · Section A · Northline Academy sample for Web Technologies</p>
+    </footer>
+    <script src="data.js"></script>
+    <script>
+        const courses = window.catalogue;
+        const rules = window.RULES;
+        let lowest = courses[0].price;
+        let highest = courses[0].price;
+        for (let index = 1; index < courses.length; index += 1) {
+            const fee = courses[index].price;
+            if (fee < lowest) {
+                lowest = fee;
+            }
+            if (fee > highest) {
+                highest = fee;
+            }
+        }
+        document.getElementById("record-count").textContent = String(courses.length);
+        document.getElementById("lowest-price").textContent = "PKR " + lowest.toFixed(2);
+        document.getElementById("highest-price").textContent = "PKR " + highest.toFixed(2);
+        document.getElementById("rules-blurb").textContent =
+            rules.student + ", roll " + rules.roll + ": " + rules.discountPercentLabel +
+            " off when three different courses are selected, a service charge of PKR " +
+            rules.serviceCharge.toFixed(2) + " on any non-empty plan, and a materials fee of PKR " +
+            rules.materialsFee.toFixed(2) + " when the plan includes a workshop.";
+        console.log("Catalogue snapshot", { count: courses.length, lowest: lowest, highest: highest });
+    </script>
+</body>
+</html>

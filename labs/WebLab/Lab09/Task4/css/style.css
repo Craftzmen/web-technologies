@@ -1,0 +1,40 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Arial, sans-serif; background:#f8fafc; color:#0f172a; line-height:1.55; }
+img { max-width:100%; height:auto; display:block; }
+h1 { font-size: clamp(1.5rem, 4vw, 2.4rem); }
+h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); color:#1e3a8a; }
+.container { padding: 0 16px; }
+.navbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:12px 16px; background:#1e3a8a; }
+.logo { color:#fff; font-weight:700; text-decoration:none; }
+.nav-links { display:none; list-style:none; flex-direction:column; width:100%; }
+.nav-links a { color:#e0e7ff; text-decoration:none; display:block; padding:12px 8px; font-weight:600; }
+.nav-links a:hover { color:#fde68a; }
+#menu-toggle { display:none; }
+.hamburger { display:block; color:#fff; font-size:1.6rem; cursor:pointer; }
+#menu-toggle:checked ~ .nav-links { display:flex; }
+.hero { background:#1e3a8a; color:#fff; padding:2rem 16px; }
+.cards { display:grid; grid-template-columns:1fr; gap:16px; margin:1rem 0; }
+.card { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem; }
+.table-wrap { overflow-x:auto; margin:1rem 0; }
+table { border-collapse:collapse; width:100%; min-width:520px; background:#fff; }
+th,td { border:1px solid #cbd5e1; padding:8px; text-align:left; }
+th { background:#1e3a8a; color:#fff; }
+.layout { display:block; }
+aside { background:#fff7ed; border-left:4px solid #f97316; padding:1rem; margin:1rem 0; border-radius:0 8px 8px 0; }
+footer { background:#0f172a; color:#cbd5e1; text-align:center; padding:1rem; margin-top:1.5rem; font-size:.9rem; }
+@media (min-width:768px) {
+  .hamburger { display:none; }
+  .nav-links { display:flex !important; flex-direction:row; width:auto; gap:16px; }
+  .nav-links a { padding:6px 8px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width:1024px) {
+  .container { max-width:1100px; margin:0 auto; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .layout { display:grid; grid-template-columns: 1fr 280px; gap:20px; align-items:start; }
+  aside { margin:0; }
+}
+@media print {
+  nav, .navbar, footer, .hamburger { display:none !important; }
+  body { background:#fff; color:#000; }
+}

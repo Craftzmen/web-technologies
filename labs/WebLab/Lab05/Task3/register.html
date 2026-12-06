@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+</head>
+<body>
+  <h1>Student Registration</h1>
+  <form action="../Task6/thanks.html" method="get">
+    <fieldset>
+      <legend>Personal</legend>
+      <p><label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname" required></p>
+      <p><label for="father">Father Name:</label>
+        <input type="text" id="father" name="father" required></p>
+      <p><label for="cnic">CNIC:</label>
+        <input type="text" id="cnic" name="cnic" pattern="[0-9]{5}-[0-9]{7}-[0-9]" placeholder="#####-#######-#" required></p>
+      <p><label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required></p>
+      <fieldset>
+        <legend>Gender</legend>
+        <label><input type="radio" name="gender" value="M" required> Male</label>
+        <label><input type="radio" name="gender" value="F"> Female</label>
+      </fieldset>
+      <p><label for="photo">Photo:</label>
+        <input type="file" id="photo" name="photo" accept="image/*"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Academic</legend>
+      <p><label for="roll">Roll Number:</label>
+        <input type="text" id="roll" name="roll" pattern="FA[0-9]{2}-BSCS-[0-9]{3}" placeholder="FA23-BSCS-001" required></p>
+      <p><label for="program">Program:</label>
+        <select id="program" name="program" required>
+          <option value="">--Select--</option>
+          <option>BSCS</option>
+          <option>BSSE</option>
+          <option>BSIT</option>
+        </select></p>
+      <p><label for="semester">Semester (1–8):</label>
+        <input type="number" id="semester" name="semester" min="1" max="8" required></p>
+      <fieldset>
+        <legend>Courses</legend>
+        <label><input type="checkbox" name="courses" value="web"> Web</label>
+        <label><input type="checkbox" name="courses" value="db"> Database</label>
+        <label><input type="checkbox" name="courses" value="os"> OS</label>
+      </fieldset>
+    </fieldset>
+
+    <fieldset>
+      <legend>Contact</legend>
+      <p><label for="email">Email:</label>
+        <input type="email" id="email" name="email" required></p>
+      <p><label for="phone">Phone:</label>
+        <input type="tel" id="phone" name="phone" pattern="03[0-9]{9}" required></p>
+      <p><label for="address">Address:</label>
+        <textarea id="address" name="address" rows="3" required></textarea></p>
+      <p><label><input type="checkbox" name="terms" value="yes" required> I agree to the terms</label></p>
+    </fieldset>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+</body>
+</html>

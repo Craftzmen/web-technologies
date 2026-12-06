@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>398 Lab 01 Report</title>
+<style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; overflow-x: auto; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+ul { margin-top: 0.3rem; }
+.answer { margin-bottom: 0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 1</h1>
+  <p>Development Environment Setup, First HTML Page and Browser Developer Tools</p>
+  <div class="meta">
+    <table>
+      <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+      <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+      <tr><td><strong>Section</strong></td><td>A</td></tr>
+      <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+    </table>
+  </div>
+</div>
+<h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: Creating and Running Your First Web Page</h3><h4>welcome.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Web Lab&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Lab 01 Task 1: first HTML page by Abdullah Imran --&gt;
+  &lt;h1&gt;Welcome to the Web Technologies Lab&lt;/h1&gt;
+  &lt;p&gt;This is my first web page created for Laboratory Manual 1.&lt;/p&gt;
+  &lt;hr&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab01/task1_welcome.png' alt='Browser output — welcome.html (address bar visible)'><p class='cap'>Browser output — welcome.html (address bar visible)</p></figure></div><div class='task'><h3>TASK 2: Exploring the Page with Developer Tools</h3><h4>welcome.html (DevTools target)</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Web Lab&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Same page used for DevTools exploration --&gt;
+  &lt;h1&gt;Welcome to the Web Technologies Lab&lt;/h1&gt;
+  &lt;p&gt;This is my first web page created for Laboratory Manual 1.&lt;/p&gt;
+  &lt;hr&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab01/task2_devtools.png' alt='Console commands + Elements style change (darkblue/Arial on h1)'><p class='cap'>Console commands + Elements style change (darkblue/Arial on h1)</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: Environment setup</h3><h4>README.txt</h4><pre class='code'>Lab 01 Task 3 — Environment setup
+Name: Abdullah Imran
+Roll No: 398
+Section: A
+
+Folder structure:
+WebLab/
+  Lab01/
+    Task1/
+    Task2/
+    Task3/
+    Task4/
+    Task5/
+    Task6/
+
+VS Code extensions installed: Live Server, Prettier - Code formatter
+Format On Save enabled with Prettier as default formatter.
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab01/task3_setup.png' alt='VS Code Extensions (Live Server, Prettier) and Lab01 folder tree'><p class='cap'>VS Code Extensions (Live Server, Prettier) and Lab01 folder tree</p></figure></div><div class='task'><h3>TASK 4: My first HTML page</h3><h4>index.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 01 - Abdullah Imran&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Generated with Emmet ! abbreviation --&gt;
+  &lt;h1&gt;Abdullah Imran&lt;/h1&gt;
+  &lt;h2&gt;About Me&lt;/h2&gt;
+  &lt;p&gt;
+    I am a BSCS student at Lahore Garrison University. I enjoy building
+    modern web applications and learning frontend technologies.
+  &lt;/p&gt;
+  &lt;p&gt;
+    This page was created for Web Development Technologies (CDE6501).&lt;br&gt;
+    I am passionate about clean code and practical lab work.
+  &lt;/p&gt;
+  &lt;hr&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab01/task4_index.png' alt='Page shows name heading and About Me section'><p class='cap'>Page shows name heading and About Me section</p></figure></div><div class='task'><h3>TASK 5: file:// versus Live Server</h3><h4>notes.txt</h4><pre class='code'>Lab 01 Task 5 — file:// versus Live Server
+Name: Abdullah Imran | Roll 398 | Section A
+
+file:// address (double-click):
+file:///Users/apple/University/web-tech/labs/WebLab/Lab01/Task4/index.html
+
+Live Server address:
+http://127.0.0.1:5500/Lab01/Task4/index.html
+
+Difference:
+Live Server uses the HTTP protocol through a local web server and auto-reloads
+when the file is saved. The file:// method opens the file directly from disk
+with no server and does not auto-reload on save.
+</pre><p><strong>Explanation:</strong> Live Server uses HTTP on 127.0.0.1 and auto-reloads on save; file:// opens the disk file with no server and no auto-reload.</p></div><div class='task'><h3>TASK 6: Exploring Developer Tools</h3><h4>index.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 01 - Abdullah Imran&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Abdullah Imran&lt;/h1&gt;
+  &lt;h2&gt;About Me&lt;/h2&gt;
+  &lt;p&gt;I am a BSCS student at Lahore Garrison University.&lt;/p&gt;
+  &lt;p&gt;DevTools changes in Elements are temporary and disappear on reload.&lt;/p&gt;
+  &lt;hr&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab01/task6_index.png' alt='Own page used for DevTools exploration'><p class='cap'>Own page used for DevTools exploration</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab01/task2_devtools.png' alt='Elements / Console evidence'><p class='cap'>Elements / Console evidence</p></figure><p><strong>Why Elements changes disappeared after reload:</strong> DevTools edits only the live DOM/CSS in memory; they are not written back to the source file, so a reload restores the original HTML.</p></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Purpose of &lt;!DOCTYPE html&gt;?</strong><br>
+It tells the browser to parse the document in standards mode as an HTML5 document.</div>
+<div class="answer"><strong>2. Head vs body elements?</strong><br>
+Head: metadata such as &lt;title&gt; and &lt;meta charset&gt;. Body: visible content such as &lt;h1&gt; and &lt;p&gt;.</div>
+<div class="answer"><strong>3. Why is the Live Server address different?</strong><br>
+Double-click uses the file:// protocol; Live Server starts a local HTTP server so the address becomes http://127.0.0.1:port/…</div>
+<div class="answer"><strong>4. Four DevTools panels and one use each</strong><br>
+Elements — inspect/edit DOM and CSS; Console — run JS and view logs; Network — inspect HTTP requests; Sources — view/debug scripts.</div>
+<h2>6. Conclusion</h2>
+<p>I set up VS Code with Live Server and Prettier, created a valid HTML5 page, compared file:// with Live Server, and practised inspecting and temporarily editing a page with browser DevTools.</p>
+
+</body>
+</html>

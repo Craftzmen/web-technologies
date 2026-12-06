@@ -1,0 +1,12 @@
+Lab Manual 1 — Task 5
+Laiba Butt | 266
+
+file:// address:
+file:///…/laiba-butt/WebLab/Lab_01/Task_04/index.html
+
+Live Server address:
+http://127.0.0.1:5500/Lab_01/Task_04/index.html
+
+Difference:
+Live Server serves the file over HTTP and reloads after save.
+Opening with file:// reads from disk only and does not auto-reload.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Trail | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+        <div class="bar">
+            <h1 class="brand"><a href="index.html">Horizon Trail</a></h1>
+            <nav aria-label="Main">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="planner.html">Planner</a>
+                <a href="registration.html">Booking request</a>
+            </nav>
+        </div>
+    </header>
+    <main id="content">
+        <section class="hero">
+            <h2>Build a trip, then ask us to hold it</h2>
+            <p class="lede">Horizon Trail plans small-group departures from Lahore. This page reads the shared tour list and shows a live price range. The planner is where you choose tours, quantities, and a budget.</p>
+            <button type="button" class="welcome" onclick="alert('Welcome to Horizon Trail. Abdullah Imran, roll 398. Open the planner to price a trip.')">Show welcome</button>
+            <p class="note">The planner needs JavaScript. If scripting is unavailable, phone Horizon Trail on 042-111-398-398 and the desk will price the same tours for you.</p>
+        </section>
+        <section aria-labelledby="summary-title">
+            <h2 id="summary-title">What is on sale</h2>
+            <ul class="stats">
+                <li><span>Available tours</span><strong id="record-count">…</strong></li>
+                <li><span>Lowest price</span><strong id="lowest-price">…</strong></li>
+                <li><span>Highest price</span><strong id="highest-price">…</strong></li>
+            </ul>
+            <p class="rules" id="rules-blurb"></p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>Abdullah Imran · Roll 398 · Section A · Horizon Trail sample for Web Technologies</p>
+    </footer>
+    <script src="data.js"></script>
+    <script>
+        const tours = window.catalogue;
+        const rules = window.RULES;
+        let lowest = tours[0].price;
+        let highest = tours[0].price;
+        for (let i = 1; i < tours.length; i += 1) {
+            if (tours[i].price < lowest) {
+                lowest = tours[i].price;
+            } else if (tours[i].price > highest) {
+                highest = tours[i].price;
+            }
+        }
+        document.getElementById("record-count").textContent = String(tours.length);
+        document.getElementById("lowest-price").textContent = "PKR " + lowest.toFixed(2);
+        document.getElementById("highest-price").textContent = "PKR " + highest.toFixed(2);
+        document.getElementById("rules-blurb").textContent =
+            rules.student + " (roll " + rules.roll + "): discount " + rules.discountPercentLabel +
+            " from three different tours, service charge PKR " + rules.serviceCharge.toFixed(2) +
+            " on a non-empty plan, and a guide fee of PKR " + rules.guideFee.toFixed(2) +
+            " when travellers reach " + rules.guideThreshold + ".";
+        console.log("Home summary", { count: tours.length, lowest: lowest, highest: highest });
+    </script>
+</body>
+</html>

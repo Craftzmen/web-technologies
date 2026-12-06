@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You</title>
+</head>
+<body>
+  <h1>Thank you</h1>
+  <p>Your form was submitted. Check the address bar (GET) or Network Payload (POST).</p>
+  <pre id="qs"></pre>
+  <script>
+    document.getElementById("qs").textContent = location.search || "(no query — likely POST body)";
+  </script>
+</body>
+</html>

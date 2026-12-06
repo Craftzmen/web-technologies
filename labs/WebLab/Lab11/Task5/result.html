@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 11 Task 5 — Results | Abdullah Imran</title>
+  <style>
+    body { font-family:Arial,sans-serif; background:#f1f5f9; padding:1rem; color:#0f172a; }
+    h1 { color:#1e3a8a; font-size:1.3rem; }
+    button { margin:.25rem .35rem .75rem 0; padding:.5rem .9rem; background:#1e3a8a; color:#fff; border:0; border-radius:6px; cursor:pointer; font-weight:700; }
+    .wrap { overflow-x:auto; background:#fff; border-radius:10px; border:1px solid #e2e8f0; }
+    table { border-collapse:collapse; width:100%; min-width:760px; }
+    th,td { border:1px solid #cbd5e1; padding:7px 8px; text-align:left; font-size:.9rem; }
+    th { background:#1e3a8a; color:#fff; }
+    tr.fail { background:#fee2e2; color:#991b1b; }
+    #stats { margin-top:1rem; background:#eff6ff; border-left:4px solid #1e3a8a; padding:.75rem 1rem; border-radius:0 8px 8px 0; font-weight:600; }
+  </style>
+</head>
+<body>
+  <h1>Student Result Sheet</h1>
+  <p>Abdullah Imran · Roll 398 · 8 students · functions + table render</p>
+  <button onclick="sortByPct()">Sort by percentage</button>
+  <button onclick="showPassed()">Show only passed</button>
+  <button onclick="showAll()">Show all</button>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll</th><th>Name</th>
+          <th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th>
+          <th>Total</th><th>%</th><th>Grade</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p id="stats"></p>
+  <script src="result.js"></script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>398 Lab 08 Report</title>
+<style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; overflow-x: auto; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+.answer { margin-bottom: 0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 8</h1>
+  <p>Flexbox and CSS Grid: Responsive Navigation Bar and Card-Based Layouts</p>
+  <div class="meta">
+    <table>
+      <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+      <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+      <tr><td><strong>Section</strong></td><td>A</td></tr>
+      <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>3. Laboratory Tasks</h2>
+<div class="task">
+  <h3>TASK 1: Navigation Bar and Centring with Flexbox</h3>
+  <h4>flex.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 08 Task 1 — Flex Nav &amp;amp; Centring | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f1f5f9; min-height: 100vh; }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: #1e3a8a;
+    }
+    .logo { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { color: #e0e7ff; text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #fde68a; }
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 56px);
+    }
+    .box {
+      width: 280px;
+      height: 160px;
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.35);
+      font-weight: 700;
+      padding: 1rem;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class=&quot;navbar&quot;&gt;
+    &lt;a href=&quot;#&quot; class=&quot;logo&quot;&gt;CS@LGU&lt;/a&gt;
+    &lt;ul class=&quot;nav-links&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Courses&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Faculty&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;div class=&quot;center&quot;&gt;
+    &lt;div class=&quot;box&quot;&gt;Centred with Flexbox&lt;br&gt;Abdullah Imran · 398&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task1_flex.png' alt='Navbar with space-between + centred box'><p class='cap'>Navbar with space-between + centred box</p></figure>
+</div>
+<div class="task">
+  <h3>TASK 2: Photo Gallery with CSS Grid</h3>
+  <h4>gallery.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 08 Task 2 — Grid Gallery | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.5rem;
+    }
+    h1 { margin-bottom: 1rem; font-size: 1.35rem; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+    }
+    .featured { grid-column: span 2; }
+    .featured img { height: 220px; }
+    @media (max-width: 480px) {
+      .featured { grid-column: span 1; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Photo Gallery — auto-fit · minmax(200px, 1fr)&lt;/h1&gt;
+  &lt;p style=&quot;margin-bottom:1rem;opacity:.8&quot;&gt;Abdullah Imran · Roll 398 · first item spans 2 columns&lt;/p&gt;
+  &lt;div class=&quot;gallery&quot;&gt;
+    &lt;div class=&quot;featured&quot;&gt;&lt;img src=&quot;images/photo1.jpg&quot; alt=&quot;Featured campus photo&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;img src=&quot;images/photo2.jpg&quot; alt=&quot;Gallery photo 2&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;img src=&quot;images/photo3.jpg&quot; alt=&quot;Gallery photo 3&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;img src=&quot;images/photo4.jpg&quot; alt=&quot;Gallery photo 4&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;img src=&quot;images/photo5.jpg&quot; alt=&quot;Gallery photo 5&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;img src=&quot;images/photo6.jpg&quot; alt=&quot;Gallery photo 6&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;img src=&quot;images/photo7.jpg&quot; alt=&quot;Gallery photo 7&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;img src=&quot;images/photo8.jpg&quot; alt=&quot;Gallery photo 8&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task2_gallery_wide.png' alt='gallery.html at ~1000px (multiple columns, featured spans 2)'><p class='cap'>gallery.html at ~1000px (multiple columns, featured spans 2)</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task2_gallery_narrow.png' alt='gallery.html at ~480px (columns wrap automatically)'><p class='cap'>gallery.html at ~480px (columns wrap automatically)</p></figure>
+</div>
+
+<h2>4. Conceptual Student Tasks</h2>
+<div class="task">
+  <h3>TASK 3: Flexbox playground</h3>
+  <h4>playground.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 08 Task 3 — Flexbox Playground | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f8fafc; padding: 1.25rem; color: #0f172a; }
+    h1 { color: #1e3a8a; margin-bottom: 0.5rem; font-size: 1.25rem; }
+    .demo { margin-bottom: 1.5rem; }
+    .label {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+    .flex {
+      display: flex;
+      gap: 8px;
+      min-height: 90px;
+      background: #e2e8f0;
+      border: 2px dashed #94a3b8;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .box {
+      width: 70px;
+      height: 60px;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      flex: 0 0 auto;
+    }
+    .b1 { background: #1e3a8a; }
+    .b2 { background: #0f766e; }
+    .b3 { background: #b45309; }
+    .b4 { background: #be123c; }
+    .b5 { background: #7c3aed; }
+    .b6 { background: #0369a1; }
+    .b7 { background: #15803d; }
+    .b8 { background: #c2410c; }
+    .b9 { background: #4f46e5; }
+    .b10 { background: #0e7490; }
+
+    .space-between { justify-content: space-between; }
+    .center { justify-content: center; }
+    .space-evenly { justify-content: space-evenly; }
+    .align-center { align-items: center; min-height: 120px; }
+    .align-center .box:nth-child(2) { height: 40px; }
+    .align-center .box:nth-child(4) { height: 80px; }
+    .column { flex-direction: column; align-items: flex-start; min-height: auto; }
+    .wrap { flex-wrap: wrap; width: 320px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Flexbox Playground&lt;/h1&gt;
+  &lt;p style=&quot;margin-bottom:1rem&quot;&gt;Abdullah Imran · Roll 398 · Section A&lt;/p&gt;
+
+  &lt;div class=&quot;demo&quot; id=&quot;jc-between&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;1. justify-content: space-between&lt;/div&gt;
+    &lt;div class=&quot;flex space-between&quot;&gt;
+      &lt;div class=&quot;box b1&quot;&gt;1&lt;/div&gt;&lt;div class=&quot;box b2&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;box b3&quot;&gt;3&lt;/div&gt;
+      &lt;div class=&quot;box b4&quot;&gt;4&lt;/div&gt;&lt;div class=&quot;box b5&quot;&gt;5&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;demo&quot; id=&quot;jc-center&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;2. justify-content: center&lt;/div&gt;
+    &lt;div class=&quot;flex center&quot;&gt;
+      &lt;div class=&quot;box b1&quot;&gt;1&lt;/div&gt;&lt;div class=&quot;box b2&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;box b3&quot;&gt;3&lt;/div&gt;
+      &lt;div class=&quot;box b4&quot;&gt;4&lt;/div&gt;&lt;div class=&quot;box b5&quot;&gt;5&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;demo&quot; id=&quot;jc-evenly&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;3. justify-content: space-evenly&lt;/div&gt;
+    &lt;div class=&quot;flex space-evenly&quot;&gt;
+      &lt;div class=&quot;box b1&quot;&gt;1&lt;/div&gt;&lt;div class=&quot;box b2&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;box b3&quot;&gt;3&lt;/div&gt;
+      &lt;div class=&quot;box b4&quot;&gt;4&lt;/div&gt;&lt;div class=&quot;box b5&quot;&gt;5&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;demo&quot; id=&quot;ai-center&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;4. align-items: center&lt;/div&gt;
+    &lt;div class=&quot;flex align-center&quot;&gt;
+      &lt;div class=&quot;box b1&quot;&gt;1&lt;/div&gt;&lt;div class=&quot;box b2&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;box b3&quot;&gt;3&lt;/div&gt;
+      &lt;div class=&quot;box b4&quot;&gt;4&lt;/div&gt;&lt;div class=&quot;box b5&quot;&gt;5&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;demo&quot; id=&quot;fd-column&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;5. flex-direction: column&lt;/div&gt;
+    &lt;div class=&quot;flex column&quot;&gt;
+      &lt;div class=&quot;box b1&quot;&gt;1&lt;/div&gt;&lt;div class=&quot;box b2&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;box b3&quot;&gt;3&lt;/div&gt;
+      &lt;div class=&quot;box b4&quot;&gt;4&lt;/div&gt;&lt;div class=&quot;box b5&quot;&gt;5&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;demo&quot; id=&quot;fw-wrap&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;6. flex-wrap with 10 boxes&lt;/div&gt;
+    &lt;div class=&quot;flex wrap&quot;&gt;
+      &lt;div class=&quot;box b1&quot;&gt;1&lt;/div&gt;&lt;div class=&quot;box b2&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;box b3&quot;&gt;3&lt;/div&gt;
+      &lt;div class=&quot;box b4&quot;&gt;4&lt;/div&gt;&lt;div class=&quot;box b5&quot;&gt;5&lt;/div&gt;&lt;div class=&quot;box b6&quot;&gt;6&lt;/div&gt;
+      &lt;div class=&quot;box b7&quot;&gt;7&lt;/div&gt;&lt;div class=&quot;box b8&quot;&gt;8&lt;/div&gt;&lt;div class=&quot;box b9&quot;&gt;9&lt;/div&gt;
+      &lt;div class=&quot;box b10&quot;&gt;10&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task3_space_between.png' alt='justify-content: space-between'><p class='cap'>justify-content: space-between</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task3_center.png' alt='justify-content: center'><p class='cap'>justify-content: center</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task3_space_evenly.png' alt='justify-content: space-evenly'><p class='cap'>justify-content: space-evenly</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task3_align_center.png' alt='align-items: center'><p class='cap'>align-items: center</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task3_column.png' alt='flex-direction: column'><p class='cap'>flex-direction: column</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task3_wrap.png' alt='flex-wrap with 10 boxes'><p class='cap'>flex-wrap with 10 boxes</p></figure>
+</div>
+<div class="task">
+  <h3>TASK 4: Responsive navigation bar</h3>
+  <h4>navbar.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 08 Task 4 — Responsive Navbar | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f1f5f9; min-height: 100vh; }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      background: #1e3a8a;
+    }
+    .logo { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.15rem; }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #e0e7ff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.12); }
+    .nav-links a.active { background: #f97316; color: #fff; }
+    #menu-toggle, .hamburger { display: none; }
+    .content { padding: 2rem; max-width: 720px; margin: 0 auto; color: #334155; }
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        color: white;
+        font-size: 1.6rem;
+        cursor: pointer;
+        user-select: none;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        margin-top: 0.75rem;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 12px 8px; }
+      #menu-toggle:checked ~ .nav-links { display: flex; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class=&quot;navbar&quot;&gt;
+    &lt;a href=&quot;#&quot; class=&quot;logo&quot;&gt;CS@LGU&lt;/a&gt;
+    &lt;input type=&quot;checkbox&quot; id=&quot;menu-toggle&quot;&gt;
+    &lt;label for=&quot;menu-toggle&quot; class=&quot;hamburger&quot;&gt;&amp;#9776;&lt;/label&gt;
+    &lt;ul class=&quot;nav-links&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; class=&quot;active&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Courses&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Faculty&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;main class=&quot;content&quot;&gt;
+    &lt;h1 style=&quot;color:#1e3a8a;margin-bottom:0.5rem;&quot;&gt;Responsive Navigation&lt;/h1&gt;
+    &lt;p&gt;Abdullah Imran · Roll 398. Resize below 768px to open the hamburger menu (CSS checkbox technique, no JavaScript).&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task4_nav_desktop.png' alt='Desktop navbar — logo left, links right, active highlight'><p class='cap'>Desktop navbar — logo left, links right, active highlight</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task4_nav_mobile.png' alt='Mobile view (&amp;lt;768px) — hamburger menu open'><p class='cap'>Mobile view (&amp;lt;768px) — hamburger menu open</p></figure>
+</div>
+<div class="task">
+  <h3>TASK 5: Card layout with Grid</h3>
+  <h4>cards.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 08 Task 5 — Grid Cards | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+    h1 { text-align: center; color: #1e3a8a; margin-bottom: 0.35rem; }
+    .sub { text-align: center; color: #64748b; margin-bottom: 1.5rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    .card.featured { grid-column: span 2; }
+    @media (max-width: 560px) {
+      .card.featured { grid-column: span 1; }
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 16px;
+    }
+    .card-body h3 { color: #1e3a8a; margin-bottom: 0.4rem; }
+    .card-body p {
+      color: #475569;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      flex: 1;
+      margin-bottom: 0.9rem;
+    }
+    .btn {
+      align-self: flex-start;
+      margin-top: auto;
+      display: inline-block;
+      padding: 8px 16px;
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;CS Course Cards (CSS Grid)&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;Abdullah Imran · 398 · auto-fit minmax(250px, 1fr) · Flex column buttons&lt;/p&gt;
+
+  &lt;div class=&quot;cards&quot;&gt;
+    &lt;article class=&quot;card featured&quot;&gt;
+      &lt;img src=&quot;images/course1.jpg&quot; alt=&quot;Web Technologies&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Web Technologies (Featured)&lt;/h3&gt;
+        &lt;p&gt;HTML, CSS Flexbox/Grid and modern layout patterns. This featured card spans two columns on wide screens.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course2.jpg&quot; alt=&quot;Database Systems&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Database Systems&lt;/h3&gt;
+        &lt;p&gt;SQL and relational modelling.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course3.jpg&quot; alt=&quot;Operating Systems&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Operating Systems&lt;/h3&gt;
+        &lt;p&gt;Processes, memory and file systems with practical labs.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course4.jpg&quot; alt=&quot;Computer Networks&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Computer Networks&lt;/h3&gt;
+        &lt;p&gt;TCP/IP stack overview.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course5.jpg&quot; alt=&quot;Software Engineering&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Software Engineering&lt;/h3&gt;
+        &lt;p&gt;Requirements, design and testing practices for team projects.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;card&quot;&gt;
+      &lt;img src=&quot;images/course6.jpg&quot; alt=&quot;Artificial Intelligence&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;Artificial Intelligence&lt;/h3&gt;
+        &lt;p&gt;Search and ML basics.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Read more&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task5_cards_wide.png' alt='Wide: auto-fit cards, featured spans 2, buttons aligned via flex column'><p class='cap'>Wide: auto-fit cards, featured spans 2, buttons aligned via flex column</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task5_cards_mid.png' alt='Medium width — fewer columns, no media query'><p class='cap'>Medium width — fewer columns, no media query</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task5_cards_narrow.png' alt='Narrow — single column wrap'><p class='cap'>Narrow — single column wrap</p></figure>
+</div>
+<div class="task">
+  <h3>TASK 6: Full page with grid-template-areas</h3>
+  <h4>page.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 08 Task 6 — Grid Template Areas | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: #0f172a; background: #e2e8f0; }
+    .page {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        &quot;header header&quot;
+        &quot;sidebar main&quot;
+        &quot;footer footer&quot;;
+      min-height: 100vh;
+      gap: 10px;
+      padding: 10px;
+    }
+    header {
+      grid-area: header;
+      background: #1e3a8a;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header nav { display: flex; gap: 16px; }
+    header a { color: #e0e7ff; text-decoration: none; font-weight: 600; }
+    header a:hover { color: #fde68a; }
+    aside {
+      grid-area: sidebar;
+      background: #fff;
+      border-radius: 8px;
+      padding: 1rem;
+      border: 1px solid #cbd5e1;
+    }
+    aside h2 { color: #1e3a8a; font-size: 1rem; margin-bottom: 0.75rem; }
+    aside .note {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      border-radius: 0 6px 6px 0;
+    }
+    main {
+      grid-area: main;
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      border: 1px solid #cbd5e1;
+    }
+    main h1 { color: #1e3a8a; margin-bottom: 0.5rem; font-size: 1.35rem; }
+    main p { color: #475569; margin-bottom: 0.75rem; line-height: 1.55; }
+    .grid-hint {
+      background: #eff6ff;
+      border: 1px dashed #1e3a8a;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      margin-top: 1rem;
+    }
+    footer {
+      grid-area: footer;
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 768px) {
+      .page {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          &quot;header&quot;
+          &quot;main&quot;
+          &quot;sidebar&quot;
+          &quot;footer&quot;;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;page&quot;&gt;
+    &lt;header&gt;
+      &lt;strong&gt;CS@LGU&lt;/strong&gt;
+      &lt;nav&gt;
+        &lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;Courses&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;aside&gt;
+      &lt;h2&gt;Sidebar&lt;/h2&gt;
+      &lt;div class=&quot;note&quot;&gt;Lab 08 uses grid-template-areas (no floats).&lt;/div&gt;
+      &lt;div class=&quot;note&quot;&gt;Below 768px areas stack: header → main → sidebar → footer.&lt;/div&gt;
+      &lt;div class=&quot;note&quot;&gt;Abdullah Imran · Roll 398&lt;/div&gt;
+    &lt;/aside&gt;
+    &lt;main&gt;
+      &lt;h1&gt;Main Content&lt;/h1&gt;
+      &lt;p&gt;
+        This page layout is defined with CSS Grid areas named header, sidebar, main and footer.
+        The header itself uses Flexbox for logo and links — Grid and Flex working together.
+      &lt;/p&gt;
+      &lt;p&gt;
+        On wide screens the sidebar sits on the left (250px) and main fills the remaining space.
+        On small screens the template areas rearrange into a single column.
+      &lt;/p&gt;
+      &lt;div class=&quot;grid-hint&quot;&gt;
+        DevTools tip: inspect &lt;code&gt;.page&lt;/code&gt; → Layout → Grid → show overlay to visualise tracks.
+      &lt;/div&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;&amp;copy; 2026 Department of Computer Science · Lab 08 Task 6&lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task6_page_desktop.png' alt='Desktop grid areas: header / sidebar+main / footer'><p class='cap'>Desktop grid areas: header / sidebar+main / footer</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task6_page_mobile.png' alt='Below 768px: stacked header → main → sidebar → footer'><p class='cap'>Below 768px: stacked header → main → sidebar → footer</p></figure>
+  <figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab08/task6_grid_overlay.png' alt='Grid tracks visualised (DevTools-style overlay)'><p class='cap'>Grid tracks visualised (DevTools-style overlay)</p></figure>
+</div>
+
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Differentiate between justify-content and align-items</strong><br>
+<strong>justify-content</strong> aligns flex items along the main axis (e.g. horizontal in a row).
+<strong>align-items</strong> aligns them along the cross axis (e.g. vertical in a row).</div>
+<div class="answer"><strong>2. What does repeat(auto-fit, minmax(200px, 1fr)) do?</strong><br>
+It creates as many columns as will fit, each at least 200px wide and sharing leftover space equally (1fr). Extra empty tracks collapse so items wrap responsively without media queries.</div>
+<div class="answer"><strong>3. One layout best with Flexbox and one with Grid</strong><br>
+Flexbox: a navigation bar or button group in a single row.
+Grid: a full page layout or photo gallery controlling rows and columns together.</div>
+<div class="answer"><strong>4. How does the checkbox hamburger technique work?</strong><br>
+A hidden checkbox and a label (hamburger icon) are siblings of the nav links. CSS uses
+<code>#menu-toggle:checked ~ .nav-links</code> to show the menu when the checkbox is checked — no JavaScript required.</div>
+
+<h2>6. Conclusion</h2>
+<p>I used Flexbox for navigation and one-dimensional alignment, CSS Grid for galleries and page areas, combined both in card layouts, and verified responsive behaviour with auto-fit columns and a checkbox hamburger menu.</p>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+Task 3 audit notes — Laiba Butt (266)
+1. Missing viewport meta → phones scale a desktop canvas.
+2. Hard-coded 1080px width forces sideways scrolling.
+3. Top links stay in a single row (tiny tap targets).
+4. Banner image uses a fixed pixel width.
+5. Faculty table spills past the viewport with no wrapper.
+6. Sidebar stays beside main content on narrow screens.

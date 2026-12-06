@@ -1,0 +1,73 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  margin: 2rem auto;
+  max-width: 480px;
+  color: #333;
+  background: #eef2ff;
+  padding: 0 1rem;
+}
+
+h1 {
+  color: #1e3a8a;
+  text-align: center;
+}
+
+form {
+  background: #fff;
+  padding: 1.25rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #1e3a8a;
+  outline-offset: 1px;
+}
+
+fieldset {
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+legend {
+  color: #1e3a8a;
+  font-weight: 600;
+  padding: 0 0.35rem;
+}
+
+input[type="submit"], button {
+  margin-top: 0.75rem;
+  margin-right: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input[type="submit"] {
+  background: #1e3a8a;
+  color: #fff;
+}
+
+button {
+  background: #e2e8f0;
+}

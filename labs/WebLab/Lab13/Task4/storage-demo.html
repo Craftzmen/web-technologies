@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 13 Task 4 — Users Storage | Abdullah Imran</title>
+<style>body{font-family:Arial,sans-serif;padding:1.5rem;background:#0f172a;color:#e2e8f0} pre{background:#020617;padding:1rem;border-radius:8px;white-space:pre-wrap}</style>
+</head><body>
+<h1>localStorage users</h1><p>Abdullah Imran · 398</p>
+<pre id="out"></pre>
+<p><a style="color:#93c5fd" href="../Task3/register.html">Go register</a> · <a style="color:#93c5fd" href="../Task5/login.html">Login</a></p>
+<script src="auth.js"></script>
+<script>
+if(!getUsers().length){
+  setUsers([{fullname:'Abdullah Imran',email:'abdullah@example.com',phone:'03001234567',cnic:'35202-1234567-1',password:'Abcd@1234',program:'BSCS',gender:'M'}]);
+}
+document.getElementById('out').textContent='Application > Local Storage\nKey: users\nValue: '+JSON.stringify(getUsers(),null,2);
+</script></body></html>

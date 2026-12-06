@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 Task 1 — Flex Nav &amp; Centring | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f1f5f9; min-height: 100vh; }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: #1e3a8a;
+    }
+    .logo { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { color: #e0e7ff; text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #fde68a; }
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 56px);
+    }
+    .box {
+      width: 280px;
+      height: 160px;
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.35);
+      font-weight: 700;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#" class="logo">CS@LGU</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Faculty</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="center">
+    <div class="box">Centred with Flexbox<br>Abdullah Imran · 398</div>
+  </div>
+</body>
+</html>

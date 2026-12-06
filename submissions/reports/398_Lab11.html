@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>398 Lab 11 Report</title><style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+.answer { margin-bottom: 0.8rem; }
+</style></head><body>
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 11</h1>
+  <p>JavaScript Functions, Arrays and Objects: Student Marks / Result Application</p>
+  <div class="meta"><table>
+    <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+    <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+    <tr><td><strong>Section</strong></td><td>A</td></tr>
+    <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+  </table></div>
+</div><h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: Shopping Cart with Array Methods</h3><h4>cart.js</h4><pre class='code'>// Lab 11 Task 1 — Shopping cart · Abdullah Imran · 398
+const cart = [
+  { name: &#x27;Notebook&#x27;, price: 250, qty: 4 },
+  { name: &#x27;Mouse&#x27;, price: 1200, qty: 1 },
+  { name: &#x27;USB Cable&#x27;, price: 450, qty: 2 },
+  { name: &#x27;Keyboard&#x27;, price: 2500, qty: 1 },
+];
+
+const lines = cart.map(item =&gt; `${item.name}: Rs. ${item.price * item.qty}`);
+console.log(lines);
+
+const expensive = cart.filter(item =&gt; item.price &gt; 1000).map(item =&gt; item.name);
+console.log(&#x27;Expensive:&#x27;, expensive);
+
+const total = cart.reduce((sum, item) =&gt; sum + item.price * item.qty, 0);
+console.log(&#x27;Total bill: Rs.&#x27;, total);
+
+const mouse = cart.find(item =&gt; item.name === &#x27;Mouse&#x27;);
+console.log(mouse);
+
+console.table(cart);
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab11/t1_cart.png' alt='map/filter/reduce/find cart results'><p class='cap'>map/filter/reduce/find cart results</p></figure></div><div class='task'><h3>TASK 2: Rendering an Array into an HTML Table</h3><h4>students.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 11 Task 2 — Render Table | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family:Arial,sans-serif; padding:1.25rem; background:#f8fafc; }
+    h1 { color:#1e3a8a; }
+    button { margin:.35rem .35rem 1rem 0; padding:.5rem 1rem; background:#1e3a8a; color:#fff; border:0; border-radius:6px; cursor:pointer; font-weight:700; }
+    table { border-collapse:collapse; width:100%; max-width:520px; background:#fff; }
+    th,td { border:1px solid #cbd5e1; padding:8px; text-align:left; }
+    th { background:#1e3a8a; color:#fff; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Marks Table&lt;/h1&gt;
+  &lt;p&gt;Abdullah Imran · 398&lt;/p&gt;
+  &lt;button onclick=&quot;renderTable(students)&quot;&gt;Show all&lt;/button&gt;
+  &lt;button onclick=&quot;renderTable(students.filter(s =&gt; s.marks &gt;= 50))&quot;&gt;Show passed&lt;/button&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody id=&quot;tbody&quot;&gt;&lt;/tbody&gt;
+  &lt;/table&gt;
+  &lt;script&gt;
+    const students = [
+      { name: &#x27;Ali&#x27;, marks: 82 },
+      { name: &#x27;Sara&#x27;, marks: 91 },
+      { name: &#x27;Usman&#x27;, marks: 45 },
+      { name: &#x27;Hina&#x27;, marks: 67 },
+      { name: &#x27;Bilal&#x27;, marks: 38 },
+      { name: &#x27;Ayesha&#x27;, marks: 74 },
+    ];
+    function renderTable(list) {
+      const tbody = document.getElementById(&#x27;tbody&#x27;);
+      let rows = &#x27;&#x27;;
+      list.forEach((s, i) =&gt; {
+        rows += `&lt;tr&gt;&lt;td&gt;${i + 1}&lt;/td&gt;&lt;td&gt;${s.name}&lt;/td&gt;&lt;td&gt;${s.marks}&lt;/td&gt;&lt;/tr&gt;`;
+      });
+      tbody.innerHTML = rows;
+    }
+    renderTable(students);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab11/t2_all.png' alt='All students on load'><p class='cap'>All students on load</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab11/t2_passed.png' alt='Show passed (marks ≥ 50)'><p class='cap'>Show passed (marks ≥ 50)</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: Function library</h3><h4>functions.js</h4><pre class='code'>// Lab 11 Task 3 — Function library · Abdullah Imran
+function isEven(n) { return n % 2 === 0; }
+function factorial(n) {
+  let r = 1;
+  for (let i = 2; i &lt;= n; i++) r *= i;
+  return r;
+}
+function isPrime(n) {
+  if (n &lt; 2) return false;
+  for (let i = 2; i * i &lt;= n; i++) if (n % i === 0) return false;
+  return true;
+}
+const celsiusToFahrenheit = (c) =&gt; c * 9 / 5 + 32;
+function reverseString(s) { return [...s].reverse().join(&#x27;&#x27;); }
+function countVowels(s) { return (s.match(/[aeiou]/gi) || []).length; }
+function maxOfThree(a, b, c) { return Math.max(a, b, c); }
+function greet(name = &#x27;Student&#x27;) { return `Hello, ${name}`; }
+
+console.log(&#x27;isEven(4)&#x27;, isEven(4), &#x27;isEven(7)&#x27;, isEven(7));
+console.log(&#x27;factorial(5)&#x27;, factorial(5), &#x27;factorial(0)&#x27;, factorial(0));
+console.log(&#x27;isPrime(7)&#x27;, isPrime(7), &#x27;isPrime(9)&#x27;, isPrime(9));
+console.log(&#x27;CtoF(0)&#x27;, celsiusToFahrenheit(0), &#x27;CtoF(37)&#x27;, celsiusToFahrenheit(37));
+console.log(&#x27;reverse&#x27;, reverseString(&#x27;LGU&#x27;), reverseString(&#x27;Web&#x27;));
+console.log(&#x27;vowels&#x27;, countVowels(&#x27;Abdullah&#x27;), countVowels(&#x27;sky&#x27;));
+console.log(&#x27;max&#x27;, maxOfThree(3, 9, 5), maxOfThree(-1, -8, -3));
+console.log(greet(), greet(&#x27;Abdullah Imran&#x27;));
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab11/t3_functions.png' alt='Function test outputs'><p class='cap'>Function test outputs</p></figure></div><div class='task'><h3>TASK 4: Array operations</h3><h4>arrays.js</h4><pre class='code'>// Lab 11 Task 4 — Array operations · Abdullah Imran
+let marks = [56, 89, 34, 72, 95, 48, 67, 81];
+console.log(&#x27;length&#x27;, marks.length);
+const sum = marks.reduce((s, m) =&gt; s + m, 0);
+console.log(&#x27;sum&#x27;, sum);
+console.log(&#x27;avg&#x27;, (sum / marks.length).toFixed(2));
+console.log(&#x27;highest&#x27;, Math.max(...marks), &#x27;lowest&#x27;, Math.min(...marks));
+console.log(&#x27;asc&#x27;, [...marks].sort((a, b) =&gt; a - b));
+console.log(&#x27;desc&#x27;, [...marks].sort((a, b) =&gt; b - a));
+console.log(&#x27;grace +5&#x27;, marks.map(m =&gt; m + 5));
+console.log(&#x27;passed&#x27;, marks.filter(m =&gt; m &gt;= 50));
+console.log(&#x27;failed&#x27;, marks.filter(m =&gt; m &lt; 50));
+console.log(&#x27;first &gt;90&#x27;, marks.find(m =&gt; m &gt; 90));
+console.log(&#x27;includes 34&#x27;, marks.includes(34));
+marks.push(60);
+console.log(&#x27;after push&#x27;, marks);
+marks.pop();
+console.log(&#x27;after pop&#x27;, marks);
+marks.splice(2, 1, 40);
+console.log(&#x27;after splice&#x27;, marks);
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab11/t4_arrays.png' alt='marks array stats and transforms'><p class='cap'>marks array stats and transforms</p></figure></div><div class='task'><h3>TASK 5: Student result application</h3><h4>result.js</h4><pre class='code'>// Lab 11 Task 5 — Student result application · Abdullah Imran
+const students = [
+  { roll: &#x27;FA23-BSCS-001&#x27;, name: &#x27;Ali&#x27;, marks: [80, 75, 90, 85, 82] },
+  { roll: &#x27;FA23-BSCS-002&#x27;, name: &#x27;Sara&#x27;, marks: [92, 88, 95, 90, 91] },
+  { roll: &#x27;FA23-BSCS-003&#x27;, name: &#x27;Usman&#x27;, marks: [40, 45, 38, 50, 42] },
+  { roll: &#x27;FA23-BSCS-004&#x27;, name: &#x27;Hina&#x27;, marks: [70, 68, 72, 75, 71] },
+  { roll: &#x27;FA23-BSCS-005&#x27;, name: &#x27;Bilal&#x27;, marks: [55, 60, 58, 52, 57] },
+  { roll: &#x27;FA23-BSCS-006&#x27;, name: &#x27;Ayesha&#x27;, marks: [88, 84, 86, 90, 87] },
+  { roll: &#x27;FA23-BSCS-007&#x27;, name: &#x27;Omar&#x27;, marks: [30, 35, 28, 40, 33] },
+  { roll: &#x27;FA23-BSCS-008&#x27;, name: &#x27;Zainab&#x27;, marks: [78, 80, 76, 74, 79] },
+];
+
+function getTotal(student) { return student.marks.reduce((s, m) =&gt; s + m, 0); }
+function getPercentage(total) { return total / 5; }
+function getGrade(percentage) {
+  if (percentage &gt;= 85) return &#x27;A&#x27;;
+  if (percentage &gt;= 80) return &#x27;B+&#x27;;
+  if (percentage &gt;= 75) return &#x27;B&#x27;;
+  if (percentage &gt;= 70) return &#x27;C+&#x27;;
+  if (percentage &gt;= 65) return &#x27;C&#x27;;
+  if (percentage &gt;= 50) return &#x27;D&#x27;;
+  return &#x27;F&#x27;;
+}
+
+function enrich(list) {
+  return list.map(s =&gt; {
+    const total = getTotal(s);
+    const pct = getPercentage(total);
+    const grade = getGrade(pct);
+    return { ...s, total, pct, grade, status: pct &gt;= 50 ? &#x27;PASS&#x27; : &#x27;FAIL&#x27; };
+  });
+}
+
+function renderTable(list) {
+  const rows = enrich(list).map(s =&gt; `
+    &lt;tr class=&quot;${s.status === &#x27;FAIL&#x27; ? &#x27;fail&#x27; : &#x27;&#x27;}&quot;&gt;
+      &lt;td&gt;${s.roll}&lt;/td&gt;&lt;td&gt;${s.name}&lt;/td&gt;
+      ${s.marks.map(m =&gt; `&lt;td&gt;${m}&lt;/td&gt;`).join(&#x27;&#x27;)}
+      &lt;td&gt;${s.total}&lt;/td&gt;&lt;td&gt;${s.pct.toFixed(2)}&lt;/td&gt;&lt;td&gt;${s.grade}&lt;/td&gt;&lt;td&gt;${s.status}&lt;/td&gt;
+    &lt;/tr&gt;`).join(&#x27;&#x27;);
+  document.getElementById(&#x27;tbody&#x27;).innerHTML = rows;
+  renderStats(list);
+}
+
+function renderStats(list) {
+  const data = enrich(list);
+  const avg = data.reduce((s, x) =&gt; s + x.pct, 0) / data.length;
+  const topper = data.reduce((a, b) =&gt; (a.pct &gt;= b.pct ? a : b));
+  const passed = data.filter(x =&gt; x.status === &#x27;PASS&#x27;).length;
+  const failed = data.length - passed;
+  const highs = [0,1,2,3,4].map(i =&gt; Math.max(...list.map(s =&gt; s.marks[i])));
+  document.getElementById(&#x27;stats&#x27;).textContent =
+    `Class avg: ${avg.toFixed(2)}% · Topper: ${topper.name} · Passed: ${passed} · Failed: ${failed} · Highest/subject: ${highs.join(&#x27;, &#x27;)}`;
+}
+
+function showAll() { renderTable(students); }
+function showPassed() { renderTable(students.filter(s =&gt; getPercentage(getTotal(s)) &gt;= 50)); }
+function sortByPct() {
+  const sorted = [...students].sort((a, b) =&gt; getPercentage(getTotal(b)) - getPercentage(getTotal(a)));
+  renderTable(sorted);
+}
+
+console.table(enrich(students));
+document.addEventListener(&#x27;DOMContentLoaded&#x27;, showAll);
+</pre><h4>result.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 11 Task 5 — Results | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family:Arial,sans-serif; background:#f1f5f9; padding:1rem; color:#0f172a; }
+    h1 { color:#1e3a8a; font-size:1.3rem; }
+    button { margin:.25rem .35rem .75rem 0; padding:.5rem .9rem; background:#1e3a8a; color:#fff; border:0; border-radius:6px; cursor:pointer; font-weight:700; }
+    .wrap { overflow-x:auto; background:#fff; border-radius:10px; border:1px solid #e2e8f0; }
+    table { border-collapse:collapse; width:100%; min-width:760px; }
+    th,td { border:1px solid #cbd5e1; padding:7px 8px; text-align:left; font-size:.9rem; }
+    th { background:#1e3a8a; color:#fff; }
+    tr.fail { background:#fee2e2; color:#991b1b; }
+    #stats { margin-top:1rem; background:#eff6ff; border-left:4px solid #1e3a8a; padding:.75rem 1rem; border-radius:0 8px 8px 0; font-weight:600; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Result Sheet&lt;/h1&gt;
+  &lt;p&gt;Abdullah Imran · Roll 398 · 8 students · functions + table render&lt;/p&gt;
+  &lt;button onclick=&quot;sortByPct()&quot;&gt;Sort by percentage&lt;/button&gt;
+  &lt;button onclick=&quot;showPassed()&quot;&gt;Show only passed&lt;/button&gt;
+  &lt;button onclick=&quot;showAll()&quot;&gt;Show all&lt;/button&gt;
+  &lt;div class=&quot;wrap&quot;&gt;
+    &lt;table&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Roll&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;
+          &lt;th&gt;S1&lt;/th&gt;&lt;th&gt;S2&lt;/th&gt;&lt;th&gt;S3&lt;/th&gt;&lt;th&gt;S4&lt;/th&gt;&lt;th&gt;S5&lt;/th&gt;
+          &lt;th&gt;Total&lt;/th&gt;&lt;th&gt;%&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody id=&quot;tbody&quot;&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;p id=&quot;stats&quot;&gt;&lt;/p&gt;
+  &lt;script src=&quot;result.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab11/t5_all.png' alt='Full result sheet + stats'><p class='cap'>Full result sheet + stats</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab11/t5_sorted.png' alt='Sorted by percentage'><p class='cap'>Sorted by percentage</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab11/t5_passed.png' alt='Only passed; failed rows red'><p class='cap'>Only passed; failed rows red</p></figure></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Function declaration vs arrow function</strong><br>
+Declarations are hoisted and have their own this. Arrow functions are expressions (not hoisted the same way), have concise syntax, and lexically inherit this.</div>
+<div class="answer"><strong>2. map vs forEach</strong><br>
+forEach runs a side-effect loop and returns undefined. map returns a new array of transformed values.</div>
+<div class="answer"><strong>3. Why [10, 9, 100].sort() gives [10, 100, 9]?</strong><br>
+Default sort converts to strings and compares lexicographically. Use .sort((a,b)=>a-b) for numeric order.</div>
+<div class="answer"><strong>4. Explain reduce with an example</strong><br>
+reduce accumulates array values into one result. Example: [10,20,30].reduce((sum,n)=>sum+n,0) → 60.</div>
+<h2>6. Conclusion</h2>
+<p>I practised functions and scope, array methods (map/filter/reduce/find), objects, and built a result sheet that renders, sorts and filters student records with class statistics.</p>
+</body></html>

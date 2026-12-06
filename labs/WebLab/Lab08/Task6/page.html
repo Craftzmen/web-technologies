@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 Task 6 — Grid Template Areas | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: #0f172a; background: #e2e8f0; }
+    .page {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      min-height: 100vh;
+      gap: 10px;
+      padding: 10px;
+    }
+    header {
+      grid-area: header;
+      background: #1e3a8a;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header nav { display: flex; gap: 16px; }
+    header a { color: #e0e7ff; text-decoration: none; font-weight: 600; }
+    header a:hover { color: #fde68a; }
+    aside {
+      grid-area: sidebar;
+      background: #fff;
+      border-radius: 8px;
+      padding: 1rem;
+      border: 1px solid #cbd5e1;
+    }
+    aside h2 { color: #1e3a8a; font-size: 1rem; margin-bottom: 0.75rem; }
+    aside .note {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      border-radius: 0 6px 6px 0;
+    }
+    main {
+      grid-area: main;
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      border: 1px solid #cbd5e1;
+    }
+    main h1 { color: #1e3a8a; margin-bottom: 0.5rem; font-size: 1.35rem; }
+    main p { color: #475569; margin-bottom: 0.75rem; line-height: 1.55; }
+    .grid-hint {
+      background: #eff6ff;
+      border: 1px dashed #1e3a8a;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      margin-top: 1rem;
+    }
+    footer {
+      grid-area: footer;
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 768px) {
+      .page {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "main"
+          "sidebar"
+          "footer";
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <strong>CS@LGU</strong>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Courses</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+    <aside>
+      <h2>Sidebar</h2>
+      <div class="note">Lab 08 uses grid-template-areas (no floats).</div>
+      <div class="note">Below 768px areas stack: header → main → sidebar → footer.</div>
+      <div class="note">Abdullah Imran · Roll 398</div>
+    </aside>
+    <main>
+      <h1>Main Content</h1>
+      <p>
+        This page layout is defined with CSS Grid areas named header, sidebar, main and footer.
+        The header itself uses Flexbox for logo and links — Grid and Flex working together.
+      </p>
+      <p>
+        On wide screens the sidebar sits on the left (250px) and main fills the remaining space.
+        On small screens the template areas rearrange into a single column.
+      </p>
+      <div class="grid-hint">
+        DevTools tip: inspect <code>.page</code> → Layout → Grid → show overlay to visualise tracks.
+      </div>
+    </main>
+    <footer>&copy; 2026 Department of Computer Science · Lab 08 Task 6</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grades — Laiba Butt</title>
+<style>
+body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;padding:1.2rem}
+.panel{max-width:460px;margin:0 auto;background:#fff;padding:1.2rem;border-radius:14px;border:1px solid #99f6e4}
+h1{color:#0f766e;font-size:1.15rem}
+label{display:block;margin-top:.5rem;font-weight:700;color:#0f766e}
+input{width:100%;padding:.45rem;box-sizing:border-box}
+button{margin-top:1rem;width:100%;padding:.65rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#note{margin-top:1rem;font-weight:700}
+.bad{color:#dc2626}.good{color:#0f766e}
+</style></head>
+<body>
+<div class="panel">
+<h1>Grade Sheet Helper</h1>
+<p>Laiba Butt · 266</p>
+<label for="who">Student</label><input id="who" value="Sara">
+<label>Mark 1</label><input class="mk" type="number" min="0" max="100" value="88">
+<label>Mark 2</label><input class="mk" type="number" min="0" max="100" value="84">
+<label>Mark 3</label><input class="mk" type="number" min="0" max="100" value="90">
+<label>Mark 4</label><input class="mk" type="number" min="0" max="100" value="86">
+<label>Mark 5</label><input class="mk" type="number" min="0" max="100" value="82">
+<button onclick="calc()">Calculate</button>
+<p id="note"></p>
+</div>
+<script>
+function letter(p){
+  if(p>=85)return'A'; if(p>=80)return'B+'; if(p>=75)return'B';
+  if(p>=70)return'C+'; if(p>=65)return'C'; if(p>=50)return'D'; return'F';
+}
+function calc(){
+  const who=document.getElementById('who').value.trim()||'Student';
+  const marks=[...document.querySelectorAll('.mk')].map(el=>Number(el.value));
+  const note=document.getElementById('note');
+  for(const m of marks){
+    if(Number.isNaN(m)||m<0||m>100){note.className='bad';note.textContent='Marks must be between 0 and 100.';return;}
+  }
+  const total=marks.reduce((s,m)=>s+m,0); const pct=total/5; const g=letter(pct); const st=pct>=50?'PASS':'FAIL';
+  note.className='good';
+  note.textContent=`${who}: Total ${total}/500, ${pct.toFixed(2)}%, Grade ${g}, ${st}`;
+}
+</script></body></html>

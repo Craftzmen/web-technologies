@@ -1,0 +1,7 @@
+Lab 09 Task 3 — Problems at 360px / 768px / 1280px (before)
+1. No viewport meta — mobile shrinks a fake 980px layout.
+2. Fixed body width (1100px) causes horizontal scrolling on phones.
+3. Navigation links stay in one row and become hard to tap.
+4. Image uses fixed width and overflows the viewport.
+5. Faculty table is wider than the screen with no scroll wrapper.
+6. Sidebar sits beside main content even on narrow screens.

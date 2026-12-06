@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 10 Task 5 — Grade Calculator | Abdullah Imran</title>
+  <style>
+    body { font-family:Arial,sans-serif; background:#f8fafc; padding:1.25rem; }
+    .card { max-width:480px; margin:0 auto; background:#fff; padding:1.25rem; border-radius:12px; border:1px solid #e2e8f0; }
+    h1 { color:#1e3a8a; font-size:1.2rem; }
+    label { display:block; margin-top:.55rem; font-weight:600; color:#1e3a8a; }
+    input { width:100%; padding:.45rem; box-sizing:border-box; }
+    button { margin-top:1rem; width:100%; padding:.65rem; background:#1e3a8a; color:#fff; border:0; border-radius:8px; font-weight:700; cursor:pointer; }
+    #msg { margin-top:1rem; font-weight:700; }
+    .err { color:#dc2626; }
+    .ok { color:#0f766e; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Grade Calculator</h1>
+    <p>Abdullah Imran · 398</p>
+    <label for="name">Student name</label>
+    <input id="name" value="Ali">
+    <label>Subject 1</label><input class="m" type="number" min="0" max="100" value="85">
+    <label>Subject 2</label><input class="m" type="number" min="0" max="100" value="80">
+    <label>Subject 3</label><input class="m" type="number" min="0" max="100" value="82">
+    <label>Subject 4</label><input class="m" type="number" min="0" max="100" value="90">
+    <label>Subject 5</label><input class="m" type="number" min="0" max="100" value="75">
+    <button onclick="calculate()">Calculate</button>
+    <p id="msg"></p>
+  </div>
+  <script>
+    function gradeOf(p) {
+      if (p >= 85) return 'A';
+      if (p >= 80) return 'B+';
+      if (p >= 75) return 'B';
+      if (p >= 70) return 'C+';
+      if (p >= 65) return 'C';
+      if (p >= 50) return 'D';
+      return 'F';
+    }
+    function calculate() {
+      const name = document.getElementById('name').value.trim() || 'Student';
+      const marks = [...document.querySelectorAll('.m')].map(el => Number(el.value));
+      const msg = document.getElementById('msg');
+      for (const m of marks) {
+        if (Number.isNaN(m) || m < 0 || m > 100) {
+          msg.className = 'err';
+          msg.textContent = 'Each mark must be a number between 0 and 100.';
+          return;
+        }
+      }
+      const total = marks.reduce((s, m) => s + m, 0);
+      const pct = total / 5;
+      const grade = gradeOf(pct);
+      const status = pct >= 50 ? 'PASS' : 'FAIL';
+      msg.className = 'ok';
+      msg.textContent = `${name}: Total ${total}/500, ${pct.toFixed(2)}%, Grade ${grade}, ${status}`;
+    }
+  </script>
+</body>
+</html>

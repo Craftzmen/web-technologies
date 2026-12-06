@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Specificity — Laiba Butt</title>
+  <style>
+    .lead { color: green; }
+    p { color: red; }
+    #intro { color: blue; }
+    body { font-family: Calibri, Arial, sans-serif; margin: 1.5rem; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #94a3b8; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Specificity Check</h1>
+  <p id="intro" class="lead">Text</p>
+  <table>
+    <tr><th>Rule</th><th>Score</th><th>Colour</th></tr>
+    <tr><td>p</td><td>0-0-1</td><td>red</td></tr>
+    <tr><td>.lead</td><td>0-1-0</td><td>green</td></tr>
+    <tr><td>#intro</td><td>1-0-0</td><td>blue (wins)</td></tr>
+  </table>
+  <p>Prediction by Laiba Butt: blue, because ID specificity is highest.</p>
+</body>
+</html>

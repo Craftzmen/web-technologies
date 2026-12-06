@@ -1,0 +1,9 @@
+Lab 02 Task 1 — Dissecting a URL
+URL: https://www.lgu.edu.pk:443/admissions/programs.html?dept=cs&year=2026#fees
+
+Scheme / protocol : https
+Host (domain)     : www.lgu.edu.pk
+Port              : 443
+Path              : /admissions/programs.html
+Query string      : ?dept=cs&year=2026
+Fragment          : #fees

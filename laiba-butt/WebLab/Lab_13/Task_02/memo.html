@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memos — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;padding:1.4rem}
+.box{max-width:460px;margin:0 auto;background:#fff;border:1px solid #99f6e4;border-radius:14px;padding:1.2rem}
+h1{color:#0f766e;font-size:1.15rem} input{width:68%;padding:.45rem} button{padding:.45rem .7rem;margin-left:.3rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#wipe{background:#dc2626} #dump{margin-top:1rem;background:#042f2e;color:#5eead4;padding:.7rem;border-radius:8px;font:12px monospace;white-space:pre-wrap}</style></head>
+<body><div class="box"><h1>Memo pad (localStorage)</h1><p>Laiba Butt · 266</p>
+<input id="n" placeholder="Memo"><button id="add">Save</button><button id="wipe">Clear</button>
+<ul id="list"></ul><pre id="dump"></pre></div>
+<script>
+const K='notes';
+const load=()=>JSON.parse(localStorage.getItem(K)||'[]');
+const save=a=>{localStorage.setItem(K,JSON.stringify(a)); draw();};
+function draw(){const a=load(); document.getElementById('list').innerHTML=a.map(x=>`<li>${x}</li>`).join(''); document.getElementById('dump').textContent='Local Storage\nKey: notes\nValue: '+JSON.stringify(a);}
+document.getElementById('add').addEventListener('click',()=>{const t=document.getElementById('n').value.trim(); if(!t)return; const a=load(); a.push(t); save(a); document.getElementById('n').value='';});
+document.getElementById('wipe').addEventListener('click',()=>{localStorage.removeItem(K); draw();});
+if(!localStorage.getItem(K)) save(['Revise regular expressions','Submit Lab 13 on GCR']); else draw();
+</script></body></html>

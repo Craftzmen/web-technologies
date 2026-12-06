@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card Maker — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;padding:1rem;display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+@media(max-width:800px){body{grid-template-columns:1fr}} label{display:block;margin-top:.45rem;font-weight:700;color:#0f766e}
+input,textarea{width:100%;padding:.4rem;box-sizing:border-box} .preview{background:#fff;border:1px solid #99f6e4;border-radius:12px;padding:1rem}
+.card{min-height:150px;border-radius:12px;padding:1rem;color:#fff} .hot{color:#dc2626;font-weight:700}
+button{margin-top:.7rem;padding:.5rem 1rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}</style></head>
+<body>
+<form id="m"><h2 style="color:#0f766e">Card maker · Laiba Butt</h2>
+<label>Name</label><input id="name" value="Laiba Butt">
+<label>Title</label><input id="role" value="BSCS Student">
+<label>Bio</label><textarea id="bio" maxlength="150">Practising DOM events for Lab 12.</textarea>
+<p>Chars: <span id="bc">0</span></p>
+<label>Colour</label><input id="col" type="color" value="#0f766e">
+<label>Photo URL</label><input id="pic" value="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop">
+<button>Save card</button></form>
+<div><div class="preview"><h3>Preview</h3><div id="card" class="card"></div></div>
+<div class="preview" style="margin-top:1rem"><h3>Saved</h3><div id="saved"></div></div></div>
+<script>
+const f={name:document.getElementById('name'),role:document.getElementById('role'),bio:document.getElementById('bio'),col:document.getElementById('col'),pic:document.getElementById('pic')};
+const card=document.getElementById('card'), bc=document.getElementById('bc');
+function draw(){const n=f.bio.value.length; bc.textContent=n; bc.className=n>130?'hot':''; card.style.background=f.col.value;
+card.innerHTML=`<img src="${f.pic.value}" width="70" height="70" style="border-radius:50%;object-fit:cover"><h3>${f.name.value}</h3><p>${f.role.value}</p><p style="font-size:.9rem;opacity:.95">${f.bio.value}</p>`;}
+Object.values(f).forEach(el=>el.addEventListener('input',draw)); draw();
+document.getElementById('m').addEventListener('submit',e=>{e.preventDefault(); const d=document.createElement('div'); d.style.cssText=`background:${f.col.value};color:#fff;padding:.7rem;border-radius:8px;margin:.4rem 0`; d.textContent=`${f.name.value} — ${f.role.value}`; document.getElementById('saved').appendChild(d);});
+</script></body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>266 Lab Manual 12</title><style>
+@page { size: A4; margin: 14mm 12mm; }
+body { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #134e4a; margin: 0; }
+.band { background: #0f766e; color: #ecfdf5; padding: 14px 18px; margin: -2mm -2mm 18px -2mm; }
+.band h1 { margin: 0; font-size: 16pt; color: #fff; border: 0; padding: 0; }
+.band .sub { opacity: .9; font-size: 10pt; margin-top: 4px; }
+.student { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.student strong { color: #0f766e; }
+h2 { font-size: 13pt; color: #0f766e; border-left: 5px solid #0f766e; padding-left: 10px; margin: 1.3rem 0 .7rem; }
+.card { background: #fff; border: 1px solid #99f6e4; border-radius: 12px; margin: .9rem 0 1.1rem; overflow: hidden; page-break-inside: avoid; }
+.card-head { background: #ccfbf1; color: #0f766e; font-weight: 700; padding: 8px 12px; font-size: 11pt; }
+.card-body { padding: 10px 12px 12px; }
+.label { display: inline-block; background: #0f766e; color: #fff; font-size: 8pt; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin: 8px 0 4px; }
+.src-wrap { border: 1px solid #134e4a; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+.src-bar { background: #134e4a; color: #99f6e4; font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; padding: 5px 10px; }
+.src-wrap pre { margin: 0; background: #042f2e; color: #ecfdf5; padding: 10px; font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot { border: 1px solid #99f6e4; border-radius: 10px; overflow: hidden; margin: 8px 0; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot .cap { background: #0f766e; color: #ecfdf5; font-size: 8.5pt; padding: 5px 10px; margin: 0; }
+dl.qa { margin: .4rem 0 1rem; }
+dl.qa dt { font-weight: 700; color: #0f766e; margin-top: .65rem; }
+dl.qa dd { margin: .2rem 0 0; color: #334155; }
+.conclusion { background: #f0fdfa; border-left: 5px solid #f59e0b; padding: 10px 12px; border-radius: 0 8px 8px 0; }
+</style></head><body>
+<div class="band"><h1>Laboratory Manual 12</h1>
+<div class="sub">Lahore Garrison University · Department of Computer Science · CDE6501</div>
+<div class="sub">DOM Manipulation and Events: Interactive Pages with JavaScript</div></div>
+<div class="student">
+<div><strong>Name</strong><br>Laiba Butt</div>
+<div><strong>Roll No.</strong><br>266</div>
+<div><strong>Section</strong><br>A</div>
+<div><strong>Instructor</strong><br>Areeb-ur-Rehman</div>
+</div><h2>Laboratory Tasks</h2><section class='card'><div class='card-head'>Task 01 — DOM content / style / classes</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · basics.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;DOM Basics — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;padding:1.4rem;background:#f0fdfa;color:#134e4a}
+h1{color:#0f766e}.mark{background:#fde68a;padding:.15rem .35rem;border-radius:4px}.hide{display:none}
+button{margin:.2rem;padding:.5rem .85rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#panel{margin-top:1rem;padding:1rem;background:#fff;border:1px solid #99f6e4;border-radius:12px}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 id=&quot;heading&quot;&gt;DOM Demo&lt;/h1&gt;
+&lt;p id=&quot;blurb&quot;&gt;Laiba Butt · Roll 266&lt;/p&gt;
+&lt;button id=&quot;t1&quot;&gt;Change text&lt;/button&gt;&lt;button id=&quot;t2&quot;&gt;Toggle highlight&lt;/button&gt;&lt;button id=&quot;t3&quot;&gt;Hide / Show&lt;/button&gt;
+&lt;div id=&quot;panel&quot;&gt;&lt;p id=&quot;line&quot;&gt;This line reacts to the buttons.&lt;/p&gt;&lt;/div&gt;
+&lt;script&gt;
+const h=document.querySelector(&#x27;#heading&#x27;), line=document.querySelector(&#x27;#line&#x27;);
+document.getElementById(&#x27;t1&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;h.textContent=&#x27;Heading changed via DOM&#x27;);
+document.getElementById(&#x27;t2&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;h.classList.toggle(&#x27;mark&#x27;));
+document.getElementById(&#x27;t3&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;line.classList.toggle(&#x27;hide&#x27;));
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_12/t1.png' alt='Change text, highlight, hide/show'><p class='cap'>Change text, highlight, hide/show</p></figure></div></section><section class='card'><div class='card-head'>Task 02 — Live counter + create elements</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · live-post.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Live Post — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;padding:1.4rem}
+.box{max-width:460px;margin:0 auto;background:#fff;border:1px solid #99f6e4;border-radius:14px;padding:1.2rem}
+h1{color:#0f766e;font-size:1.2rem} textarea{width:100%;min-height:85px;box-sizing:border-box;padding:.5rem}
+button{margin-top:.5rem;padding:.55rem 1rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;div class=&quot;box&quot;&gt;&lt;h1&gt;Character counter + posts&lt;/h1&gt;&lt;p&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;form id=&quot;f&quot;&gt;&lt;textarea id=&quot;t&quot; maxlength=&quot;180&quot;&gt;&lt;/textarea&gt;&lt;p&gt;Count: &lt;b id=&quot;c&quot;&gt;0&lt;/b&gt;&lt;/p&gt;&lt;button&gt;Post&lt;/button&gt;&lt;/form&gt;
+&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;script&gt;
+const t=document.getElementById(&#x27;t&#x27;), c=document.getElementById(&#x27;c&#x27;), list=document.getElementById(&#x27;list&#x27;);
+t.addEventListener(&#x27;input&#x27;,()=&gt;c.textContent=t.value.length);
+document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{e.preventDefault(); const v=t.value.trim(); if(!v)return; const li=document.createElement(&#x27;li&#x27;); li.textContent=v; list.appendChild(li); t.value=&#x27;&#x27;; c.textContent=&#x27;0&#x27;;});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_12/t2.png' alt='Character count and posted items'><p class='cap'>Character count and posted items</p></figure></div></section><h2>Conceptual Student Tasks</h2><section class='card'><div class='card-head'>Task 03 — Card maker live preview</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · card-maker.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Card Maker — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;padding:1rem;display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+@media(max-width:800px){body{grid-template-columns:1fr}} label{display:block;margin-top:.45rem;font-weight:700;color:#0f766e}
+input,textarea{width:100%;padding:.4rem;box-sizing:border-box} .preview{background:#fff;border:1px solid #99f6e4;border-radius:12px;padding:1rem}
+.card{min-height:150px;border-radius:12px;padding:1rem;color:#fff} .hot{color:#dc2626;font-weight:700}
+button{margin-top:.7rem;padding:.5rem 1rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;m&quot;&gt;&lt;h2 style=&quot;color:#0f766e&quot;&gt;Card maker · Laiba Butt&lt;/h2&gt;
+&lt;label&gt;Name&lt;/label&gt;&lt;input id=&quot;name&quot; value=&quot;Laiba Butt&quot;&gt;
+&lt;label&gt;Title&lt;/label&gt;&lt;input id=&quot;role&quot; value=&quot;BSCS Student&quot;&gt;
+&lt;label&gt;Bio&lt;/label&gt;&lt;textarea id=&quot;bio&quot; maxlength=&quot;150&quot;&gt;Practising DOM events for Lab 12.&lt;/textarea&gt;
+&lt;p&gt;Chars: &lt;span id=&quot;bc&quot;&gt;0&lt;/span&gt;&lt;/p&gt;
+&lt;label&gt;Colour&lt;/label&gt;&lt;input id=&quot;col&quot; type=&quot;color&quot; value=&quot;#0f766e&quot;&gt;
+&lt;label&gt;Photo URL&lt;/label&gt;&lt;input id=&quot;pic&quot; value=&quot;https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&amp;h=120&amp;fit=crop&quot;&gt;
+&lt;button&gt;Save card&lt;/button&gt;&lt;/form&gt;
+&lt;div&gt;&lt;div class=&quot;preview&quot;&gt;&lt;h3&gt;Preview&lt;/h3&gt;&lt;div id=&quot;card&quot; class=&quot;card&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;preview&quot; style=&quot;margin-top:1rem&quot;&gt;&lt;h3&gt;Saved&lt;/h3&gt;&lt;div id=&quot;saved&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+const f={name:document.getElementById(&#x27;name&#x27;),role:document.getElementById(&#x27;role&#x27;),bio:document.getElementById(&#x27;bio&#x27;),col:document.getElementById(&#x27;col&#x27;),pic:document.getElementById(&#x27;pic&#x27;)};
+const card=document.getElementById(&#x27;card&#x27;), bc=document.getElementById(&#x27;bc&#x27;);
+function draw(){const n=f.bio.value.length; bc.textContent=n; bc.className=n&gt;130?&#x27;hot&#x27;:&#x27;&#x27;; card.style.background=f.col.value;
+card.innerHTML=`&lt;img src=&quot;${f.pic.value}&quot; width=&quot;70&quot; height=&quot;70&quot; style=&quot;border-radius:50%;object-fit:cover&quot;&gt;&lt;h3&gt;${f.name.value}&lt;/h3&gt;&lt;p&gt;${f.role.value}&lt;/p&gt;&lt;p style=&quot;font-size:.9rem;opacity:.95&quot;&gt;${f.bio.value}&lt;/p&gt;`;}
+Object.values(f).forEach(el=&gt;el.addEventListener(&#x27;input&#x27;,draw)); draw();
+document.getElementById(&#x27;m&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{e.preventDefault(); const d=document.createElement(&#x27;div&#x27;); d.style.cssText=`background:${f.col.value};color:#fff;padding:.7rem;border-radius:8px;margin:.4rem 0`; d.textContent=`${f.name.value} — ${f.role.value}`; document.getElementById(&#x27;saved&#x27;).appendChild(d);});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_12/t3.png' alt='Live card preview + save'><p class='cap'>Live card preview + save</p></figure></div></section><section class='card'><div class='card-head'>Task 04 — Task list</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · tasks.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Tasks — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;padding:1.4rem}
+.box{max-width:460px;margin:0 auto;background:#fff;border:1px solid #99f6e4;border-radius:14px;padding:1.2rem}
+h1{color:#0f766e;font-size:1.2rem} .row{display:flex;gap:.4rem} input{flex:1;padding:.45rem}
+button{padding:.45rem .8rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+li{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #ccfbf1;cursor:pointer}
+li.done span{text-decoration:line-through;color:#64748b} .x{background:#dc2626}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;div class=&quot;box&quot;&gt;&lt;h1&gt;Task list&lt;/h1&gt;&lt;p&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;input id=&quot;in&quot; placeholder=&quot;New task&quot;&gt;&lt;button id=&quot;add&quot;&gt;Add&lt;/button&gt;&lt;/div&gt;
+&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;&lt;p id=&quot;stats&quot;&gt;0 of 0 done&lt;/p&gt;&lt;/div&gt;
+&lt;script&gt;
+const list=document.getElementById(&#x27;list&#x27;), input=document.getElementById(&#x27;in&#x27;), stats=document.getElementById(&#x27;stats&#x27;);
+function upd(){const a=list.querySelectorAll(&#x27;li&#x27;).length,d=list.querySelectorAll(&#x27;li.done&#x27;).length; stats.textContent=`${d} of ${a} done`;}
+function add(){const t=input.value.trim(); if(!t)return; const li=document.createElement(&#x27;li&#x27;); li.innerHTML=`&lt;span&gt;${t}&lt;/span&gt;&lt;button class=&quot;x&quot; type=&quot;button&quot;&gt;✕&lt;/button&gt;`; list.appendChild(li); input.value=&#x27;&#x27;; upd();}
+document.getElementById(&#x27;add&#x27;).addEventListener(&#x27;click&#x27;,add);
+input.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Enter&#x27;)add();});
+list.addEventListener(&#x27;click&#x27;,e=&gt;{if(e.target.classList.contains(&#x27;x&#x27;)){e.target.parentElement.remove();upd();} else if(e.target.closest(&#x27;li&#x27;)){e.target.closest(&#x27;li&#x27;).classList.toggle(&#x27;done&#x27;);upd();}});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_12/t4.png' alt='Add / complete / delete'><p class='cap'>Add / complete / delete</p></figure></div></section><section class='card'><div class='card-head'>Task 05 — Mouse &amp; keyboard</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · play.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Events Play — Laiba Butt&lt;/title&gt;
+&lt;style&gt;body{font-family:Calibri,Arial,sans-serif;background:#042f2e;color:#ccfbf1;padding:1.2rem}
+.box{width:200px;height:110px;background:#0f766e;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.thumbs img{width:70px;height:48px;object-fit:cover;margin-right:6px;cursor:pointer;border-radius:4px;border:2px solid transparent}
+.thumbs img.on{border-color:#fbbf24} #big{width:300px;height:180px;object-fit:cover;border-radius:8px;transition:transform .2s} #big.zoom{transform:scale(1.2)}
+section{background:#134e4a;padding:1rem;border-radius:10px;margin-bottom:1rem}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Mouse / keyboard · Laiba Butt&lt;/h1&gt;
+&lt;section&gt;&lt;h2&gt;A&lt;/h2&gt;&lt;div class=&quot;box&quot; id=&quot;box&quot;&gt;Hover me&lt;/div&gt;&lt;p id=&quot;xy&quot;&gt;x:— y:—&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;B&lt;/h2&gt;&lt;div class=&quot;thumbs&quot;&gt;
+&lt;img class=&quot;on&quot; src=&quot;images/t1.jpg&quot; data-f=&quot;images/t1.jpg&quot; alt=&quot;1&quot;&gt;&lt;img src=&quot;images/t2.jpg&quot; data-f=&quot;images/t2.jpg&quot; alt=&quot;2&quot;&gt;
+&lt;img src=&quot;images/t3.jpg&quot; data-f=&quot;images/t3.jpg&quot; alt=&quot;3&quot;&gt;&lt;img src=&quot;images/t4.jpg&quot; data-f=&quot;images/t4.jpg&quot; alt=&quot;4&quot;&gt;&lt;/div&gt;
+&lt;img id=&quot;big&quot; src=&quot;images/t1.jpg&quot; alt=&quot;big&quot;&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;C&lt;/h2&gt;&lt;p&gt;Key: &lt;b id=&quot;k&quot;&gt;—&lt;/b&gt; · Count: &lt;b id=&quot;kc&quot;&gt;0&lt;/b&gt;&lt;/p&gt;&lt;/section&gt;
+&lt;script&gt;
+const box=document.getElementById(&#x27;box&#x27;);
+box.addEventListener(&#x27;mouseover&#x27;,()=&gt;box.style.background=&#x27;#14b8a6&#x27;);
+box.addEventListener(&#x27;mouseout&#x27;,()=&gt;box.style.background=&#x27;#0f766e&#x27;);
+box.addEventListener(&#x27;mousemove&#x27;,e=&gt;document.getElementById(&#x27;xy&#x27;).textContent=`x:${e.clientX} y:${e.clientY}`);
+const big=document.getElementById(&#x27;big&#x27;);
+document.querySelector(&#x27;.thumbs&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{if(e.target.tagName!==&#x27;IMG&#x27;)return; document.querySelectorAll(&#x27;.thumbs img&#x27;).forEach(i=&gt;i.classList.remove(&#x27;on&#x27;)); e.target.classList.add(&#x27;on&#x27;); big.src=e.target.dataset.f;});
+big.addEventListener(&#x27;dblclick&#x27;,()=&gt;big.classList.toggle(&#x27;zoom&#x27;));
+let n=0; document.addEventListener(&#x27;keydown&#x27;,e=&gt;{document.getElementById(&#x27;k&#x27;).textContent=e.key; document.getElementById(&#x27;kc&#x27;).textContent=++n;});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_12/t5.png' alt='Hover box, gallery, key counter'><p class='cap'>Hover box, gallery, key counter</p></figure></div></section><section class='card'><div class='card-head'>Task 06 — JS nav toggle</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · nav.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;JS Nav — Laiba Butt&lt;/title&gt;
+&lt;style&gt;*{margin:0;padding:0;box-sizing:border-box} body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa}
+nav{background:#0f766e;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#btn{display:none;background:transparent;border:1px solid #fff;color:#fff;padding:.3rem .55rem;border-radius:6px;cursor:pointer;font-size:1.2rem}
+.menu{display:flex;gap:14px;list-style:none} .menu a{color:#ccfbf1;text-decoration:none;font-weight:700}
+main{padding:1.4rem;color:#134e4a}
+@media(max-width:768px){#btn{display:block} .menu{display:none;flex-direction:column;width:100%;margin-top:.6rem} .menu.open{display:flex}}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;&lt;strong&gt;CS · LGU&lt;/strong&gt;&lt;button id=&quot;btn&quot; type=&quot;button&quot;&gt;&amp;#9776;&lt;/button&gt;
+&lt;ul class=&quot;menu&quot; id=&quot;menu&quot;&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Courses&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+&lt;main&gt;&lt;h1&gt;JS menu toggle&lt;/h1&gt;&lt;p&gt;Laiba Butt · 266&lt;/p&gt;&lt;/main&gt;
+&lt;script&gt;
+const menu=document.getElementById(&#x27;menu&#x27;);
+document.getElementById(&#x27;btn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;menu.classList.toggle(&#x27;open&#x27;));
+menu.querySelectorAll(&#x27;a&#x27;).forEach(a=&gt;a.addEventListener(&#x27;click&#x27;,()=&gt;menu.classList.remove(&#x27;open&#x27;)));
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_12/t6_desk.png' alt='Desktop'><p class='cap'>Desktop</p></figure><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_12/t6_mob.png' alt='Mobile menu open'><p class='cap'>Mobile menu open</p></figure></div></section>
+<h2>Critical Thinking Questions</h2>
+<dl class="qa">
+<dt>Q1. textContent vs innerHTML — which is safer?</dt>
+<dd>textContent writes plain text; innerHTML parses markup. textContent is safer against XSS from untrusted input.</dd>
+<dt>Q2. What does event.preventDefault() do on a form?</dt>
+<dd>Stops the default submit/reload so the script can validate and handle the data.</dd>
+<dt>Q3. What is event delegation?</dt>
+<dd>One listener on a parent catching bubbled child events — ideal for dynamic lists without rebinding.</dd>
+<dt>Q4. querySelector vs querySelectorAll</dt>
+<dd>querySelector returns the first match; querySelectorAll returns a NodeList of all matches.</dd>
+</dl>
+<h2>Conclusion</h2>
+<div class="conclusion">I used the DOM API and event listeners to build interactive pages: counters, live card preview, task list, gallery, and a JS hamburger menu.</div>
+</body></html>

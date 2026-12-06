@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Own Page HTTP — Laiba Butt</title>
+</head>
+<body>
+  <h1>Lab 02 Task 6</h1>
+  <p>Page by Laiba Butt for Network / fetch checks.</p>
+  <p id="out">…</p>
+  <script>
+    fetch(location.pathname).then(r => {
+      document.getElementById('out').textContent = r.status + ' · ' + r.headers.get('content-type');
+      console.log(r.status, r.headers.get('content-type'));
+    });
+  </script>
+</body>
+</html>

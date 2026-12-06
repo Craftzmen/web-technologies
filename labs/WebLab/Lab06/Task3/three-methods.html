@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three CSS Methods</title>
+  <link rel="stylesheet" href="external.css">
+  <style>
+    .internal { color: gray; font-weight: 600; }
+    #winner { color: green; } /* will lose to inline */
+  </style>
+</head>
+<body>
+  <h1>Three Ways to Add CSS</h1>
+  <p style="color: red; font-weight: 600;">1. Inline CSS — this paragraph is red.</p>
+  <p class="internal">2. Internal CSS — this paragraph is gray.</p>
+  <p class="external">3. External CSS — this paragraph is navy.</p>
+  <p id="winner" class="external" style="color: purple;">
+    Cascade test: same element has external + internal + inline. Inline wins (purple).
+  </p>
+  <p><strong>Conclusion:</strong> Inline beats internal/external for the same property.</p>
+</body>
+</html>

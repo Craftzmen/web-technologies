@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>266 Lab Manual 10</title><style>
+@page { size: A4; margin: 14mm 12mm; }
+body { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #134e4a; margin: 0; }
+.band { background: #0f766e; color: #ecfdf5; padding: 14px 18px; margin: -2mm -2mm 18px -2mm; }
+.band h1 { margin: 0; font-size: 16pt; color: #fff; border: 0; padding: 0; }
+.band .sub { opacity: .9; font-size: 10pt; margin-top: 4px; }
+.student { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.student strong { color: #0f766e; }
+h2 { font-size: 13pt; color: #0f766e; border-left: 5px solid #0f766e; padding-left: 10px; margin: 1.3rem 0 .7rem; }
+.card { background: #fff; border: 1px solid #99f6e4; border-radius: 12px; margin: .9rem 0 1.1rem; overflow: hidden; page-break-inside: avoid; }
+.card-head { background: #ccfbf1; color: #0f766e; font-weight: 700; padding: 8px 12px; font-size: 11pt; }
+.card-body { padding: 10px 12px 12px; }
+.label { display: inline-block; background: #0f766e; color: #fff; font-size: 8pt; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin: 8px 0 4px; }
+.src-wrap { border: 1px solid #134e4a; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+.src-bar { background: #134e4a; color: #99f6e4; font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; padding: 5px 10px; }
+.src-wrap pre { margin: 0; background: #042f2e; color: #ecfdf5; padding: 10px; font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot { border: 1px solid #99f6e4; border-radius: 10px; overflow: hidden; margin: 8px 0; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot .cap { background: #0f766e; color: #ecfdf5; font-size: 8.5pt; padding: 5px 10px; margin: 0; }
+dl.qa { margin: .4rem 0 1rem; }
+dl.qa dt { font-weight: 700; color: #0f766e; margin-top: .65rem; }
+dl.qa dd { margin: .2rem 0 0; color: #334155; }
+.conclusion { background: #f0fdfa; border-left: 5px solid #f59e0b; padding: 10px 12px; border-radius: 0 8px 8px 0; }
+</style></head><body>
+<div class="band"><h1>Laboratory Manual 10</h1>
+<div class="sub">Lahore Garrison University · Department of Computer Science · CDE6501</div>
+<div class="sub">JavaScript Fundamentals: Calculator, Grade Calculator and Interactive Page</div></div>
+<div class="student">
+<div><strong>Name</strong><br>Laiba Butt</div>
+<div><strong>Roll No.</strong><br>266</div>
+<div><strong>Section</strong><br>A</div>
+<div><strong>Instructor</strong><br>Areeb-ur-Rehman</div>
+</div><h2>Laboratory Tasks</h2><section class='card'><div class='card-head'>Task 01 — Temperature converter</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · temp.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Temp Converter — Laiba Butt&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;display:flex;justify-content:center;padding:2rem}
+.panel{background:#fff;border:1px solid #99f6e4;border-radius:14px;padding:1.4rem;width:min(340px,100%);box-shadow:0 8px 20px rgba(15,118,110,.12)}
+h1{color:#0f766e;font-size:1.2rem}
+input,button{width:100%;padding:.55rem;margin:.35rem 0;box-sizing:border-box;font-size:1rem}
+button{background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#msg{margin-top:.7rem;font-weight:700}
+.bad{color:#dc2626}.good{color:#0f766e}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;h1&gt;°C → °F Converter&lt;/h1&gt;
+&lt;p style=&quot;color:#64748b;margin:.4rem 0 .8rem&quot;&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;label for=&quot;celsius&quot;&gt;Celsius&lt;/label&gt;
+&lt;input id=&quot;celsius&quot; type=&quot;number&quot; placeholder=&quot;Try 37&quot;&gt;
+&lt;button onclick=&quot;run()&quot;&gt;Convert&lt;/button&gt;
+&lt;p id=&quot;msg&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function run(){
+  const raw=document.getElementById(&#x27;celsius&#x27;).value.trim();
+  const msg=document.getElementById(&#x27;msg&#x27;);
+  if(raw===&#x27;&#x27;||Number.isNaN(Number(raw))){msg.className=&#x27;bad&#x27;;msg.textContent=&#x27;Enter a valid Celsius value.&#x27;;return;}
+  const c=Number(raw); const f=c*9/5+32;
+  msg.className=&#x27;good&#x27;; msg.textContent=`${c} °C equals ${f.toFixed(2)} °F`;
+}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_10/t1.png' alt='37 °C converted'><p class='cap'>37 °C converted</p></figure></div></section><section class='card'><div class='card-head'>Task 02 — Parity + table</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · parity.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Parity &amp;amp; Table — Laiba Butt&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;padding:1.4rem}
+.panel{max-width:420px;margin:0 auto;background:#fff;border:1px solid #99f6e4;border-radius:12px;padding:1.2rem}
+h1{color:#0f766e;font-size:1.15rem}
+input,button{padding:.5rem;margin:.3rem 0;font-size:1rem}
+button{background:#0f766e;color:#fff;border:0;border-radius:8px;padding:.55rem 1rem;cursor:pointer;font-weight:700}
+#parity{font-weight:700;margin:.5rem 0}
+#board{background:#042f2e;color:#5eead4;padding:.75rem;border-radius:8px;font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;h1&gt;Even / Odd + Times Table&lt;/h1&gt;
+&lt;p&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;input id=&quot;num&quot; type=&quot;number&quot; value=&quot;7&quot;&gt;
+&lt;button onclick=&quot;go()&quot;&gt;Show&lt;/button&gt;
+&lt;p id=&quot;parity&quot;&gt;&lt;/p&gt;
+&lt;pre id=&quot;board&quot;&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function go(){
+  const n=Number(document.getElementById(&#x27;num&#x27;).value);
+  const parity=document.getElementById(&#x27;parity&#x27;);
+  const board=document.getElementById(&#x27;board&#x27;);
+  if(Number.isNaN(n)){parity.textContent=&#x27;Please type a number.&#x27;;return;}
+  parity.textContent = n%2===0 ? `${n} is EVEN` : `${n} is ODD`;
+  let lines=`Times table for ${n}\n`;
+  for(let i=1;i&lt;=10;i++){ const row=`${n} × ${i} = ${n*i}`; lines+=row+&#x27;\n&#x27;; console.log(row); }
+  board.textContent=lines;
+}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_10/t2.png' alt='7 is ODD + times table'><p class='cap'>7 is ODD + times table</p></figure></div></section><h2>Conceptual Student Tasks</h2><section class='card'><div class='card-head'>Task 03 — Console warm-up</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · warm-up.js</div><pre>// Lab 10 Task 3 — Laiba Butt (266)
+console.log(&#x27;--- typeof ---&#x27;);
+let fullName=&#x27;Laiba Butt&#x27;;
+let semester=5;
+let score=88.5;
+let ok=true;
+let blank=null;
+let pending;
+console.log(typeof fullName, typeof semester, typeof score, typeof ok, typeof blank, typeof pending);
+console.log(&#x27;--- coercion ---&#x27;);
+console.log(&quot;&#x27;5&#x27;+3 =&gt;&quot;, &#x27;5&#x27;+3);
+console.log(&quot;Number(&#x27;5&#x27;)+3 =&gt;&quot;, Number(&#x27;5&#x27;)+3);
+console.log(&#x27;--- table of 6 ---&#x27;);
+for(let i=1;i&lt;=10;i++) console.log(`6 x ${i} = ${6*i}`);
+console.log(&#x27;--- evens 1..50 ---&#x27;);
+let k=1; const ev=[];
+while(k&lt;=50){ if(k%2===0) ev.push(k); k++; }
+console.log(ev.join(&#x27;, &#x27;));
+console.log(&#x27;--- == vs === ---&#x27;);
+console.log(&quot;7 == &#x27;7&#x27;&quot;, 7==&#x27;7&#x27;);
+console.log(&quot;7 === &#x27;7&#x27;&quot;, 7===&#x27;7&#x27;);
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_10/t3.png' alt='Warm-up outputs'><p class='cap'>Warm-up outputs</p></figure></div></section><section class='card'><div class='card-head'>Task 04 — Calculator</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · calc.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Calculator — Laiba Butt&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+.panel{background:#fff;width:min(360px,100%);padding:1.2rem;border-radius:16px;border:1px solid #99f6e4;box-shadow:0 10px 28px rgba(15,118,110,.15)}
+h1{color:#0f766e;font-size:1.15rem}
+input{width:100%;padding:.55rem;margin:.3rem 0;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:.7rem}
+button{padding:.55rem;border:0;border-radius:8px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer}
+#out{margin-top:1rem;font-weight:700;min-height:1.3em}
+.bad{color:#dc2626}.good{color:#0f766e}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;h1&gt;Quick Calculator&lt;/h1&gt;
+&lt;p style=&quot;color:#64748b&quot;&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;input id=&quot;x&quot; type=&quot;number&quot; placeholder=&quot;First value&quot;&gt;
+&lt;input id=&quot;y&quot; type=&quot;number&quot; placeholder=&quot;Second value&quot;&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;button onclick=&quot;doOp(&#x27;+&#x27;)&quot;&gt;+&lt;/button&gt;&lt;button onclick=&quot;doOp(&#x27;-&#x27;)&quot;&gt;−&lt;/button&gt;&lt;button onclick=&quot;doOp(&#x27;*&#x27;)&quot;&gt;×&lt;/button&gt;
+&lt;button onclick=&quot;doOp(&#x27;/&#x27;)&quot;&gt;÷&lt;/button&gt;&lt;button onclick=&quot;doOp(&#x27;%&#x27;)&quot;&gt;%&lt;/button&gt;&lt;button onclick=&quot;doOp(&#x27;**&#x27;)&quot;&gt;xʸ&lt;/button&gt;
+&lt;/div&gt;
+&lt;p id=&quot;out&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function doOp(op){
+  const aRaw=document.getElementById(&#x27;x&#x27;).value.trim();
+  const bRaw=document.getElementById(&#x27;y&#x27;).value.trim();
+  const out=document.getElementById(&#x27;out&#x27;);
+  if(aRaw===&#x27;&#x27;||bRaw===&#x27;&#x27;){out.className=&#x27;bad&#x27;;out.textContent=&#x27;Both fields are required.&#x27;;return;}
+  const a=Number(aRaw), b=Number(bRaw);
+  if(Number.isNaN(a)||Number.isNaN(b)){out.className=&#x27;bad&#x27;;out.textContent=&#x27;Numbers only.&#x27;;return;}
+  if(op===&#x27;/&#x27;&amp;&amp;b===0){out.className=&#x27;bad&#x27;;out.textContent=&#x27;Division by zero is not allowed.&#x27;;return;}
+  let r; switch(op){case&#x27;+&#x27;:r=a+b;break;case&#x27;-&#x27;:r=a-b;break;case&#x27;*&#x27;:r=a*b;break;case&#x27;/&#x27;:r=a/b;break;case&#x27;%&#x27;:r=a%b;break;case&#x27;**&#x27;:r=a**b;break;default:r=&#x27;?&#x27;;}
+  out.className=&#x27;good&#x27;; out.textContent=`Answer: ${r}`;
+}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_10/t4.png' alt='12 × 4 with validation'><p class='cap'>12 × 4 with validation</p></figure></div></section><section class='card'><div class='card-head'>Task 05 — Grade helper</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · grades.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Grades — Laiba Butt&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;padding:1.2rem}
+.panel{max-width:460px;margin:0 auto;background:#fff;padding:1.2rem;border-radius:14px;border:1px solid #99f6e4}
+h1{color:#0f766e;font-size:1.15rem}
+label{display:block;margin-top:.5rem;font-weight:700;color:#0f766e}
+input{width:100%;padding:.45rem;box-sizing:border-box}
+button{margin-top:1rem;width:100%;padding:.65rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#note{margin-top:1rem;font-weight:700}
+.bad{color:#dc2626}.good{color:#0f766e}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;h1&gt;Grade Sheet Helper&lt;/h1&gt;
+&lt;p&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;label for=&quot;who&quot;&gt;Student&lt;/label&gt;&lt;input id=&quot;who&quot; value=&quot;Sara&quot;&gt;
+&lt;label&gt;Mark 1&lt;/label&gt;&lt;input class=&quot;mk&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;88&quot;&gt;
+&lt;label&gt;Mark 2&lt;/label&gt;&lt;input class=&quot;mk&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;84&quot;&gt;
+&lt;label&gt;Mark 3&lt;/label&gt;&lt;input class=&quot;mk&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;90&quot;&gt;
+&lt;label&gt;Mark 4&lt;/label&gt;&lt;input class=&quot;mk&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;86&quot;&gt;
+&lt;label&gt;Mark 5&lt;/label&gt;&lt;input class=&quot;mk&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;82&quot;&gt;
+&lt;button onclick=&quot;calc()&quot;&gt;Calculate&lt;/button&gt;
+&lt;p id=&quot;note&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function letter(p){
+  if(p&gt;=85)return&#x27;A&#x27;; if(p&gt;=80)return&#x27;B+&#x27;; if(p&gt;=75)return&#x27;B&#x27;;
+  if(p&gt;=70)return&#x27;C+&#x27;; if(p&gt;=65)return&#x27;C&#x27;; if(p&gt;=50)return&#x27;D&#x27;; return&#x27;F&#x27;;
+}
+function calc(){
+  const who=document.getElementById(&#x27;who&#x27;).value.trim()||&#x27;Student&#x27;;
+  const marks=[...document.querySelectorAll(&#x27;.mk&#x27;)].map(el=&gt;Number(el.value));
+  const note=document.getElementById(&#x27;note&#x27;);
+  for(const m of marks){
+    if(Number.isNaN(m)||m&lt;0||m&gt;100){note.className=&#x27;bad&#x27;;note.textContent=&#x27;Marks must be between 0 and 100.&#x27;;return;}
+  }
+  const total=marks.reduce((s,m)=&gt;s+m,0); const pct=total/5; const g=letter(pct); const st=pct&gt;=50?&#x27;PASS&#x27;:&#x27;FAIL&#x27;;
+  note.className=&#x27;good&#x27;;
+  note.textContent=`${who}: Total ${total}/500, ${pct.toFixed(2)}%, Grade ${g}, ${st}`;
+}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_10/t5.png' alt='Sara percentage &amp; grade'><p class='cap'>Sara percentage &amp; grade</p></figure></div></section><section class='card'><div class='card-head'>Task 06 — Interactive page</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · fun.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Interactive — Laiba Butt&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f0fdfa;--fg:#134e4a;--card:#fff;--acc:#0f766e}
+body.night{--bg:#042f2e;--fg:#ccfbf1;--card:#134e4a;--acc:#5eead4}
+body{font-family:Calibri,Arial,sans-serif;background:var(--bg);color:var(--fg);margin:0;padding:1.4rem;transition:.2s}
+.panel{background:var(--card);max-width:460px;margin:0 auto;padding:1.2rem;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+h1{color:var(--acc);font-size:1.2rem}
+button{margin:.3rem .3rem 0 0;padding:.5rem .85rem;border:0;border-radius:8px;background:var(--acc);color:#042f2e;font-weight:700;cursor:pointer}
+#n{font-size:2rem;font-weight:700;margin:.45rem 0}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;h1 id=&quot;hi&quot;&gt;Hi&lt;/h1&gt;
+&lt;p&gt;Laiba Butt · Roll 266&lt;/p&gt;
+&lt;button onclick=&quot;theme()&quot;&gt;Toggle theme&lt;/button&gt;
+&lt;div&gt;&lt;div id=&quot;n&quot;&gt;0&lt;/div&gt;
+&lt;button onclick=&quot;bump(1)&quot;&gt;+&lt;/button&gt;&lt;button onclick=&quot;bump(-1)&quot;&gt;−&lt;/button&gt;&lt;button onclick=&quot;zero()&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+&lt;button onclick=&quot;hello()&quot; style=&quot;margin-top:1rem&quot;&gt;Ask name&lt;/button&gt;
+&lt;p id=&quot;hello&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const h=new Date().getHours();
+let g=&#x27;Good evening&#x27;; if(h&lt;12)g=&#x27;Good morning&#x27;; else if(h&lt;17)g=&#x27;Good afternoon&#x27;;
+document.getElementById(&#x27;hi&#x27;).textContent=g+&#x27;, Laiba Butt&#x27;;
+let c=0; const el=document.getElementById(&#x27;n&#x27;);
+function bump(d){c=Math.max(0,c+d); el.textContent=c;}
+function zero(){c=0; el.textContent=0;}
+function theme(){document.body.classList.toggle(&#x27;night&#x27;);}
+function hello(){ const name=prompt(&#x27;Your name?&#x27;)||&#x27;Friend&#x27;; document.getElementById(&#x27;hello&#x27;).textContent=`Welcome, ${name}!`; }
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_10/t6.png' alt='Greeting, theme, counter'><p class='cap'>Greeting, theme, counter</p></figure></div></section>
+<h2>Critical Thinking Questions</h2>
+<dl class="qa">
+<dt>Q1. Why does '10' + 5 give '105'?</dt>
+<dd>The + operator concatenates when a string is involved. Use Number('10') + 5 to get 15.</dd>
+<dt>Q2. let vs const vs var</dt>
+<dd>let is block-scoped and reassignable; const is block-scoped and fixed; var is function-scoped and outdated.</dd>
+<dt>Q3. Why prefer ===?</dt>
+<dd>It checks value and type without coercion, avoiding surprises like 5 == '5'.</dd>
+<dt>Q4. Setting a breakpoint</dt>
+<dd>Open Sources, open the file, click the line gutter, reload, then step while watching variables.</dd>
+</dl>
+<h2>Conclusion</h2>
+<div class="conclusion">I practised JS basics, built converters/calculators that update the DOM, and shipped an interactive page with greeting, theme toggle and counter.</div>
+</body></html>

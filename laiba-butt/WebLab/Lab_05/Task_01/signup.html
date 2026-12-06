@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Newsletter — Laiba Butt</title>
+</head>
+<body>
+  <h1>Newsletter Sign-up</h1>
+  <form action="../Task_06/thanks.html" method="get">
+    <p><label for="name">Name:</label> <input id="name" name="name" required></p>
+    <p><label for="email">Email:</label> <input type="email" id="email" name="email" required></p>
+    <fieldset>
+      <legend>Frequency</legend>
+      <label><input type="radio" name="freq" value="daily"> Daily</label>
+      <label><input type="radio" name="freq" value="weekly" checked> Weekly</label>
+    </fieldset>
+    <fieldset>
+      <legend>Topics</legend>
+      <label><input type="checkbox" name="topics" value="web"> Web</label>
+      <label><input type="checkbox" name="topics" value="design"> Design</label>
+    </fieldset>
+    <p>
+      <label for="city">City:</label>
+      <select id="city" name="city">
+        <option>Lahore</option><option>Karachi</option><option>Islamabad</option>
+      </select>
+    </p>
+    <button type="submit">Join</button>
+  </form>
+</body>
+</html>

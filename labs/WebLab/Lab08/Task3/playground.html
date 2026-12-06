@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 Task 3 — Flexbox Playground | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f8fafc; padding: 1.25rem; color: #0f172a; }
+    h1 { color: #1e3a8a; margin-bottom: 0.5rem; font-size: 1.25rem; }
+    .demo { margin-bottom: 1.5rem; }
+    .label {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+    .flex {
+      display: flex;
+      gap: 8px;
+      min-height: 90px;
+      background: #e2e8f0;
+      border: 2px dashed #94a3b8;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .box {
+      width: 70px;
+      height: 60px;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      flex: 0 0 auto;
+    }
+    .b1 { background: #1e3a8a; }
+    .b2 { background: #0f766e; }
+    .b3 { background: #b45309; }
+    .b4 { background: #be123c; }
+    .b5 { background: #7c3aed; }
+    .b6 { background: #0369a1; }
+    .b7 { background: #15803d; }
+    .b8 { background: #c2410c; }
+    .b9 { background: #4f46e5; }
+    .b10 { background: #0e7490; }
+
+    .space-between { justify-content: space-between; }
+    .center { justify-content: center; }
+    .space-evenly { justify-content: space-evenly; }
+    .align-center { align-items: center; min-height: 120px; }
+    .align-center .box:nth-child(2) { height: 40px; }
+    .align-center .box:nth-child(4) { height: 80px; }
+    .column { flex-direction: column; align-items: flex-start; min-height: auto; }
+    .wrap { flex-wrap: wrap; width: 320px; }
+  </style>
+</head>
+<body>
+  <h1>Flexbox Playground</h1>
+  <p style="margin-bottom:1rem">Abdullah Imran · Roll 398 · Section A</p>
+
+  <div class="demo" id="jc-between">
+    <div class="label">1. justify-content: space-between</div>
+    <div class="flex space-between">
+      <div class="box b1">1</div><div class="box b2">2</div><div class="box b3">3</div>
+      <div class="box b4">4</div><div class="box b5">5</div>
+    </div>
+  </div>
+
+  <div class="demo" id="jc-center">
+    <div class="label">2. justify-content: center</div>
+    <div class="flex center">
+      <div class="box b1">1</div><div class="box b2">2</div><div class="box b3">3</div>
+      <div class="box b4">4</div><div class="box b5">5</div>
+    </div>
+  </div>
+
+  <div class="demo" id="jc-evenly">
+    <div class="label">3. justify-content: space-evenly</div>
+    <div class="flex space-evenly">
+      <div class="box b1">1</div><div class="box b2">2</div><div class="box b3">3</div>
+      <div class="box b4">4</div><div class="box b5">5</div>
+    </div>
+  </div>
+
+  <div class="demo" id="ai-center">
+    <div class="label">4. align-items: center</div>
+    <div class="flex align-center">
+      <div class="box b1">1</div><div class="box b2">2</div><div class="box b3">3</div>
+      <div class="box b4">4</div><div class="box b5">5</div>
+    </div>
+  </div>
+
+  <div class="demo" id="fd-column">
+    <div class="label">5. flex-direction: column</div>
+    <div class="flex column">
+      <div class="box b1">1</div><div class="box b2">2</div><div class="box b3">3</div>
+      <div class="box b4">4</div><div class="box b5">5</div>
+    </div>
+  </div>
+
+  <div class="demo" id="fw-wrap">
+    <div class="label">6. flex-wrap with 10 boxes</div>
+    <div class="flex wrap">
+      <div class="box b1">1</div><div class="box b2">2</div><div class="box b3">3</div>
+      <div class="box b4">4</div><div class="box b5">5</div><div class="box b6">6</div>
+      <div class="box b7">7</div><div class="box b8">8</div><div class="box b9">9</div>
+      <div class="box b10">10</div>
+    </div>
+  </div>
+</body>
+</html>

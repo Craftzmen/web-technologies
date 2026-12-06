@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback — Laiba Butt</title>
+</head>
+<body>
+  <h1>Feedback</h1>
+  <form action="../Task_06/thanks.html" method="get">
+    <input type="hidden" name="source" value="lab05">
+    <p><label for="name">Name:</label><input id="name" name="name" required></p>
+    <p><label for="email">Email:</label><input type="email" id="email" name="email" required></p>
+    <p><label for="subject">Subject:</label>
+      <select id="subject" name="subject"><option>Labs</option><option>General</option></select></p>
+    <p><label for="rating">Rating:</label>
+       <input type="range" id="rating" name="rating" min="1" max="10" value="7"></p>
+    <p><label for="ctime">Contact time:</label><input type="time" id="ctime" name="ctime"></p>
+    <p><label for="msg">Message:</label>
+       <textarea id="msg" name="msg" maxlength="500" required></textarea></p>
+    <button type="submit">Send</button>
+  </form>
+</body>
+</html>

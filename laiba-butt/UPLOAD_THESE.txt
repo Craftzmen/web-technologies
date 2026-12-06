@@ -1,0 +1,26 @@
+Laiba Butt — Roll 266 — Section A
+Web Technologies Lab I
+
+UPLOAD (PDFs):
+  pdfs/266_LabManual_01.pdf
+  pdfs/266_LabManual_02.pdf
+  pdfs/266_LabManual_03.pdf
+  pdfs/266_LabManual_04.pdf
+  pdfs/266_LabManual_05.pdf
+  pdfs/266_LabManual_06.pdf
+
+OPTIONAL (source zips):
+  zips/266_Lab01.zip … zips/266_Lab06.zip
+
+Teal card-layout reports (different from Abdullah Imran pack).
+
+Labs 09–11 (teal card layout):
+  pdfs/266_LabManual_09.pdf
+  pdfs/266_LabManual_10.pdf
+  pdfs/266_LabManual_11.pdf
+  zips/266_Lab09.zip … 266_Lab11.zip
+
+Assignment 3 (Northline Academy):
+  assignment-3/
+  zips/266_Assignment3.zip
+

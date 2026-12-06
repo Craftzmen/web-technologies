@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — Laiba Butt</title>
+<style>:root{--bg:#f0fdfa;--fg:#134e4a;--card:#fff;--acc:#0f766e} body.night{--bg:#042f2e;--fg:#ccfbf1;--card:#134e4a;--acc:#5eead4}
+body{font-family:Calibri,Arial,sans-serif;background:var(--bg);color:var(--fg);padding:1.2rem}
+.card{background:var(--card);max-width:700px;margin:0 auto;padding:1.2rem;border-radius:14px}
+button{margin:.2rem .3rem .2rem 0;padding:.45rem .8rem;background:var(--acc);color:#042f2e;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:1rem} th,td{border:1px solid #99f6e4;padding:7px;text-align:left} th{background:var(--acc);color:#fff}</style></head>
+<body><div class="card"><h1 id="hi">Home</h1><p id="info"></p>
+<button id="theme">Dark mode</button><button id="out">Logout</button><button id="del" style="background:#dc2626;color:#fff">Delete account</button>
+<h2>Users</h2><table><thead><tr><th>Name</th><th>Email</th><th>Program</th><th>Phone</th></tr></thead><tbody id="tb"></tbody></table></div>
+<script src="../Task_04/store.js"></script>
+<script>
+const cur=JSON.parse(sessionStorage.getItem('currentUser')||'null'); if(!cur) location.href='signin.html';
+document.getElementById('hi').textContent=`Hello, ${cur.fullname}`;
+document.getElementById('info').textContent=`${cur.email} · ${cur.program} · ${cur.phone}`;
+function draw(){document.getElementById('tb').innerHTML=getUsers().map(u=>`<tr><td>${u.fullname}</td><td>${u.email}</td><td>${u.program}</td><td>${u.phone}</td></tr>`).join('');}
+draw(); if(localStorage.getItem('theme')==='dark') document.body.classList.add('night');
+document.getElementById('theme').addEventListener('click',()=>{document.body.classList.toggle('night'); localStorage.setItem('theme', document.body.classList.contains('night')?'dark':'light');});
+document.getElementById('out').addEventListener('click',()=>{sessionStorage.removeItem('currentUser'); location.href='signin.html';});
+document.getElementById('del').addEventListener('click',()=>{setUsers(getUsers().filter(u=>u.email!==cur.email)); sessionStorage.removeItem('currentUser'); alert('Deleted'); location.href='../Task_03/signup.html';});
+</script></body></html>

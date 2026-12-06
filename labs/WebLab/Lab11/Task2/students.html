@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 11 Task 2 — Render Table | Abdullah Imran</title>
+  <style>
+    body { font-family:Arial,sans-serif; padding:1.25rem; background:#f8fafc; }
+    h1 { color:#1e3a8a; }
+    button { margin:.35rem .35rem 1rem 0; padding:.5rem 1rem; background:#1e3a8a; color:#fff; border:0; border-radius:6px; cursor:pointer; font-weight:700; }
+    table { border-collapse:collapse; width:100%; max-width:520px; background:#fff; }
+    th,td { border:1px solid #cbd5e1; padding:8px; text-align:left; }
+    th { background:#1e3a8a; color:#fff; }
+  </style>
+</head>
+<body>
+  <h1>Student Marks Table</h1>
+  <p>Abdullah Imran · 398</p>
+  <button onclick="renderTable(students)">Show all</button>
+  <button onclick="renderTable(students.filter(s => s.marks >= 50))">Show passed</button>
+  <table>
+    <thead><tr><th>#</th><th>Name</th><th>Marks</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <script>
+    const students = [
+      { name: 'Ali', marks: 82 },
+      { name: 'Sara', marks: 91 },
+      { name: 'Usman', marks: 45 },
+      { name: 'Hina', marks: 67 },
+      { name: 'Bilal', marks: 38 },
+      { name: 'Ayesha', marks: 74 },
+    ];
+    function renderTable(list) {
+      const tbody = document.getElementById('tbody');
+      let rows = '';
+      list.forEach((s, i) => {
+        rows += `<tr><td>${i + 1}</td><td>${s.name}</td><td>${s.marks}</td></tr>`;
+      });
+      tbody.innerHTML = rows;
+    }
+    renderTable(students);
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events Play — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#042f2e;color:#ccfbf1;padding:1.2rem}
+.box{width:200px;height:110px;background:#0f766e;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.thumbs img{width:70px;height:48px;object-fit:cover;margin-right:6px;cursor:pointer;border-radius:4px;border:2px solid transparent}
+.thumbs img.on{border-color:#fbbf24} #big{width:300px;height:180px;object-fit:cover;border-radius:8px;transition:transform .2s} #big.zoom{transform:scale(1.2)}
+section{background:#134e4a;padding:1rem;border-radius:10px;margin-bottom:1rem}</style></head>
+<body><h1>Mouse / keyboard · Laiba Butt</h1>
+<section><h2>A</h2><div class="box" id="box">Hover me</div><p id="xy">x:— y:—</p></section>
+<section><h2>B</h2><div class="thumbs">
+<img class="on" src="images/t1.jpg" data-f="images/t1.jpg" alt="1"><img src="images/t2.jpg" data-f="images/t2.jpg" alt="2">
+<img src="images/t3.jpg" data-f="images/t3.jpg" alt="3"><img src="images/t4.jpg" data-f="images/t4.jpg" alt="4"></div>
+<img id="big" src="images/t1.jpg" alt="big"></section>
+<section><h2>C</h2><p>Key: <b id="k">—</b> · Count: <b id="kc">0</b></p></section>
+<script>
+const box=document.getElementById('box');
+box.addEventListener('mouseover',()=>box.style.background='#14b8a6');
+box.addEventListener('mouseout',()=>box.style.background='#0f766e');
+box.addEventListener('mousemove',e=>document.getElementById('xy').textContent=`x:${e.clientX} y:${e.clientY}`);
+const big=document.getElementById('big');
+document.querySelector('.thumbs').addEventListener('click',e=>{if(e.target.tagName!=='IMG')return; document.querySelectorAll('.thumbs img').forEach(i=>i.classList.remove('on')); e.target.classList.add('on'); big.src=e.target.dataset.f;});
+big.addEventListener('dblclick',()=>big.classList.toggle('zoom'));
+let n=0; document.addEventListener('keydown',e=>{document.getElementById('k').textContent=e.key; document.getElementById('kc').textContent=++n;});
+</script></body></html>

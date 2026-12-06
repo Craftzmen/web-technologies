@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 07 Task 4 — Profile Card | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+      padding: 2rem;
+    }
+    .profile-card {
+      position: relative;
+      width: 320px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .profile-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    }
+    .online {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #1e3a8a;
+      margin-bottom: 0.85rem;
+    }
+    h2 { color: #1e3a8a; margin-bottom: 0.2rem; }
+    .title { color: #64748b; font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .bio { color: #334155; font-size: 0.92rem; margin-bottom: 1.1rem; line-height: 1.5; }
+    .social { display: flex; gap: 0.5rem; justify-content: center; }
+    .social a {
+      display: inline-block;
+      padding: 8px 12px;
+      background: #1e3a8a;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .social a:hover { background: #1e40af; }
+  </style>
+</head>
+<body>
+  <article class="profile-card">
+    <span class="online">Online</span>
+    <img class="avatar" src="images/avatar.jpg" alt="Photo of Abdullah Imran">
+    <h2>Abdullah Imran</h2>
+    <p class="title">BSCS Student · Roll 398</p>
+    <p class="bio">Frontend learner at Lahore Garrison University. Building Lab 07 cards and layouts.</p>
+    <div class="social">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Email</a>
+    </div>
+  </article>
+</body>
+</html>

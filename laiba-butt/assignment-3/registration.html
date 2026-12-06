@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northline Academy | Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <h1 class="brand"><a href="index.html">Northline Academy</a></h1>
+            <nav aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="planner.html">Course planner</a>
+                <a href="registration.html" aria-current="page">Registration</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="intro">
+            <h2>Student registration</h2>
+            <p>Send a request to the registrar. No password and no real account. Sample details are fine.</p>
+        </section>
+        <form id="request-form" novalidate>
+            <div class="field">
+                <label for="fullname">Full name</label>
+                <input id="fullname" name="fullname" type="text" autocomplete="name">
+                <small class="error" id="fullname-error"></small>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email">
+                <small class="error" id="email-error"></small>
+            </div>
+            <div class="field">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" inputmode="numeric">
+                <small class="error" id="age-error"></small>
+            </div>
+            <div class="field">
+                <label for="preferred-date">Preferred start date</label>
+                <input id="preferred-date" name="preferred-date" type="date">
+                <small class="error" id="preferred-date-error"></small>
+            </div>
+            <div class="field">
+                <label for="track">Preferred track</label>
+                <select id="track" name="track">
+                    <option value="">Select a track</option>
+                    <option>Software</option>
+                    <option>Office skills</option>
+                    <option>Communication</option>
+                </select>
+                <small class="error" id="track-error"></small>
+            </div>
+            <fieldset>
+                <legend>Study time</legend>
+                <label class="choice"><input type="radio" name="when" value="Weekday evening"> Weekday evening</label>
+                <label class="choice"><input type="radio" name="when" value="Weekend"> Weekend</label>
+                <small class="error" id="when-error"></small>
+            </fieldset>
+            <fieldset>
+                <legend>Support (pick at least one)</legend>
+                <label class="choice"><input type="checkbox" name="support" value="Borrow a laptop"> Borrow a laptop</label>
+                <label class="choice"><input type="checkbox" name="support" value="Printed certificate"> Printed certificate</label>
+                <label class="choice"><input type="checkbox" name="support" value="Evening lab seat"> Evening lab seat</label>
+                <small class="error" id="support-error"></small>
+            </fieldset>
+            <div class="field">
+                <label for="comments">Comments</label>
+                <textarea id="comments" name="comments" rows="4" maxlength="200"></textarea>
+                <p class="muted" id="comment-count">0 / 200</p>
+                <small class="error" id="comments-error"></small>
+            </div>
+            <div class="actions">
+                <button type="submit">Submit registration</button>
+                <button type="reset" class="plain">Reset</button>
+            </div>
+        </form>
+        <section id="summary" class="summary" hidden>
+            <h2>Registration summary</h2>
+            <div id="summary-body"></div>
+        </section>
+    </main>
+    <footer>
+        <p>Laiba Butt · Roll 266 · Section A · Dummy registration</p>
+    </footer>
+    <script src="registration.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>398 Lab 12 Report</title><style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+.answer { margin-bottom: 0.8rem; }
+</style></head><body>
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 12</h1>
+  <p>DOM Manipulation and Events: Interactive Pages with JavaScript</p>
+  <div class="meta"><table>
+    <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+    <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+    <tr><td><strong>Section</strong></td><td>A</td></tr>
+    <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+  </table></div>
+</div><h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: Changing Content, Style and Classes</h3><h4>dom-basics.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Lab 12 Task 1 — DOM Basics | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;padding:1.5rem;background:#f1f5f9}
+h1{color:#1e3a8a}
+.highlight{background:#fde68a;padding:.2rem .4rem;border-radius:4px}
+.hidden{display:none}
+button{margin:.25rem;padding:.5rem .9rem;background:#1e3a8a;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:700}
+#box{margin-top:1rem;padding:1rem;background:#fff;border:1px solid #cbd5e1;border-radius:8px}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 id=&quot;title&quot;&gt;DOM Practice&lt;/h1&gt;
+&lt;p id=&quot;info&quot;&gt;Abdullah Imran · Roll 398 · click the buttons below.&lt;/p&gt;
+&lt;button id=&quot;btnText&quot;&gt;Change text&lt;/button&gt;
+&lt;button id=&quot;btnHl&quot;&gt;Toggle highlight&lt;/button&gt;
+&lt;button id=&quot;btnHide&quot;&gt;Hide / Show&lt;/button&gt;
+&lt;div id=&quot;box&quot;&gt;&lt;p id=&quot;para&quot;&gt;This paragraph can be hidden or highlighted.&lt;/p&gt;&lt;/div&gt;
+&lt;script&gt;
+const title=document.querySelector(&#x27;#title&#x27;);
+const para=document.querySelector(&#x27;#para&#x27;);
+document.getElementById(&#x27;btnText&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{title.textContent=&#x27;Title updated by DOM&#x27;;});
+document.getElementById(&#x27;btnHl&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{title.classList.toggle(&#x27;highlight&#x27;);});
+document.getElementById(&#x27;btnHide&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{para.classList.toggle(&#x27;hidden&#x27;);});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab12/t1.png' alt='textContent / classList / hide toggle'><p class='cap'>textContent / classList / hide toggle</p></figure></div><div class='task'><h3>TASK 2: Live Character Counter and Creating Elements</h3><h4>counter.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Lab 12 Task 2 — Counter | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;padding:1.5rem;background:#eef2ff}
+.card{max-width:480px;margin:0 auto;background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #c7d2fe}
+h1{color:#1e3a8a;font-size:1.2rem}
+textarea{width:100%;min-height:90px;padding:.5rem;box-sizing:border-box}
+#count{font-weight:700;color:#1e3a8a}
+button{margin-top:.5rem;padding:.55rem 1rem;background:#1e3a8a;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+ul{margin-top:1rem;padding-left:1.2rem}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;h1&gt;Live Character Counter&lt;/h1&gt;
+&lt;p&gt;Abdullah Imran · 398&lt;/p&gt;
+&lt;form id=&quot;f&quot;&gt;
+&lt;textarea id=&quot;msg&quot; placeholder=&quot;Type a message...&quot; maxlength=&quot;200&quot;&gt;&lt;/textarea&gt;
+&lt;p&gt;Characters: &lt;span id=&quot;count&quot;&gt;0&lt;/span&gt;&lt;/p&gt;
+&lt;button type=&quot;submit&quot;&gt;Post message&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const msg=document.getElementById(&#x27;msg&#x27;);
+const count=document.getElementById(&#x27;count&#x27;);
+const list=document.getElementById(&#x27;list&#x27;);
+msg.addEventListener(&#x27;input&#x27;,()=&gt;{count.textContent=msg.value.length;});
+document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{
+  e.preventDefault();
+  const text=msg.value.trim();
+  if(!text) return;
+  const li=document.createElement(&#x27;li&#x27;);
+  li.textContent=text;
+  list.appendChild(li);
+  msg.value=&#x27;&#x27;; count.textContent=&#x27;0&#x27;;
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab12/t2.png' alt='Live count + appended list items'><p class='cap'>Live count + appended list items</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: Interactive form with live preview</h3><h4>profile-builder.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Lab 12 Task 3 — Profile Builder | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;background:#f8fafc;padding:1rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:800px){body{grid-template-columns:1fr}}
+label{display:block;margin-top:.5rem;font-weight:700;color:#1e3a8a}
+input,textarea{width:100%;padding:.45rem;box-sizing:border-box}
+.preview,.saved{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem}
+.card{border-radius:12px;padding:1rem;color:#fff;min-height:160px}
+.warn{color:#dc2626;font-weight:700}
+button{margin-top:.75rem;padding:.55rem 1rem;background:#1e3a8a;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+.saved-card{margin:.5rem 0;padding:.75rem;border-radius:8px;color:#fff}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;builder&quot;&gt;
+&lt;h2 style=&quot;color:#1e3a8a&quot;&gt;Profile card builder · Abdullah Imran&lt;/h2&gt;
+&lt;label&gt;Name&lt;/label&gt;&lt;input id=&quot;name&quot; value=&quot;Abdullah Imran&quot;&gt;
+&lt;label&gt;Designation&lt;/label&gt;&lt;input id=&quot;role&quot; value=&quot;BSCS Student&quot;&gt;
+&lt;label&gt;Bio (max 150)&lt;/label&gt;&lt;textarea id=&quot;bio&quot; maxlength=&quot;150&quot;&gt;Building Lab 12 DOM skills.&lt;/textarea&gt;
+&lt;p&gt;Bio chars: &lt;span id=&quot;bioCount&quot;&gt;0&lt;/span&gt;&lt;/p&gt;
+&lt;label&gt;Theme colour&lt;/label&gt;&lt;input id=&quot;color&quot; type=&quot;color&quot; value=&quot;#1e3a8a&quot;&gt;
+&lt;label&gt;Photo URL&lt;/label&gt;&lt;input id=&quot;photo&quot; value=&quot;https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&amp;h=120&amp;fit=crop&quot;&gt;
+&lt;button type=&quot;submit&quot;&gt;Save card&lt;/button&gt;
+&lt;/form&gt;
+&lt;div&gt;
+&lt;div class=&quot;preview&quot;&gt;&lt;h3&gt;Live preview&lt;/h3&gt;&lt;div id=&quot;card&quot; class=&quot;card&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;saved&quot; style=&quot;margin-top:1rem&quot;&gt;&lt;h3&gt;Saved cards&lt;/h3&gt;&lt;div id=&quot;saved&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const els={name:document.getElementById(&#x27;name&#x27;),role:document.getElementById(&#x27;role&#x27;),bio:document.getElementById(&#x27;bio&#x27;),color:document.getElementById(&#x27;color&#x27;),photo:document.getElementById(&#x27;photo&#x27;)};
+const card=document.getElementById(&#x27;card&#x27;); const bioCount=document.getElementById(&#x27;bioCount&#x27;);
+function render(){
+  const n=els.bio.value.length; bioCount.textContent=n; bioCount.className=n&gt;130?&#x27;warn&#x27;:&#x27;&#x27;;
+  card.style.background=els.color.value;
+  card.innerHTML=`&lt;img src=&quot;${els.photo.value}&quot; alt=&quot;&quot; width=&quot;72&quot; height=&quot;72&quot; style=&quot;border-radius:50%;object-fit:cover&quot;&gt;&lt;h3 style=&quot;margin:.5rem 0 0&quot;&gt;${els.name.value}&lt;/h3&gt;&lt;p&gt;${els.role.value}&lt;/p&gt;&lt;p style=&quot;opacity:.9;font-size:.9rem&quot;&gt;${els.bio.value}&lt;/p&gt;`;
+}
+[&#x27;input&#x27;,&#x27;change&#x27;].forEach(ev=&gt;Object.values(els).forEach(el=&gt;el.addEventListener(ev,render)));
+render();
+document.getElementById(&#x27;builder&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{
+  e.preventDefault();
+  const div=document.createElement(&#x27;div&#x27;);
+  div.className=&#x27;saved-card&#x27;; div.style.background=els.color.value;
+  div.textContent=`${els.name.value} — ${els.role.value}`;
+  document.getElementById(&#x27;saved&#x27;).appendChild(div);
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab12/t3.png' alt='Profile builder live preview'><p class='cap'>Profile builder live preview</p></figure></div><div class='task'><h3>TASK 4: Dynamic to-do list</h3><h4>todo.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Lab 12 Task 4 — To-do | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;background:#f1f5f9;padding:1.5rem}
+.wrap{max-width:480px;margin:0 auto;background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #e2e8f0}
+h1{color:#1e3a8a;font-size:1.25rem}
+input{flex:1;padding:.5rem} .row{display:flex;gap:.5rem}
+button{padding:.5rem .9rem;background:#1e3a8a;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:700}
+li{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid #e2e8f0;cursor:pointer}
+li.done span{text-decoration:line-through;color:#64748b}
+.del{background:#dc2626;padding:.25rem .5rem;font-size:.8rem}
+#stats{margin-top:.75rem;font-weight:700;color:#1e3a8a}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;h1&gt;To-do List&lt;/h1&gt;&lt;p&gt;Abdullah Imran · 398&lt;/p&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;input id=&quot;task&quot; placeholder=&quot;New task&quot;&gt;&lt;button id=&quot;add&quot;&gt;Add&lt;/button&gt;&lt;/div&gt;
+&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+&lt;p id=&quot;stats&quot;&gt;0 of 0 tasks completed&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const list=document.getElementById(&#x27;list&#x27;); const input=document.getElementById(&#x27;task&#x27;); const stats=document.getElementById(&#x27;stats&#x27;);
+function updateStats(){
+  const all=list.querySelectorAll(&#x27;li&#x27;).length; const done=list.querySelectorAll(&#x27;li.done&#x27;).length;
+  stats.textContent=`${done} of ${all} tasks completed`;
+}
+function addTask(){
+  const text=input.value.trim(); if(!text) return;
+  const li=document.createElement(&#x27;li&#x27;);
+  li.innerHTML=`&lt;span&gt;${text}&lt;/span&gt;&lt;button class=&quot;del&quot; type=&quot;button&quot;&gt;✕&lt;/button&gt;`;
+  list.appendChild(li); input.value=&#x27;&#x27;; updateStats();
+}
+document.getElementById(&#x27;add&#x27;).addEventListener(&#x27;click&#x27;,addTask);
+input.addEventListener(&#x27;keydown&#x27;,e=&gt;{ if(e.key===&#x27;Enter&#x27;) addTask(); });
+list.addEventListener(&#x27;click&#x27;,e=&gt;{
+  if(e.target.classList.contains(&#x27;del&#x27;)){ e.target.parentElement.remove(); updateStats(); }
+  else if(e.target.tagName===&#x27;LI&#x27;||e.target.tagName===&#x27;SPAN&#x27;){
+    (e.target.closest(&#x27;li&#x27;)).classList.toggle(&#x27;done&#x27;); updateStats();
+  }
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab12/t4.png' alt='Add / complete / delete tasks'><p class='cap'>Add / complete / delete tasks</p></figure></div><div class='task'><h3>TASK 5: Mouse and keyboard events</h3><h4>events.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Lab 12 Task 5 — Mouse/Keyboard | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;padding:1.25rem;background:#0f172a;color:#e2e8f0}
+.box{width:220px;height:120px;background:#1e3a8a;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.thumbs{display:flex;gap:8px;margin:.5rem 0}
+.thumbs img{width:72px;height:50px;object-fit:cover;cursor:pointer;border-radius:4px;border:2px solid transparent}
+.thumbs img.active{border-color:#fbbf24}
+#large{width:320px;height:200px;object-fit:cover;border-radius:8px;transition:transform .2s}
+#large.zoom{transform:scale(1.25)}
+section{margin-bottom:1.5rem;background:#1e293b;padding:1rem;border-radius:10px}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 style=&quot;color:#93c5fd&quot;&gt;Mouse &amp;amp; Keyboard · Abdullah Imran&lt;/h1&gt;
+&lt;section&gt;
+&lt;h2&gt;A · Hover box&lt;/h2&gt;
+&lt;div class=&quot;box&quot; id=&quot;box&quot;&gt;Move mouse here&lt;/div&gt;
+&lt;p id=&quot;coords&quot;&gt;x: —, y: —&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;B · Gallery&lt;/h2&gt;
+&lt;div class=&quot;thumbs&quot;&gt;
+&lt;img class=&quot;active&quot; src=&quot;images/t1.jpg&quot; data-full=&quot;images/t1.jpg&quot; alt=&quot;1&quot;&gt;
+&lt;img src=&quot;images/t2.jpg&quot; data-full=&quot;images/t2.jpg&quot; alt=&quot;2&quot;&gt;
+&lt;img src=&quot;images/t3.jpg&quot; data-full=&quot;images/t3.jpg&quot; alt=&quot;3&quot;&gt;
+&lt;img src=&quot;images/t4.jpg&quot; data-full=&quot;images/t4.jpg&quot; alt=&quot;4&quot;&gt;
+&lt;/div&gt;
+&lt;img id=&quot;large&quot; src=&quot;images/t1.jpg&quot; alt=&quot;Large&quot;&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;C · Keyboard&lt;/h2&gt;
+&lt;p&gt;Last key: &lt;strong id=&quot;key&quot;&gt;—&lt;/strong&gt; · Presses: &lt;strong id=&quot;kc&quot;&gt;0&lt;/strong&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;script&gt;
+const box=document.getElementById(&#x27;box&#x27;);
+box.addEventListener(&#x27;mouseover&#x27;,()=&gt;box.style.background=&#x27;#0f766e&#x27;);
+box.addEventListener(&#x27;mouseout&#x27;,()=&gt;box.style.background=&#x27;#1e3a8a&#x27;);
+box.addEventListener(&#x27;mousemove&#x27;,e=&gt;{document.getElementById(&#x27;coords&#x27;).textContent=`x: ${e.clientX}, y: ${e.clientY}`;});
+const large=document.getElementById(&#x27;large&#x27;);
+document.querySelector(&#x27;.thumbs&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{
+  if(e.target.tagName!==&#x27;IMG&#x27;) return;
+  document.querySelectorAll(&#x27;.thumbs img&#x27;).forEach(i=&gt;i.classList.remove(&#x27;active&#x27;));
+  e.target.classList.add(&#x27;active&#x27;); large.src=e.target.dataset.full;
+});
+large.addEventListener(&#x27;dblclick&#x27;,()=&gt;large.classList.toggle(&#x27;zoom&#x27;));
+let kc=0;
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{
+  document.getElementById(&#x27;key&#x27;).textContent=e.key;
+  document.getElementById(&#x27;kc&#x27;).textContent=++kc;
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab12/t5.png' alt='Hover, gallery, key log'><p class='cap'>Hover, gallery, key log</p></figure></div><div class='task'><h3>TASK 6: Responsive menu with JavaScript</h3><h4>menu.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Lab 12 Task 6 — JS Menu | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f8fafc}
+nav{background:#1e3a8a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-weight:700}
+#toggle{display:none;background:transparent;border:1px solid #fff;color:#fff;padding:.35rem .6rem;border-radius:6px;cursor:pointer;font-size:1.2rem}
+.links{display:flex;gap:16px;list-style:none}
+.links a{color:#e0e7ff;text-decoration:none;font-weight:600}
+main{padding:1.5rem}
+@media(max-width:768px){
+  #toggle{display:block}
+  .links{display:none;flex-direction:column;width:100%;margin-top:.75rem}
+  .links.open{display:flex}
+}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;
+&lt;span class=&quot;logo&quot;&gt;CS@LGU&lt;/span&gt;
+&lt;button id=&quot;toggle&quot; type=&quot;button&quot; aria-label=&quot;Menu&quot;&gt;&amp;#9776;&lt;/button&gt;
+&lt;ul class=&quot;links&quot; id=&quot;links&quot;&gt;
+&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Courses&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main&gt;&lt;h1 style=&quot;color:#1e3a8a&quot;&gt;JS Hamburger Menu&lt;/h1&gt;&lt;p&gt;Abdullah Imran · 398 · classList.toggle (no checkbox)&lt;/p&gt;&lt;/main&gt;
+&lt;script&gt;
+const links=document.getElementById(&#x27;links&#x27;);
+document.getElementById(&#x27;toggle&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;links.classList.toggle(&#x27;open&#x27;));
+links.querySelectorAll(&#x27;a&#x27;).forEach(a=&gt;a.addEventListener(&#x27;click&#x27;,()=&gt;links.classList.remove(&#x27;open&#x27;)));
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab12/t6_desk.png' alt='Desktop nav'><p class='cap'>Desktop nav</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab12/t6_mob.png' alt='Mobile hamburger open'><p class='cap'>Mobile hamburger open</p></figure></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Differentiate textContent and innerHTML; which is safer and why?</strong><br>
+textContent sets plain text only. innerHTML parses HTML markup. textContent is safer because untrusted input cannot inject scripts or tags.</div>
+<div class="answer"><strong>2. What does event.preventDefault() do on a form?</strong><br>
+It cancels the browser’s default submit (page reload/navigation) so JavaScript can validate and handle the data instead.</div>
+<div class="answer"><strong>3. What is event delegation and why is it useful?</strong><br>
+Listening once on a parent for events that bubble from children. Useful for dynamic lists so new items work without re-binding listeners.</div>
+<div class="answer"><strong>4. Differentiate querySelector and querySelectorAll.</strong><br>
+querySelector returns the first matching Element (or null). querySelectorAll returns a static NodeList of all matches.</div>
+<h2>6. Conclusion</h2>
+<p>I practised selecting and updating DOM nodes, creating elements, listening for mouse/keyboard/form events, and building interactive UI (counter, profile preview, to-do, gallery, JS menu).</p>
+</body></html>

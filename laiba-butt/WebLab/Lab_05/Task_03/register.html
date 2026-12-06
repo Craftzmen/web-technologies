@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration — Laiba Butt</title>
+</head>
+<body>
+  <h1>Student Registration</h1>
+  <form action="../Task_06/thanks.html" method="get">
+    <fieldset>
+      <legend>Personal</legend>
+      <p><label for="fullname">Full Name:</label><input id="fullname" name="fullname" required></p>
+      <p><label for="father">Father Name:</label><input id="father" name="father" required></p>
+      <p><label for="cnic">CNIC:</label>
+         <input id="cnic" name="cnic" pattern="[0-9]{5}-[0-9]{7}-[0-9]" required></p>
+      <p><label for="dob">DOB:</label><input type="date" id="dob" name="dob" required></p>
+      <label><input type="radio" name="gender" value="F" required> Female</label>
+      <label><input type="radio" name="gender" value="M"> Male</label>
+      <p><label for="photo">Photo:</label><input type="file" id="photo" name="photo" accept="image/*"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Academic</legend>
+      <p><label for="roll">Roll:</label>
+         <input id="roll" name="roll" pattern="FA[0-9]{2}-BSCS-[0-9]{3}" placeholder="FA23-BSCS-001" required></p>
+      <p><label for="program">Program:</label>
+        <select id="program" name="program" required>
+          <option value="">--Select--</option><option>BSCS</option><option>BSSE</option>
+        </select></p>
+      <p><label for="semester">Semester:</label>
+         <input type="number" id="semester" name="semester" min="1" max="8" required></p>
+      <label><input type="checkbox" name="courses" value="web"> Web</label>
+      <label><input type="checkbox" name="courses" value="db"> DB</label>
+    </fieldset>
+    <fieldset>
+      <legend>Contact</legend>
+      <p><label for="email">Email:</label><input type="email" id="email" name="email" required></p>
+      <p><label for="phone">Phone:</label>
+         <input type="tel" id="phone" name="phone" pattern="03[0-9]{9}" required></p>
+      <p><label for="address">Address:</label><textarea id="address" name="address" required></textarea></p>
+      <label><input type="checkbox" name="terms" required> Agree to terms</label>
+    </fieldset>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+</body>
+</html>

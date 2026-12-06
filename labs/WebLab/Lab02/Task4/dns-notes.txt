@@ -1,0 +1,14 @@
+Lab 02 Task 4 — DNS Lookup
+Name: Abdullah Imran | Roll 398 | Section A
+
+Commands run:
+  nslookup www.lgu.edu.pk
+  nslookup www.google.com
+  ping -c 2 www.lgu.edu.pk
+  ping -c 2 www.google.com
+
+Explanation:
+Large sites often return multiple A records (several IPs). DNS round-robin and
+anycast distribute traffic across many servers for load balancing and reliability.
+Running nslookup twice may show the same or a different IP from the set depending
+on the resolver cache and TTL.

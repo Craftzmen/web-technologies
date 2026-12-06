@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 09 Task 1 — Features | Abdullah Imran</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; background:#f1f5f9; color:#0f172a; padding:1rem; }
+    h1 { color:#1e3a8a; font-size:clamp(1.4rem,4vw,2rem); margin-bottom:.75rem; }
+    .container { padding: 0 16px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .card h3 { color:#1e3a8a; margin-bottom:.35rem; }
+    @media (min-width:768px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width:1024px) {
+      .container { max-width:1100px; margin:0 auto; }
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Department Features</h1>
+    <p style="margin-bottom:1rem;color:#64748b">Abdullah Imran · 398 · mobile-first 1→2→3 columns</p>
+    <div class="grid">
+      <div class="card"><h3>Labs</h3><p>Hands-on web development practice every week.</p></div>
+      <div class="card"><h3>Faculty</h3><p>Experienced instructors in CS and software.</p></div>
+      <div class="card"><h3>Projects</h3><p>Build portfolio-ready course projects.</p></div>
+      <div class="card"><h3>Library</h3><p>Digital resources for HTML, CSS and JS.</p></div>
+      <div class="card"><h3>Clubs</h3><p>Coding and design student societies.</p></div>
+      <div class="card"><h3>Careers</h3><p>Internship guidance and alumni network.</p></div>
+    </div>
+  </div>
+</body>
+</html>

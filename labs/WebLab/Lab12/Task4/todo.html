@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 12 Task 4 — To-do | Abdullah Imran</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f5f9;padding:1.5rem}
+.wrap{max-width:480px;margin:0 auto;background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #e2e8f0}
+h1{color:#1e3a8a;font-size:1.25rem}
+input{flex:1;padding:.5rem} .row{display:flex;gap:.5rem}
+button{padding:.5rem .9rem;background:#1e3a8a;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:700}
+li{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid #e2e8f0;cursor:pointer}
+li.done span{text-decoration:line-through;color:#64748b}
+.del{background:#dc2626;padding:.25rem .5rem;font-size:.8rem}
+#stats{margin-top:.75rem;font-weight:700;color:#1e3a8a}
+</style></head>
+<body>
+<div class="wrap">
+<h1>To-do List</h1><p>Abdullah Imran · 398</p>
+<div class="row"><input id="task" placeholder="New task"><button id="add">Add</button></div>
+<ul id="list"></ul>
+<p id="stats">0 of 0 tasks completed</p>
+</div>
+<script>
+const list=document.getElementById('list'); const input=document.getElementById('task'); const stats=document.getElementById('stats');
+function updateStats(){
+  const all=list.querySelectorAll('li').length; const done=list.querySelectorAll('li.done').length;
+  stats.textContent=`${done} of ${all} tasks completed`;
+}
+function addTask(){
+  const text=input.value.trim(); if(!text) return;
+  const li=document.createElement('li');
+  li.innerHTML=`<span>${text}</span><button class="del" type="button">✕</button>`;
+  list.appendChild(li); input.value=''; updateStats();
+}
+document.getElementById('add').addEventListener('click',addTask);
+input.addEventListener('keydown',e=>{ if(e.key==='Enter') addTask(); });
+list.addEventListener('click',e=>{
+  if(e.target.classList.contains('del')){ e.target.parentElement.remove(); updateStats(); }
+  else if(e.target.tagName==='LI'||e.target.tagName==='SPAN'){
+    (e.target.closest('li')).classList.toggle('done'); updateStats();
+  }
+});
+</script></body></html>

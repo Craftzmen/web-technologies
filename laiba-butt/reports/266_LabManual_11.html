@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>266 Lab Manual 11</title><style>
+@page { size: A4; margin: 14mm 12mm; }
+body { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #134e4a; margin: 0; }
+.band { background: #0f766e; color: #ecfdf5; padding: 14px 18px; margin: -2mm -2mm 18px -2mm; }
+.band h1 { margin: 0; font-size: 16pt; color: #fff; border: 0; padding: 0; }
+.band .sub { opacity: .9; font-size: 10pt; margin-top: 4px; }
+.student { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.student strong { color: #0f766e; }
+h2 { font-size: 13pt; color: #0f766e; border-left: 5px solid #0f766e; padding-left: 10px; margin: 1.3rem 0 .7rem; }
+.card { background: #fff; border: 1px solid #99f6e4; border-radius: 12px; margin: .9rem 0 1.1rem; overflow: hidden; page-break-inside: avoid; }
+.card-head { background: #ccfbf1; color: #0f766e; font-weight: 700; padding: 8px 12px; font-size: 11pt; }
+.card-body { padding: 10px 12px 12px; }
+.label { display: inline-block; background: #0f766e; color: #fff; font-size: 8pt; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin: 8px 0 4px; }
+.src-wrap { border: 1px solid #134e4a; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+.src-bar { background: #134e4a; color: #99f6e4; font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; padding: 5px 10px; }
+.src-wrap pre { margin: 0; background: #042f2e; color: #ecfdf5; padding: 10px; font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot { border: 1px solid #99f6e4; border-radius: 10px; overflow: hidden; margin: 8px 0; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot .cap { background: #0f766e; color: #ecfdf5; font-size: 8.5pt; padding: 5px 10px; margin: 0; }
+dl.qa { margin: .4rem 0 1rem; }
+dl.qa dt { font-weight: 700; color: #0f766e; margin-top: .65rem; }
+dl.qa dd { margin: .2rem 0 0; color: #334155; }
+.conclusion { background: #f0fdfa; border-left: 5px solid #f59e0b; padding: 10px 12px; border-radius: 0 8px 8px 0; }
+</style></head><body>
+<div class="band"><h1>Laboratory Manual 11</h1>
+<div class="sub">Lahore Garrison University · Department of Computer Science · CDE6501</div>
+<div class="sub">Functions, Arrays and Objects: Student Marks / Result Application</div></div>
+<div class="student">
+<div><strong>Name</strong><br>Laiba Butt</div>
+<div><strong>Roll No.</strong><br>266</div>
+<div><strong>Section</strong><br>A</div>
+<div><strong>Instructor</strong><br>Areeb-ur-Rehman</div>
+</div><h2>Laboratory Tasks</h2><section class='card'><div class='card-head'>Task 01 — Shopping cart</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · cart.js</div><pre>// Shopping cart — Laiba Butt (266)
+const basket = [
+  { name: &#x27;Notebook&#x27;, price: 250, qty: 4 },
+  { name: &#x27;Mouse&#x27;, price: 1200, qty: 1 },
+  { name: &#x27;USB Cable&#x27;, price: 450, qty: 2 },
+  { name: &#x27;Keyboard&#x27;, price: 2500, qty: 1 },
+];
+const lines = basket.map(i =&gt; `${i.name}: Rs. ${i.price * i.qty}`);
+console.log(lines);
+const pricey = basket.filter(i =&gt; i.price &gt; 1000).map(i =&gt; i.name);
+console.log(&#x27;Expensive:&#x27;, pricey);
+const bill = basket.reduce((s, i) =&gt; s + i.price * i.qty, 0);
+console.log(&#x27;Total bill: Rs.&#x27;, bill);
+console.log(basket.find(i =&gt; i.name === &#x27;Mouse&#x27;));
+console.table(basket);
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_11/t1.png' alt='map/filter/reduce/find results'><p class='cap'>map/filter/reduce/find results</p></figure></div></section><section class='card'><div class='card-head'>Task 02 — Render table</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · table.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Render Table — Laiba Butt&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Calibri,Arial,sans-serif;padding:1.2rem;background:#f0fdfa;color:#134e4a}
+h1{color:#0f766e}
+button{margin:.3rem .3rem .8rem 0;padding:.5rem .9rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+table{border-collapse:collapse;width:100%;max-width:500px;background:#fff}
+th,td{border:1px solid #99f6e4;padding:8px;text-align:left}
+th{background:#0f766e;color:#fff}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Marks list&lt;/h1&gt;&lt;p&gt;Laiba Butt · 266&lt;/p&gt;
+&lt;button onclick=&quot;renderTable(people)&quot;&gt;Show all&lt;/button&gt;
+&lt;button onclick=&quot;renderTable(people.filter(p=&gt;p.marks&gt;=50))&quot;&gt;Show passed&lt;/button&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;tbody&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;script&gt;
+const people=[{name:&#x27;Ali&#x27;,marks:82},{name:&#x27;Sara&#x27;,marks:91},{name:&#x27;Usman&#x27;,marks:45},{name:&#x27;Hina&#x27;,marks:67},{name:&#x27;Bilal&#x27;,marks:38},{name:&#x27;Ayesha&#x27;,marks:74}];
+function renderTable(list){
+  document.getElementById(&#x27;tbody&#x27;).innerHTML=list.map((s,i)=&gt;`&lt;tr&gt;&lt;td&gt;${i+1}&lt;/td&gt;&lt;td&gt;${s.name}&lt;/td&gt;&lt;td&gt;${s.marks}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
+}
+renderTable(people);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_11/t2_all.png' alt='All students'><p class='cap'>All students</p></figure><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_11/t2_pass.png' alt='Passed only'><p class='cap'>Passed only</p></figure></div></section><h2>Conceptual Student Tasks</h2><section class='card'><div class='card-head'>Task 03 — Function library</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · lib.js</div><pre>// Function library — Laiba Butt
+function isEven(n){ return n%2===0; }
+function factorial(n){ let r=1; for(let i=2;i&lt;=n;i++) r*=i; return r; }
+function isPrime(n){ if(n&lt;2) return false; for(let i=2;i*i&lt;=n;i++) if(n%i===0) return false; return true; }
+const celsiusToFahrenheit = c =&gt; c*9/5+32;
+function reverseString(s){ return [...s].reverse().join(&#x27;&#x27;); }
+function countVowels(s){ return (s.match(/[aeiou]/gi)||[]).length; }
+function maxOfThree(a,b,c){ return Math.max(a,b,c); }
+function greet(name=&#x27;Learner&#x27;){ return `Hello, ${name}`; }
+console.log(&#x27;isEven&#x27;, isEven(4), isEven(7));
+console.log(&#x27;factorial&#x27;, factorial(5), factorial(0));
+console.log(&#x27;isPrime&#x27;, isPrime(7), isPrime(9));
+console.log(&#x27;CtoF&#x27;, celsiusToFahrenheit(0), celsiusToFahrenheit(37));
+console.log(&#x27;reverse&#x27;, reverseString(&#x27;Laiba&#x27;), reverseString(&#x27;CSS&#x27;));
+console.log(&#x27;vowels&#x27;, countVowels(&#x27;Laiba Butt&#x27;), countVowels(&#x27;rhythm&#x27;));
+console.log(&#x27;max&#x27;, maxOfThree(2,8,5), maxOfThree(-2,-9,-4));
+console.log(greet(), greet(&#x27;Laiba Butt&#x27;));
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_11/t3.png' alt='Library tests'><p class='cap'>Library tests</p></figure></div></section><section class='card'><div class='card-head'>Task 04 — Array ops</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · marks.js</div><pre>// Array ops — Laiba Butt
+let marks=[56,89,34,72,95,48,67,81];
+console.log(&#x27;length&#x27;, marks.length);
+const sum=marks.reduce((s,m)=&gt;s+m,0);
+console.log(&#x27;sum&#x27;, sum, &#x27;avg&#x27;, (sum/marks.length).toFixed(2));
+console.log(&#x27;high/low&#x27;, Math.max(...marks), Math.min(...marks));
+console.log(&#x27;asc&#x27;, [...marks].sort((a,b)=&gt;a-b));
+console.log(&#x27;desc&#x27;, [...marks].sort((a,b)=&gt;b-a));
+console.log(&#x27;grace&#x27;, marks.map(m=&gt;m+5));
+console.log(&#x27;passed&#x27;, marks.filter(m=&gt;m&gt;=50));
+console.log(&#x27;failed&#x27;, marks.filter(m=&gt;m&lt;50));
+console.log(&#x27;first&gt;90&#x27;, marks.find(m=&gt;m&gt;90));
+console.log(&#x27;has 34&#x27;, marks.includes(34));
+marks.push(60); console.log(&#x27;push&#x27;, marks);
+marks.pop(); console.log(&#x27;pop&#x27;, marks);
+marks.splice(2,1,40); console.log(&#x27;splice&#x27;, marks);
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_11/t4.png' alt='Marks stats'><p class='cap'>Marks stats</p></figure></div></section><section class='card'><div class='card-head'>Task 05 — Result sheet</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · results.js</div><pre>// Result app — Laiba Butt
+const cohort = [
+  { roll:&#x27;FA23-BSCS-011&#x27;, name:&#x27;Ali&#x27;, marks:[80,75,90,85,82] },
+  { roll:&#x27;FA23-BSCS-012&#x27;, name:&#x27;Sara&#x27;, marks:[92,88,95,90,91] },
+  { roll:&#x27;FA23-BSCS-013&#x27;, name:&#x27;Usman&#x27;, marks:[40,45,38,50,42] },
+  { roll:&#x27;FA23-BSCS-014&#x27;, name:&#x27;Hina&#x27;, marks:[70,68,72,75,71] },
+  { roll:&#x27;FA23-BSCS-015&#x27;, name:&#x27;Bilal&#x27;, marks:[55,60,58,52,57] },
+  { roll:&#x27;FA23-BSCS-016&#x27;, name:&#x27;Ayesha&#x27;, marks:[88,84,86,90,87] },
+  { roll:&#x27;FA23-BSCS-017&#x27;, name:&#x27;Omar&#x27;, marks:[30,35,28,40,33] },
+  { roll:&#x27;FA23-BSCS-018&#x27;, name:&#x27;Zainab&#x27;, marks:[78,80,76,74,79] },
+];
+function getTotal(s){ return s.marks.reduce((a,b)=&gt;a+b,0); }
+function getPercentage(t){ return t/5; }
+function getGrade(p){
+  if(p&gt;=85)return&#x27;A&#x27;; if(p&gt;=80)return&#x27;B+&#x27;; if(p&gt;=75)return&#x27;B&#x27;;
+  if(p&gt;=70)return&#x27;C+&#x27;; if(p&gt;=65)return&#x27;C&#x27;; if(p&gt;=50)return&#x27;D&#x27;; return&#x27;F&#x27;;
+}
+function enrich(list){
+  return list.map(s=&gt;{
+    const total=getTotal(s); const pct=getPercentage(total); const grade=getGrade(pct);
+    return {...s,total,pct,grade,status:pct&gt;=50?&#x27;PASS&#x27;:&#x27;FAIL&#x27;};
+  });
+}
+function renderTable(list){
+  document.getElementById(&#x27;tbody&#x27;).innerHTML = enrich(list).map(s=&gt;`
+    &lt;tr class=&quot;${s.status===&#x27;FAIL&#x27;?&#x27;fail&#x27;:&#x27;&#x27;}&quot;&gt;
+      &lt;td&gt;${s.roll}&lt;/td&gt;&lt;td&gt;${s.name}&lt;/td&gt;
+      ${s.marks.map(m=&gt;`&lt;td&gt;${m}&lt;/td&gt;`).join(&#x27;&#x27;)}
+      &lt;td&gt;${s.total}&lt;/td&gt;&lt;td&gt;${s.pct.toFixed(2)}&lt;/td&gt;&lt;td&gt;${s.grade}&lt;/td&gt;&lt;td&gt;${s.status}&lt;/td&gt;
+    &lt;/tr&gt;`).join(&#x27;&#x27;);
+  stats(list);
+}
+function stats(list){
+  const data=enrich(list);
+  const avg=data.reduce((s,x)=&gt;s+x.pct,0)/data.length;
+  const top=data.reduce((a,b)=&gt;a.pct&gt;=b.pct?a:b);
+  const pass=data.filter(x=&gt;x.status===&#x27;PASS&#x27;).length;
+  const highs=[0,1,2,3,4].map(i=&gt;Math.max(...list.map(s=&gt;s.marks[i])));
+  document.getElementById(&#x27;stats&#x27;).textContent=`Avg ${avg.toFixed(2)}% · Topper ${top.name} · Pass ${pass} / Fail ${data.length-pass} · Subject highs: ${highs.join(&#x27;, &#x27;)}`;
+}
+function showAll(){ renderTable(cohort); }
+function showPassed(){ renderTable(cohort.filter(s=&gt;getPercentage(getTotal(s))&gt;=50)); }
+function sortByPct(){ renderTable([...cohort].sort((a,b)=&gt;getPercentage(getTotal(b))-getPercentage(getTotal(a)))); }
+console.table(enrich(cohort));
+document.addEventListener(&#x27;DOMContentLoaded&#x27;, showAll);
+</pre></div><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · results.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Results — Laiba Butt&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;padding:1rem;color:#134e4a}
+h1{color:#0f766e;font-size:1.25rem}
+button{margin:.25rem .3rem .7rem 0;padding:.5rem .85rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+.wrap{overflow-x:auto;background:#fff;border:1px solid #99f6e4;border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{border:1px solid #99f6e4;padding:7px 8px;font-size:.9rem;text-align:left}
+th{background:#0f766e;color:#fff}
+tr.fail{background:#fee2e2;color:#991b1b}
+#stats{margin-top:1rem;background:#ccfbf1;border-left:4px solid #0f766e;padding:.75rem 1rem;border-radius:0 10px 10px 0;font-weight:700}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Class Result Sheet&lt;/h1&gt;
+&lt;p&gt;Laiba Butt · Roll 266&lt;/p&gt;
+&lt;button onclick=&quot;sortByPct()&quot;&gt;Sort by percentage&lt;/button&gt;
+&lt;button onclick=&quot;showPassed()&quot;&gt;Show only passed&lt;/button&gt;
+&lt;button onclick=&quot;showAll()&quot;&gt;Show all&lt;/button&gt;
+&lt;div class=&quot;wrap&quot;&gt;&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Roll&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;S1&lt;/th&gt;&lt;th&gt;S2&lt;/th&gt;&lt;th&gt;S3&lt;/th&gt;&lt;th&gt;S4&lt;/th&gt;&lt;th&gt;S5&lt;/th&gt;&lt;th&gt;Total&lt;/th&gt;&lt;th&gt;%&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody id=&quot;tbody&quot;&gt;&lt;/tbody&gt;
+&lt;/table&gt;&lt;/div&gt;
+&lt;p id=&quot;stats&quot;&gt;&lt;/p&gt;
+&lt;script src=&quot;results.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_11/t5_all.png' alt='Full sheet'><p class='cap'>Full sheet</p></figure><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_11/t5_sort.png' alt='Sorted by %'><p class='cap'>Sorted by %</p></figure><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_11/t5_pass.png' alt='Passed only · failed rows red'><p class='cap'>Passed only · failed rows red</p></figure></div></section>
+<h2>Critical Thinking Questions</h2>
+<dl class="qa">
+<dt>Q1. Declaration vs arrow function</dt>
+<dd>Declarations are hoisted and have their own this; arrows are concise expressions with lexical this.</dd>
+<dt>Q2. map vs forEach</dt>
+<dd>forEach is for side effects and returns undefined; map returns a new transformed array.</dd>
+<dt>Q3. Why [10, 9, 100].sort() is wrong numerically?</dt>
+<dd>Default sort is lexicographic on strings. Use (a,b)=>a-b for numbers.</dd>
+<dt>Q4. reduce example</dt>
+<dd>[10,20,30].reduce((sum,n)=>sum+n,0) accumulates to 60.</dd>
+</dl>
+<h2>Conclusion</h2>
+<div class="conclusion">I practised functions, array methods and objects, then built a teal result sheet that renders, sorts and filters student records with class statistics.</div>
+</body></html>

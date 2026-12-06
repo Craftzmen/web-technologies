@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 10 Task 4 — Calculator | Abdullah Imran</title>
+  <style>
+    body { font-family:Arial,sans-serif; background:#eef2ff; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:1rem; }
+    .card { background:#fff; width:min(380px,100%); padding:1.25rem; border-radius:14px; box-shadow:0 8px 24px rgba(30,58,138,.15); }
+    h1 { color:#1e3a8a; font-size:1.2rem; margin-bottom:.75rem; }
+    input { width:100%; padding:.55rem; margin:.3rem 0; box-sizing:border-box; }
+    .ops { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:.75rem; }
+    button { padding:.6rem; border:0; border-radius:8px; background:#1e3a8a; color:#fff; font-weight:700; cursor:pointer; }
+    #result { margin-top:1rem; font-size:1.1rem; font-weight:700; min-height:1.4em; }
+    .err { color:#dc2626; }
+    .ok { color:#0f766e; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Calculator</h1>
+    <p style="color:#64748b;margin-bottom:.5rem;">Abdullah Imran · 398</p>
+    <input type="number" id="a" placeholder="First number">
+    <input type="number" id="b" placeholder="Second number">
+    <div class="ops">
+      <button onclick="calc('+')">+</button>
+      <button onclick="calc('-')">−</button>
+      <button onclick="calc('*')">×</button>
+      <button onclick="calc('/')">÷</button>
+      <button onclick="calc('%')">%</button>
+      <button onclick="calc('**')">xʸ</button>
+    </div>
+    <p id="result"></p>
+  </div>
+  <script>
+    function calc(op) {
+      const aRaw = document.getElementById('a').value.trim();
+      const bRaw = document.getElementById('b').value.trim();
+      const out = document.getElementById('result');
+      if (aRaw === '' || bRaw === '') {
+        out.className = 'err'; out.textContent = 'Please enter both numbers.'; return;
+      }
+      const a = Number(aRaw), b = Number(bRaw);
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        out.className = 'err'; out.textContent = 'Invalid number.'; return;
+      }
+      if (op === '/' && b === 0) {
+        out.className = 'err'; out.textContent = 'Cannot divide by zero.'; return;
+      }
+      let result;
+      switch (op) {
+        case '+': result = a + b; break;
+        case '-': result = a - b; break;
+        case '*': result = a * b; break;
+        case '/': result = a / b; break;
+        case '%': result = a % b; break;
+        case '**': result = a ** b; break;
+        default: result = 'Invalid';
+      }
+      out.className = 'ok';
+      out.textContent = `Result = ${result}`;
+    }
+  </script>
+</body>
+</html>

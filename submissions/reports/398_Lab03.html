@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>398 Lab 03 Report</title>
+<style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; overflow-x: auto; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+ul { margin-top: 0.3rem; }
+.answer { margin-bottom: 0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 3</h1>
+  <p>Personal Profile Web Page: Headings, Text, Links, Images and Lists</p>
+  <div class="meta">
+    <table>
+      <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+      <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+      <tr><td><strong>Section</strong></td><td>A</td></tr>
+      <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+    </table>
+  </div>
+</div>
+<h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: Course Information Page</h3><h4>course.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Course Information — CDE6501&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Web Development Technologies&lt;/h1&gt;
+  &lt;h2&gt;Course Code: &lt;abbr title=&quot;Course Designation&quot;&gt;CDE6501&lt;/abbr&gt;&lt;/h2&gt;
+  &lt;p&gt;
+    This course teaches &lt;strong&gt;HTML&lt;/strong&gt;, &lt;em&gt;CSS&lt;/em&gt; and modern web fundamentals.
+    Students must complete each &lt;mark&gt;laboratory manual&lt;/mark&gt; on time.
+  &lt;/p&gt;
+  &lt;h3&gt;Lab Topics&lt;/h3&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Development Environment Setup&lt;/li&gt;
+    &lt;li&gt;HTTP, URLs and DNS&lt;/li&gt;
+    &lt;li&gt;Profile Page
+      &lt;ul&gt;
+        &lt;li&gt;Headings and text&lt;/li&gt;
+        &lt;li&gt;Links and images&lt;/li&gt;
+        &lt;li&gt;Lists&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Semantic Website Structure&lt;/li&gt;
+    &lt;li&gt;HTML Forms&lt;/li&gt;
+    &lt;li&gt;CSS Fundamentals&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab03/task1_course.png' alt='course.html in the browser'><p class='cap'>course.html in the browser</p></figure></div><div class='task'><h3>TASK 2: Links and Images</h3><h4>links.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Links and Images — Lab 03 Task 2&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Links and Images&lt;/h1&gt;
+  &lt;p&gt;
+    &lt;img src=&quot;https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;amp;fit=crop&amp;amp;w=200&amp;amp;h=200&amp;amp;q=80&quot;
+         alt=&quot;Photo of Abdullah Imran&quot; width=&quot;200&quot; height=&quot;200&quot;&gt;
+  &lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;https://www.lgu.edu.pk&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;LGU Website (external)&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;../Task1/course.html&quot;&gt;Course page (relative)&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;mailto:abdullah.imran@example.com&quot;&gt;Email me&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#bottom&quot;&gt;Jump to bottom section&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p style=&quot;margin-top: 40vh;&quot;&gt;Spacer content so the in-page jump is visible.&lt;/p&gt;
+  &lt;section id=&quot;bottom&quot;&gt;
+    &lt;h2&gt;Bottom Section&lt;/h2&gt;
+    &lt;p&gt;You reached the in-page anchor target.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab03/task2_links.png' alt='links.html with image and link types'><p class='cap'>links.html with image and link types</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: Profile page (index.html)</h3><h4>index.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Abdullah Imran — Profile&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt; |
+    &lt;a href=&quot;#education&quot;&gt;Education&lt;/a&gt; |
+    &lt;a href=&quot;#skills&quot;&gt;Skills&lt;/a&gt; |
+    &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt; |
+    &lt;a href=&quot;hobbies.html&quot;&gt;Hobbies&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;h1&gt;Abdullah Imran&lt;/h1&gt;
+  &lt;figure&gt;
+    &lt;img src=&quot;images/profile.jpg&quot; alt=&quot;Photo of Abdullah Imran&quot; width=&quot;200&quot; height=&quot;200&quot;&gt;
+    &lt;figcaption&gt;Abdullah Imran — BSCS student at LGU&lt;/figcaption&gt;
+  &lt;/figure&gt;
+
+  &lt;section id=&quot;about&quot;&gt;
+    &lt;h2&gt;About Me&lt;/h2&gt;
+    &lt;p&gt;
+      I am a &lt;strong&gt;Frontend Engineer&lt;/strong&gt; in training who enjoys building web apps.
+      I am &lt;em&gt;passionate about learning&lt;/em&gt; new technologies and improving my skills.
+    &lt;/p&gt;
+    &lt;p&gt;
+      I study &lt;abbr title=&quot;Bachelor of Science in Computer Science&quot;&gt;BSCS&lt;/abbr&gt; at
+      &lt;abbr title=&quot;Lahore Garrison University&quot;&gt;LGU&lt;/abbr&gt;. My recent CGPA highlight is
+      &lt;mark&gt;3.6&lt;/mark&gt;.
+    &lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;education&quot;&gt;
+    &lt;h2&gt;Education&lt;/h2&gt;
+    &lt;ol&gt;
+      &lt;li&gt;Matric&lt;/li&gt;
+      &lt;li&gt;Intermediate&lt;/li&gt;
+      &lt;li&gt;BS Computer Science
+        &lt;ul&gt;
+          &lt;li&gt;Lahore Garrison University&lt;/li&gt;
+          &lt;li&gt;Major: Web Development Technologies&lt;/li&gt;
+          &lt;li&gt;Expected graduation: 2026&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;skills&quot;&gt;
+    &lt;h2&gt;Skills&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;HTML
+        &lt;ul&gt;
+          &lt;li&gt;Semantic markup&lt;/li&gt;
+          &lt;li&gt;Forms&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;CSS
+        &lt;ul&gt;
+          &lt;li&gt;Selectors&lt;/li&gt;
+          &lt;li&gt;Typography&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;JavaScript&lt;/li&gt;
+      &lt;li&gt;Git&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;courses&quot;&gt;
+    &lt;h2&gt;Courses&lt;/h2&gt;
+    &lt;table border=&quot;1&quot;&gt;
+      &lt;caption&gt;Recent courses&lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;OOP&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Data Structures&lt;/td&gt;&lt;td&gt;A-&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Database Systems&lt;/td&gt;&lt;td&gt;B+&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Web Technologies&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;contact&quot;&gt;
+    &lt;h2&gt;Contact&lt;/h2&gt;
+    &lt;dl&gt;
+      &lt;dt&gt;Email&lt;/dt&gt;
+      &lt;dd&gt;&lt;a href=&quot;mailto:abdullah.imran@example.com&quot;&gt;abdullah.imran@example.com&lt;/a&gt;&lt;/dd&gt;
+      &lt;dt&gt;Phone&lt;/dt&gt;
+      &lt;dd&gt;&lt;a href=&quot;tel:+923001234567&quot;&gt;+92-300-1234567&lt;/a&gt;&lt;/dd&gt;
+      &lt;dt&gt;GitHub&lt;/dt&gt;
+      &lt;dd&gt;&lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;github.com&lt;/a&gt;&lt;/dd&gt;
+      &lt;dt&gt;Hobbies page&lt;/dt&gt;
+      &lt;dd&gt;&lt;a href=&quot;hobbies.html&quot;&gt;hobbies.html (relative)&lt;/a&gt;&lt;/dd&gt;
+    &lt;/dl&gt;
+  &lt;/section&gt;
+
+  &lt;p&gt;&lt;a href=&quot;#&quot;&gt;Back to top&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab03/task3_profile.png' alt='Complete profile page'><p class='cap'>Complete profile page</p></figure></div><div class='task'><h3>TASK 4: Links of every kind</h3><h4>contact-links.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Task 4 — Links of Every Kind&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Contact Links&lt;/h1&gt;
+  &lt;dl&gt;
+    &lt;dt&gt;Email&lt;/dt&gt;
+    &lt;dd&gt;&lt;a href=&quot;mailto:abdullah.imran@example.com&quot;&gt;abdullah.imran@example.com&lt;/a&gt;&lt;/dd&gt;
+    &lt;dt&gt;Telephone&lt;/dt&gt;
+    &lt;dd&gt;&lt;a href=&quot;tel:+923001234567&quot;&gt;+92-300-1234567&lt;/a&gt;&lt;/dd&gt;
+    &lt;dt&gt;LinkedIn / GitHub (absolute, new tab)&lt;/dt&gt;
+    &lt;dd&gt;&lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub Profile&lt;/a&gt;&lt;/dd&gt;
+    &lt;dt&gt;Relative link&lt;/dt&gt;
+    &lt;dd&gt;&lt;a href=&quot;../Task5/hobbies.html&quot;&gt;hobbies.html&lt;/a&gt;&lt;/dd&gt;
+  &lt;/dl&gt;
+  &lt;p&gt;&lt;a href=&quot;#&quot;&gt;Back to top&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab03/task4_contact.png' alt='Email, tel, absolute and relative links'><p class='cap'>Email, tel, absolute and relative links</p></figure></div><div class='task'><h3>TASK 5: Second page (hobbies.html)</h3><h4>hobbies.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;My Hobbies — Abdullah Imran&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;&lt;a href=&quot;index.html&quot;&gt;← Back to Profile&lt;/a&gt;&lt;/p&gt;
+  &lt;h1&gt;My Hobbies&lt;/h1&gt;
+  &lt;h2&gt;Coding Side Projects&lt;/h2&gt;
+  &lt;p&gt;I build small web apps to practice HTML, CSS and JavaScript.&lt;/p&gt;
+  &lt;img src=&quot;images/hobby1.jpg&quot; alt=&quot;Laptop used for coding hobby&quot; width=&quot;320&quot; height=&quot;200&quot;&gt;
+  &lt;h2&gt;Reading&lt;/h2&gt;
+  &lt;p&gt;I enjoy technical books that improve software craftsmanship.&lt;/p&gt;
+  &lt;img src=&quot;images/hobby2.jpg&quot; alt=&quot;Books on a desk&quot; width=&quot;320&quot; height=&quot;200&quot;&gt;
+  &lt;blockquote&gt;
+    “Clean code always looks like it was written by someone who cares.” — Robert C. Martin
+  &lt;/blockquote&gt;
+  &lt;p&gt;&lt;a href=&quot;index.html&quot;&gt;Return to index.html&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab03/task3_hobbies.png' alt='Hobbies page with images and blockquote'><p class='cap'>Hobbies page with images and blockquote</p></figure></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Heading levels</strong><br>
+Use one &lt;h1&gt; for the main title and nest lower levels without skipping (h2 then h3). Font size should be controlled with CSS, not by picking a lower heading.</div>
+<div class="answer"><strong>2. Relative vs absolute links</strong><br>
+Absolute links include the full URL (https://…). Relative links are paths from the current file (hobbies.html or ../Lab01/index.html).</div>
+<div class="answer"><strong>3. Why is alt text mandatory?</strong><br>
+Screen readers announce it, and browsers show it if the image fails to load.</div>
+<div class="answer"><strong>4. Description lists</strong><br>
+&lt;dl&gt; groups terms (&lt;dt&gt;) with their descriptions (&lt;dd&gt;), useful for contact details and glossaries.</div>
+<h2>6. Conclusion</h2>
+<p>I built course and links pages, then a multi-section personal profile with images, nested lists, a courses table, and a linked hobbies page using correct HTML text and link elements.</p>
+
+</body>
+</html>

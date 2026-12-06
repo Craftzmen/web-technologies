@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 Task 4 — Responsive Navbar | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f1f5f9; min-height: 100vh; }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      background: #1e3a8a;
+    }
+    .logo { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.15rem; }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #e0e7ff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.12); }
+    .nav-links a.active { background: #f97316; color: #fff; }
+    #menu-toggle, .hamburger { display: none; }
+    .content { padding: 2rem; max-width: 720px; margin: 0 auto; color: #334155; }
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        color: white;
+        font-size: 1.6rem;
+        cursor: pointer;
+        user-select: none;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        margin-top: 0.75rem;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 12px 8px; }
+      #menu-toggle:checked ~ .nav-links { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#" class="logo">CS@LGU</a>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Faculty</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <main class="content">
+    <h1 style="color:#1e3a8a;margin-bottom:0.5rem;">Responsive Navigation</h1>
+    <p>Abdullah Imran · Roll 398. Resize below 768px to open the hamburger menu (CSS checkbox technique, no JavaScript).</p>
+  </main>
+</body>
+</html>

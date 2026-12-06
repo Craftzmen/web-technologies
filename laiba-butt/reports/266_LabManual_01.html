@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>266 Lab Manual 01</title>
+<style>
+@page { size: A4; margin: 14mm 12mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: Calibri, Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  color: #134e4a;
+  margin: 0;
+}
+.band {
+  background: #0f766e;
+  color: #ecfdf5;
+  padding: 14px 18px;
+  margin: -2mm -2mm 18px -2mm;
+}
+.band h1 { margin: 0; font-size: 16pt; color: #fff; border: 0; padding: 0; }
+.band .sub { opacity: 0.9; font-size: 10pt; margin-top: 4px; }
+.student {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 18px;
+}
+.student strong { color: #0f766e; }
+h2 {
+  font-size: 13pt;
+  color: #0f766e;
+  border-left: 5px solid #0f766e;
+  padding-left: 10px;
+  margin: 1.3rem 0 0.7rem;
+}
+.card {
+  background: #fff;
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  margin: 0.9rem 0 1.1rem;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+.card-head {
+  background: #ccfbf1;
+  color: #0f766e;
+  font-weight: 700;
+  padding: 8px 12px;
+  font-size: 11pt;
+}
+.card-body { padding: 10px 12px 12px; }
+.label {
+  display: inline-block;
+  background: #0f766e;
+  color: #fff;
+  font-size: 8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin: 8px 0 4px;
+}
+.src-wrap { border: 1px solid #134e4a; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+.src-bar { background: #134e4a; color: #99f6e4; font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; padding: 5px 10px; }
+.src-wrap pre {
+  margin: 0;
+  background: #042f2e;
+  color: #ecfdf5;
+  padding: 10px;
+  font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.shot {
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.shot img { display: block; width: 100%; height: auto; }
+.shot .cap {
+  background: #0f766e;
+  color: #ecfdf5;
+  font-size: 8.5pt;
+  padding: 5px 10px;
+  margin: 0;
+}
+dl.qa { margin: 0.4rem 0 1rem; }
+dl.qa dt {
+  font-weight: 700;
+  color: #0f766e;
+  margin-top: 0.65rem;
+}
+dl.qa dd { margin: 0.2rem 0 0 0; color: #334155; }
+.conclusion {
+  background: #f0fdfa;
+  border-left: 5px solid #f59e0b;
+  padding: 10px 12px;
+  border-radius: 0 8px 8px 0;
+}
+</style></head><body>
+<div class="band">
+  <h1>Laboratory Manual 01</h1>
+  <div class="sub">Lahore Garrison University · Department of Computer Science · CDE6501</div>
+  <div class="sub">Development Environment, First HTML Page &amp; DevTools</div>
+</div>
+<div class="student">
+  <div><strong>Name</strong><br>Laiba Butt</div>
+  <div><strong>Roll No.</strong><br>266</div>
+  <div><strong>Section</strong><br>A</div>
+  <div><strong>Instructor</strong><br>Areeb-ur-Rehman</div>
+</div>
+<h2>Laboratory Tasks</h2><section class='card'><div class='card-head'>Task 01 — First web page</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · welcome.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Web Lab&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- First page by Laiba Butt (266) --&gt;
+  &lt;h1&gt;Welcome to the Web Technologies Lab&lt;/h1&gt;
+  &lt;p&gt;Hello! This page was created by Laiba Butt for Laboratory Manual 1.&lt;/p&gt;
+  &lt;hr&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_01/t01_welcome.png' alt='Browser output with address bar'><p class='cap'>Browser output with address bar</p></figure></div></section><section class='card'><div class='card-head'>Task 02 — Developer Tools</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · welcome.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Web Lab&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- First page by Laiba Butt (266) --&gt;
+  &lt;h1&gt;Welcome to the Web Technologies Lab&lt;/h1&gt;
+  &lt;p&gt;Hello! This page was created by Laiba Butt for Laboratory Manual 1.&lt;/p&gt;
+  &lt;hr&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_01/t02_devtools.png' alt='Console + Elements style edits'><p class='cap'>Console + Elements style edits</p></figure></div></section><h2>Conceptual Student Tasks</h2><section class='card'><div class='card-head'>Task 03 — Environment setup</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · setup-notes.txt</div><pre>Lab Manual 1 — Task 3 Environment Setup
+Student: Laiba Butt | Roll: 266 | Section: A
+
+Installed VS Code extensions:
+- Live Server
+- Prettier - Code formatter
+
+Folder tree:
+WebLab/
+  Lab_01/
+    Task_01/ … Task_06/
+
+Format On Save: ON · Default formatter: Prettier
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_01/t03_setup.png' alt='Extensions and folder tree'><p class='cap'>Extensions and folder tree</p></figure></div></section><section class='card'><div class='card-head'>Task 04 — My first HTML page</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · index.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 01 - Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Emmet ! boilerplate --&gt;
+  &lt;h1&gt;Laiba Butt&lt;/h1&gt;
+  &lt;h2&gt;About Me&lt;/h2&gt;
+  &lt;p&gt;
+    I am a Computer Science student at Lahore Garrison University. I like designing
+    clean web pages and learning how browsers work.
+  &lt;/p&gt;
+  &lt;p&gt;
+    Course: Web Development Technologies (CDE6501).&lt;br&gt;
+    Roll number 266. I enjoy practical lab exercises.
+  &lt;/p&gt;
+  &lt;hr&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_01/t04_index.png' alt='Name heading and About Me'><p class='cap'>Name heading and About Me</p></figure></div></section><section class='card'><div class='card-head'>Task 05 — file:// vs Live Server</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · file-vs-liveserver.txt</div><pre>Lab Manual 1 — Task 5
+Laiba Butt | 266
+
+file:// address:
+file:///…/laiba-butt/WebLab/Lab_01/Task_04/index.html
+
+Live Server address:
+http://127.0.0.1:5500/Lab_01/Task_04/index.html
+
+Difference:
+Live Server serves the file over HTTP and reloads after save.
+Opening with file:// reads from disk only and does not auto-reload.
+</pre></div></div></section><section class='card'><div class='card-head'>Task 06 — Exploring DevTools</div><div class='card-body'><div class='label'>Source</div><div class='src-wrap'><div class='src-bar'>Source · index.html</div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 01 - Laiba Butt&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Laiba Butt&lt;/h1&gt;
+  &lt;h2&gt;About Me&lt;/h2&gt;
+  &lt;p&gt;DevTools practice page for Elements and Console panels.&lt;/p&gt;
+  &lt;p&gt;Any temporary style edits vanish after a full reload.&lt;/p&gt;
+  &lt;hr&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><div class='label'>Output</div><figure class='shot'><img src='file:///Users/apple/University/web-tech/laiba-butt/screenshots/Lab_01/t06_index.png' alt='Practice page'><p class='cap'>Practice page</p></figure><p>Elements edits disappear on reload because they change the live DOM only, not the saved file.</p></div></section>
+<h2>Critical Thinking Questions</h2>
+<dl class="qa">
+  <dt>Q1. Purpose of &lt;!DOCTYPE html&gt;?</dt>
+  <dd>Puts the browser into HTML5 standards mode.</dd>
+  <dt>Q2. Head vs body?</dt>
+  <dd>Head holds metadata (&lt;title&gt;, &lt;meta&gt;). Body holds visible content (&lt;h1&gt;, &lt;p&gt;).</dd>
+  <dt>Q3. Why does Live Server change the address?</dt>
+  <dd>It serves files over HTTP (http://127.0.0.1:…); double-click uses file://.</dd>
+  <dt>Q4. Four DevTools panels</dt>
+  <dd>Elements (DOM/CSS), Console (JS), Network (HTTP), Sources (scripts).</dd>
+</dl>
+<h2>Conclusion</h2>
+<div class="conclusion">I installed VS Code tooling, wrote a valid HTML5 page, compared file:// with Live Server, and practised temporary edits in DevTools.</div>
+</body></html>

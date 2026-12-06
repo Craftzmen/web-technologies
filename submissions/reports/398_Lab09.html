@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>398 Lab 09 Report</title><style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+.answer { margin-bottom: 0.8rem; }
+</style></head><body>
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 9</h1>
+  <p>Responsive Web Design: Media Queries, Mobile-First CSS and Device Emulation</p>
+  <div class="meta"><table>
+    <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+    <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+    <tr><td><strong>Section</strong></td><td>A</td></tr>
+    <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+  </table></div>
+</div><h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: Mobile-First Features Section</h3><h4>features.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 09 Task 1 — Features | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; background:#f1f5f9; color:#0f172a; padding:1rem; }
+    h1 { color:#1e3a8a; font-size:clamp(1.4rem,4vw,2rem); margin-bottom:.75rem; }
+    .container { padding: 0 16px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .card h3 { color:#1e3a8a; margin-bottom:.35rem; }
+    @media (min-width:768px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width:1024px) {
+      .container { max-width:1100px; margin:0 auto; }
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;h1&gt;Department Features&lt;/h1&gt;
+    &lt;p style=&quot;margin-bottom:1rem;color:#64748b&quot;&gt;Abdullah Imran · 398 · mobile-first 1→2→3 columns&lt;/p&gt;
+    &lt;div class=&quot;grid&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Labs&lt;/h3&gt;&lt;p&gt;Hands-on web development practice every week.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Faculty&lt;/h3&gt;&lt;p&gt;Experienced instructors in CS and software.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Projects&lt;/h3&gt;&lt;p&gt;Build portfolio-ready course projects.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Library&lt;/h3&gt;&lt;p&gt;Digital resources for HTML, CSS and JS.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Clubs&lt;/h3&gt;&lt;p&gt;Coding and design student societies.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Careers&lt;/h3&gt;&lt;p&gt;Internship guidance and alumni network.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t1_phone.png' alt='375px — 1 column'><p class='cap'>375px — 1 column</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t1_desktop.png' alt='1100px — 3 columns'><p class='cap'>1100px — 3 columns</p></figure></div><div class='task'><h3>TASK 2: Fluid Images, Typography and Tables</h3><h4>fluid.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Lab 09 Task 2 — Fluid | Abdullah Imran&lt;/title&gt;
+  &lt;style&gt;
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; padding:1rem; background:#f8fafc; color:#0f172a; }
+    .wrap { max-width:720px; margin:0 auto; }
+    h1 { font-size: clamp(1.6rem, 4vw, 3rem); color:#1e3a8a; margin-bottom:.75rem; }
+    img, video { max-width:100%; height:auto; display:block; border-radius:8px; }
+    .table-wrap { overflow-x:auto; margin-top:1rem; border:1px solid #cbd5e1; border-radius:8px; }
+    table { border-collapse:collapse; min-width:640px; width:100%; background:#fff; }
+    th, td { border:1px solid #e2e8f0; padding:8px 12px; text-align:left; white-space:nowrap; }
+    th { background:#1e3a8a; color:#fff; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;wrap&quot;&gt;
+    &lt;h1&gt;Fluid Media &amp;amp; Tables&lt;/h1&gt;
+    &lt;p style=&quot;margin-bottom:1rem&quot;&gt;Abdullah Imran · Roll 398&lt;/p&gt;
+    &lt;img src=&quot;campus.jpg&quot; alt=&quot;Campus illustration&quot;&gt;
+    &lt;div class=&quot;table-wrap&quot;&gt;
+      &lt;table&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Course Code&lt;/th&gt;&lt;th&gt;Course Name&lt;/th&gt;&lt;th&gt;Credits&lt;/th&gt;&lt;th&gt;Instructor&lt;/th&gt;&lt;th&gt;Room&lt;/th&gt;&lt;th&gt;Day&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;&lt;td&gt;CDE6501&lt;/td&gt;&lt;td&gt;Web Development Technologies&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Areeb-ur-Rehman&lt;/td&gt;&lt;td&gt;Lab-3&lt;/td&gt;&lt;td&gt;Mon&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;CS-302&lt;/td&gt;&lt;td&gt;Database Systems&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Ms. Sara&lt;/td&gt;&lt;td&gt;Lab-1&lt;/td&gt;&lt;td&gt;Tue&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;CS-305&lt;/td&gt;&lt;td&gt;Operating Systems&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Dr. Ali&lt;/td&gt;&lt;td&gt;B-204&lt;/td&gt;&lt;td&gt;Wed&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t2_fluid.png' alt='375px — fluid image + horizontal table wrap'><p class='cap'>375px — fluid image + horizontal table wrap</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: Audit (before)</h3><h4>problems.txt</h4><pre class='code'>Lab 09 Task 3 — Problems at 360px / 768px / 1280px (before)
+1. No viewport meta — mobile shrinks a fake 980px layout.
+2. Fixed body width (1100px) causes horizontal scrolling on phones.
+3. Navigation links stay in one row and become hard to tap.
+4. Image uses fixed width and overflows the viewport.
+5. Faculty table is wider than the screen with no scroll wrapper.
+6. Sidebar sits beside main content even on narrow screens.
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t3_360.png' alt='Before @ 360px'><p class='cap'>Before @ 360px</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t3_768.png' alt='Before @ 768px'><p class='cap'>Before @ 768px</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t3_1280.png' alt='Before @ 1280px'><p class='cap'>Before @ 1280px</p></figure></div><div class='task'><h3>TASK 4: Convert to responsive</h3><h4>css/style.css</h4><pre class='code'>* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Arial, sans-serif; background:#f8fafc; color:#0f172a; line-height:1.55; }
+img { max-width:100%; height:auto; display:block; }
+h1 { font-size: clamp(1.5rem, 4vw, 2.4rem); }
+h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); color:#1e3a8a; }
+.container { padding: 0 16px; }
+.navbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:12px 16px; background:#1e3a8a; }
+.logo { color:#fff; font-weight:700; text-decoration:none; }
+.nav-links { display:none; list-style:none; flex-direction:column; width:100%; }
+.nav-links a { color:#e0e7ff; text-decoration:none; display:block; padding:12px 8px; font-weight:600; }
+.nav-links a:hover { color:#fde68a; }
+#menu-toggle { display:none; }
+.hamburger { display:block; color:#fff; font-size:1.6rem; cursor:pointer; }
+#menu-toggle:checked ~ .nav-links { display:flex; }
+.hero { background:#1e3a8a; color:#fff; padding:2rem 16px; }
+.cards { display:grid; grid-template-columns:1fr; gap:16px; margin:1rem 0; }
+.card { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem; }
+.table-wrap { overflow-x:auto; margin:1rem 0; }
+table { border-collapse:collapse; width:100%; min-width:520px; background:#fff; }
+th,td { border:1px solid #cbd5e1; padding:8px; text-align:left; }
+th { background:#1e3a8a; color:#fff; }
+.layout { display:block; }
+aside { background:#fff7ed; border-left:4px solid #f97316; padding:1rem; margin:1rem 0; border-radius:0 8px 8px 0; }
+footer { background:#0f172a; color:#cbd5e1; text-align:center; padding:1rem; margin-top:1.5rem; font-size:.9rem; }
+@media (min-width:768px) {
+  .hamburger { display:none; }
+  .nav-links { display:flex !important; flex-direction:row; width:auto; gap:16px; }
+  .nav-links a { padding:6px 8px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width:1024px) {
+  .container { max-width:1100px; margin:0 auto; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .layout { display:grid; grid-template-columns: 1fr 280px; gap:20px; align-items:start; }
+  aside { margin:0; }
+}
+@media print {
+  nav, .navbar, footer, .hamburger { display:none !important; }
+  body { background:#fff; color:#000; }
+}
+</pre><h4>index.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;CS Department — Responsive | Abdullah Imran&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class=&quot;navbar&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;CS@LGU&lt;/a&gt;
+    &lt;input type=&quot;checkbox&quot; id=&quot;menu-toggle&quot;&gt;
+    &lt;label for=&quot;menu-toggle&quot; class=&quot;hamburger&quot;&gt;&amp;#9776;&lt;/label&gt;
+    &lt;ul class=&quot;nav-links&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;faculty.html&quot;&gt;Faculty&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#programs&quot;&gt;Programs&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;section class=&quot;hero container&quot;&gt;
+    &lt;h1&gt;Department of Computer Science&lt;/h1&gt;
+    &lt;p&gt;Mobile-first responsive site · Abdullah Imran · Roll 398&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;div class=&quot;container layout&quot;&gt;
+    &lt;main&gt;
+      &lt;h2 id=&quot;programs&quot;&gt;Programs &amp;amp; Features&lt;/h2&gt;
+      &lt;img src=&quot;images/campus.jpg&quot; alt=&quot;Campus&quot; style=&quot;margin:1rem 0;border-radius:8px;&quot;&gt;
+      &lt;div class=&quot;cards&quot;&gt;
+        &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;BSCS&lt;/h3&gt;&lt;p&gt;Core computing degree.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;BSSE&lt;/h3&gt;&lt;p&gt;Software engineering focus.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;BSIT&lt;/h3&gt;&lt;p&gt;IT systems and services.&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+    &lt;aside&gt;
+      &lt;h2&gt;Notices&lt;/h2&gt;
+      &lt;p&gt;Lab 09 due on Google Classroom.&lt;/p&gt;
+      &lt;p&gt;No horizontal scroll from 320px to 1920px.&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+  &lt;footer id=&quot;contact&quot;&gt;&amp;copy; 2026 CS · LGU · Abdullah Imran&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t4_360.png' alt='After @ 360px'><p class='cap'>After @ 360px</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t4_mobile_nav.png' alt='Hamburger open'><p class='cap'>Hamburger open</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t4_768.png' alt='After @ 768px'><p class='cap'>After @ 768px</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t4_1024.png' alt='After @ 1024px'><p class='cap'>After @ 1024px</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t4_1280.png' alt='After @ 1280px'><p class='cap'>After @ 1280px</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t4_faculty.png' alt='Faculty table-wrap on phone'><p class='cap'>Faculty table-wrap on phone</p></figure></div><div class='task'><h3>TASK 5: Testing (after)</h3><h4>comparison.txt</h4><pre class='code'>Lab 09 Task 5 — Before / After comparison
+Width     | Before                              | After
+360px     | Horizontal scroll, fixed nav/table  | Single column, hamburger, table-wrap
+768px     | Cramped two columns                 | 2-col cards, horizontal nav
+1024px    | Acceptable but rigid                | Main+sidebar, 3-col cards, max-width
+1280px    | Fixed 1100px feel                   | Fluid container, no overflow
+Landscape | Nav/image overflow risk             | Layout adapts; media bars verified
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t4_landscape.png' alt='Landscape test'><p class='cap'>Landscape test</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab09/t4_1024.png' alt='Retest at 1024px'><p class='cap'>Retest at 1024px</p></figure></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Why is the viewport meta tag necessary?</strong><br>
+Without it, mobile browsers assume ~980px width and scale the page down, so media queries never match the real device width.</div>
+<div class="answer"><strong>2. Mobile-first vs desktop-first</strong><br>
+Mobile-first writes base styles for small screens and adds complexity with min-width queries. Desktop-first starts wide and uses max-width to simplify — mobile-first usually downloads less CSS on phones.</div>
+<div class="answer"><strong>3. What does clamp(1rem, 2.5vw, 2rem) do?</strong><br>
+It sets a fluid size preferred at 2.5vw, but never smaller than 1rem or larger than 2rem.</div>
+<div class="answer"><strong>4. Preventing wide tables from breaking mobile layout</strong><br>
+Wrap the table in a container with overflow-x: auto (e.g. .table-wrap) so users can scroll horizontally inside the wrapper without page-level overflow.</div>
+<h2>6. Conclusion</h2>
+<p>I practised mobile-first media queries, fluid media/typography, audited a fixed layout, rebuilt a department site with hamburger nav and breakpoints, and verified it across phone, tablet and desktop widths.</p>
+</body></html>

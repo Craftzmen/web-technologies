@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regex Check — Laiba Butt</title>
+<style>body{font-family:Calibri,Arial,sans-serif;background:#ecfdf5;display:flex;justify-content:center;padding:2rem}
+form{background:#fff;padding:1.2rem;border-radius:14px;width:min(360px,100%);border:1px solid #99f6e4}
+h1{color:#0f766e;font-size:1.15rem} label{display:block;margin-top:.55rem;font-weight:700}
+input{width:100%;padding:.45rem;box-sizing:border-box} input.bad{border:2px solid #dc2626} input.ok{border:2px solid #16a34a}
+.err{color:#dc2626;font-size:.8rem;display:block;min-height:1em} button{margin-top:1rem;width:100%;padding:.6rem;background:#0f766e;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#fine{color:#0f766e;font-weight:700;margin-top:.7rem}</style></head>
+<body><form id="f" novalidate><h1>Email / Phone</h1><p>Laiba Butt · 266</p>
+<label>Email</label><input id="email"><small class="err" id="emailE"></small>
+<label>Phone</label><input id="phone" placeholder="03XXXXXXXXX"><small class="err" id="phoneE"></small>
+<button>Check</button><p id="fine"></p></form>
+<script>
+const er=/^[^\s@]+@[^\s@]+\.[^\s@]+$/, pr=/^03[0-9]{9}$/;
+function fail(id,msg){document.getElementById(id+'E').textContent=msg; document.getElementById(id).className='bad';}
+function pass(id){document.getElementById(id+'E').textContent=''; document.getElementById(id).className='ok';}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); let v=true; document.getElementById('fine').textContent='';
+const email=document.getElementById('email').value.trim(), phone=document.getElementById('phone').value.trim();
+if(!er.test(email)){fail('email','Enter a valid email'); v=false;} else pass('email');
+if(!pr.test(phone)){fail('phone','Must match 03XXXXXXXXX'); v=false;} else pass('phone');
+if(v) document.getElementById('fine').textContent='Both look good ✓';});
+</script></body></html>

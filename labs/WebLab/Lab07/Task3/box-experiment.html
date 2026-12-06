@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 07 Task 3 — Box Model Experiment | Abdullah Imran</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background: #f8fafc;
+      color: #111;
+    }
+    h1, h2 { color: #1e3a8a; }
+    .box {
+      width: 300px;
+      padding: 20px;
+      border: 5px solid #1e3a8a;
+      background: #e0e7ff;
+      margin-bottom: 1rem;
+    }
+    .content-box { box-sizing: content-box; }
+    .border-box { box-sizing: border-box; }
+    .collapse-demo {
+      max-width: 480px;
+      margin-top: 1.5rem;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 1rem;
+    }
+    .collapse-demo p {
+      background: #fef3c7;
+      margin: 20px 0 30px;
+      /* adjacent vertical margins collapse to max(20,30)=30 */
+      padding: 8px;
+    }
+    #out {
+      background: #0f172a;
+      color: #86efac;
+      padding: 1rem;
+      border-radius: 8px;
+      font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Task 3: Box Model Experiment</h1>
+  <p>Abdullah Imran · Roll 398</p>
+
+  <div class="box content-box" id="a">content-box (expect 350px)</div>
+  <div class="box border-box" id="b">border-box (expect 300px)</div>
+
+  <div class="collapse-demo">
+    <h2>Margin collapsing</h2>
+    <p>Paragraph A — margin-bottom: 20px (via shorthand above)</p>
+    <p style="margin-top:30px;margin-bottom:0;">Paragraph B — margin-top: 30px. Combined gap ≈ 30px (not 50px).</p>
+  </div>
+
+  <pre id="out"></pre>
+  <script>
+    const a = document.getElementById("a");
+    const b = document.getElementById("b");
+    document.getElementById("out").textContent =
+      "DevTools / offsetWidth:\n" +
+      "content-box -> " + a.offsetWidth + "px  (300+40+10)\n" +
+      "border-box  -> " + b.offsetWidth + "px  (width includes padding+border)\n\n" +
+      "Margin collapsing: vertical margins of adjacent blocks merge into the larger value.";
+  </script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>398 Lab 13 Report</title><style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; }
+h1,h2,h3,h4 { font-family: Arial, Helvetica, sans-serif; color: #1e3a8a; page-break-after: avoid; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.2rem; }
+h2 { font-size: 14pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.2rem; margin-top: 1.4rem; }
+h3 { font-size: 12pt; margin-top: 1.1rem; }
+.meta { text-align: center; margin-bottom: 1.5rem; }
+.meta table { margin: 0.75rem auto; border-collapse: collapse; }
+.meta td { padding: 4px 14px; border: 1px solid #ccc; }
+.cover { text-align: center; margin: 2rem 0 2.5rem; }
+.uni { font-size: 14pt; font-weight: bold; color: #1e3a8a; }
+.code { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px; font: 8.5pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.shot img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.cap { font-size: 9pt; color: #444; margin: 0.25rem 0 0.8rem; }
+.task { page-break-inside: avoid; }
+.answer { margin-bottom: 0.8rem; }
+</style></head><body>
+<div class="cover">
+  <div class="uni">Lahore Garrison University</div>
+  <div>Department of Computer Science</div>
+  <p><strong>Web Development Technologies · CDE6501</strong></p>
+  <h1>Laboratory Manual 13</h1>
+  <p>Form Validation, Regular Expressions and Browser Storage</p>
+  <div class="meta"><table>
+    <tr><td><strong>Name</strong></td><td>Abdullah Imran</td></tr>
+    <tr><td><strong>Roll No.</strong></td><td>398</td></tr>
+    <tr><td><strong>Section</strong></td><td>A</td></tr>
+    <tr><td><strong>Instructor</strong></td><td>Areeb-ur-Rehman</td></tr>
+  </table></div>
+</div><h2>3. Laboratory Tasks</h2><div class='task'><h3>TASK 1: Validating Fields with Regular Expressions</h3><h4>validate.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Lab 13 Task 1 — Regex Validation | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;background:#eef2ff;display:flex;justify-content:center;padding:2rem}
+form{background:#fff;padding:1.25rem;border-radius:12px;width:min(380px,100%);border:1px solid #c7d2fe}
+h1{color:#1e3a8a;font-size:1.15rem}
+label{display:block;margin-top:.6rem;font-weight:700}
+input{width:100%;padding:.5rem;box-sizing:border-box}
+input.invalid{border:2px solid #dc2626} input.valid{border:2px solid #16a34a}
+.error{color:#dc2626;font-size:.85rem;min-height:1.1em;display:block}
+button{margin-top:1rem;width:100%;padding:.6rem;background:#1e3a8a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#ok{color:#0f766e;font-weight:700;margin-top:.75rem}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;f&quot; novalidate&gt;
+&lt;h1&gt;Email &amp;amp; Phone Check&lt;/h1&gt;&lt;p&gt;Abdullah Imran · 398&lt;/p&gt;
+&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+&lt;input id=&quot;email&quot; name=&quot;email&quot;&gt;
+&lt;small class=&quot;error&quot; id=&quot;emailErr&quot;&gt;&lt;/small&gt;
+&lt;label for=&quot;phone&quot;&gt;Phone (03XXXXXXXXX)&lt;/label&gt;
+&lt;input id=&quot;phone&quot; name=&quot;phone&quot;&gt;
+&lt;small class=&quot;error&quot; id=&quot;phoneErr&quot;&gt;&lt;/small&gt;
+&lt;button&gt;Validate&lt;/button&gt;
+&lt;p id=&quot;ok&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;script&gt;
+const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; const phoneRe=/^03[0-9]{9}$/;
+function show(id,msg){document.getElementById(id+&#x27;Err&#x27;).textContent=msg; document.getElementById(id).classList.add(&#x27;invalid&#x27;); document.getElementById(id).classList.remove(&#x27;valid&#x27;);}
+function clear(id){document.getElementById(id+&#x27;Err&#x27;).textContent=&#x27;&#x27;; document.getElementById(id).classList.remove(&#x27;invalid&#x27;); document.getElementById(id).classList.add(&#x27;valid&#x27;);}
+document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{
+  e.preventDefault(); let valid=true; document.getElementById(&#x27;ok&#x27;).textContent=&#x27;&#x27;;
+  const email=document.getElementById(&#x27;email&#x27;).value.trim();
+  const phone=document.getElementById(&#x27;phone&#x27;).value.trim();
+  if(!emailRe.test(email)){show(&#x27;email&#x27;,&#x27;Enter a valid email address&#x27;); valid=false;} else clear(&#x27;email&#x27;);
+  if(!phoneRe.test(phone)){show(&#x27;phone&#x27;,&#x27;Phone must match 03XXXXXXXXX&#x27;); valid=false;} else clear(&#x27;phone&#x27;);
+  if(valid) document.getElementById(&#x27;ok&#x27;).textContent=&#x27;Both fields are valid ✓&#x27;;
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab13/t1.png' alt='Email &amp;amp; phone regex validation'><p class='cap'>Email &amp;amp; phone regex validation</p></figure></div><div class='task'><h3>TASK 2: Saving Notes in localStorage</h3><h4>notes.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Lab 13 Task 2 — Notes | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;background:#f8fafc;padding:1.5rem}
+.card{max-width:480px;margin:0 auto;background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #e2e8f0}
+h1{color:#1e3a8a;font-size:1.2rem}
+input{width:70%;padding:.5rem} button{padding:.5rem .8rem;margin-left:.35rem;background:#1e3a8a;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:700}
+#clear{background:#dc2626}
+li{padding:.4rem 0;border-bottom:1px solid #e2e8f0}
+#dump{margin-top:1rem;background:#0f172a;color:#86efac;padding:.75rem;border-radius:8px;font:12px monospace;white-space:pre-wrap}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;h1&gt;Notes (localStorage)&lt;/h1&gt;&lt;p&gt;Abdullah Imran · 398&lt;/p&gt;
+&lt;input id=&quot;note&quot; placeholder=&quot;Write a note&quot;&gt;&lt;button id=&quot;add&quot;&gt;Save&lt;/button&gt;&lt;button id=&quot;clear&quot;&gt;Clear all&lt;/button&gt;
+&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+&lt;pre id=&quot;dump&quot;&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const KEY=&#x27;notes&#x27;;
+function load(){ return JSON.parse(localStorage.getItem(KEY)||&#x27;[]&#x27;); }
+function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); render(); }
+function render(){
+  const arr=load();
+  document.getElementById(&#x27;list&#x27;).innerHTML=arr.map(n=&gt;`&lt;li&gt;${n}&lt;/li&gt;`).join(&#x27;&#x27;);
+  document.getElementById(&#x27;dump&#x27;).textContent=&#x27;Application &gt; Local Storage\nKey: notes\nValue: &#x27;+JSON.stringify(arr);
+}
+document.getElementById(&#x27;add&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+  const t=document.getElementById(&#x27;note&#x27;).value.trim(); if(!t) return;
+  const arr=load(); arr.push(t); save(arr); document.getElementById(&#x27;note&#x27;).value=&#x27;&#x27;;
+});
+document.getElementById(&#x27;clear&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{ localStorage.removeItem(KEY); render(); });
+if(!localStorage.getItem(KEY)) save([&#x27;Revise regular expressions&#x27;,&#x27;Submit Lab 13 on GCR&#x27;]);
+else render();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab13/t2.png' alt='Notes persisted + JSON dump'><p class='cap'>Notes persisted + JSON dump</p></figure></div><h2>4. Conceptual Student Tasks</h2><div class='task'><h3>TASK 3: Registration form with JavaScript validation</h3><h4>register.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Register | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;background:#eef2ff;padding:1rem}
+form{max-width:440px;margin:0 auto;background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #c7d2fe}
+h1{color:#1e3a8a;font-size:1.2rem} label{display:block;margin-top:.55rem;font-weight:700;color:#1e3a8a}
+input,select{width:100%;padding:.45rem;box-sizing:border-box}
+input.invalid{border:2px solid #dc2626} input.valid{border:2px solid #16a34a}
+.error{color:#dc2626;font-size:.8rem;display:block;min-height:1em}
+#meter{height:8px;background:#e2e8f0;border-radius:4px;margin-top:.35rem;overflow:hidden}
+#meter&gt;div{height:100%;width:0;background:#dc2626;transition:width .2s}
+button{margin-top:1rem;width:100%;padding:.65rem;background:#1e3a8a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+#msg{margin-top:.75rem;font-weight:700;color:#0f766e}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;regForm&quot; novalidate&gt;
+&lt;h1&gt;Registration · Abdullah Imran&lt;/h1&gt;
+&lt;label&gt;Full name&lt;/label&gt;&lt;input id=&quot;fullname&quot;&gt;&lt;small class=&quot;error&quot; id=&quot;fullnameErr&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Email&lt;/label&gt;&lt;input id=&quot;email&quot; type=&quot;email&quot;&gt;&lt;small class=&quot;error&quot; id=&quot;emailErr&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Phone&lt;/label&gt;&lt;input id=&quot;phone&quot; placeholder=&quot;03XXXXXXXXX&quot;&gt;&lt;small class=&quot;error&quot; id=&quot;phoneErr&quot;&gt;&lt;/small&gt;
+&lt;label&gt;CNIC&lt;/label&gt;&lt;input id=&quot;cnic&quot; placeholder=&quot;#####-#######-#&quot;&gt;&lt;small class=&quot;error&quot; id=&quot;cnicErr&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Password&lt;/label&gt;&lt;input id=&quot;password&quot; type=&quot;password&quot;&gt;&lt;div id=&quot;meter&quot;&gt;&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;small id=&quot;strength&quot;&gt;&lt;/small&gt;&lt;small class=&quot;error&quot; id=&quot;passwordErr&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Confirm password&lt;/label&gt;&lt;input id=&quot;confirm&quot; type=&quot;password&quot;&gt;&lt;small class=&quot;error&quot; id=&quot;confirmErr&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Program&lt;/label&gt;&lt;select id=&quot;program&quot;&gt;&lt;option value=&quot;&quot;&gt;--Select--&lt;/option&gt;&lt;option&gt;BSCS&lt;/option&gt;&lt;option&gt;BSSE&lt;/option&gt;&lt;option&gt;BSIT&lt;/option&gt;&lt;/select&gt;&lt;small class=&quot;error&quot; id=&quot;programErr&quot;&gt;&lt;/small&gt;
+&lt;label&gt;Gender&lt;/label&gt;
+&lt;label style=&quot;font-weight:400&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;M&quot;&gt; Male&lt;/label&gt;
+&lt;label style=&quot;font-weight:400&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;F&quot;&gt; Female&lt;/label&gt;
+&lt;small class=&quot;error&quot; id=&quot;genderErr&quot;&gt;&lt;/small&gt;
+&lt;label style=&quot;font-weight:400&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;terms&quot;&gt; I agree to terms&lt;/label&gt;&lt;small class=&quot;error&quot; id=&quot;termsErr&quot;&gt;&lt;/small&gt;
+&lt;button&gt;Register&lt;/button&gt;
+&lt;p id=&quot;msg&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;../Task5/login.html&quot;&gt;Already have an account? Login&lt;/a&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;script src=&quot;../Task4/auth.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+const re={name:/^[A-Za-z ]{3,40}$/,email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,phone:/^03[0-9]{9}$/,cnic:/^[0-9]{5}-[0-9]{7}-[0-9]$/,pass:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/};
+function show(id,msg){document.getElementById(id+&#x27;Err&#x27;).textContent=msg; const el=document.getElementById(id); if(el){el.classList.add(&#x27;invalid&#x27;);el.classList.remove(&#x27;valid&#x27;);}}
+function clear(id){document.getElementById(id+&#x27;Err&#x27;).textContent=&#x27;&#x27;; const el=document.getElementById(id); if(el){el.classList.remove(&#x27;invalid&#x27;);el.classList.add(&#x27;valid&#x27;);}}
+function strength(p){
+  let s=0; if(p.length&gt;=8)s++; if(/[A-Z]/.test(p))s++; if(/[a-z]/.test(p))s++; if(/\d/.test(p))s++; if(/[^A-Za-z0-9]/.test(p))s++;
+  const labels=[&#x27;&#x27;,&#x27;Weak&#x27;,&#x27;Weak&#x27;,&#x27;Medium&#x27;,&#x27;Strong&#x27;,&#x27;Strong&#x27;]; const colors=[&#x27;&#x27;,&#x27;#dc2626&#x27;,&#x27;#dc2626&#x27;,&#x27;#f59e0b&#x27;,&#x27;#16a34a&#x27;,&#x27;#16a34a&#x27;];
+  document.getElementById(&#x27;bar&#x27;).style.width=(s*20)+&#x27;%&#x27;; document.getElementById(&#x27;bar&#x27;).style.background=colors[s]||&#x27;#dc2626&#x27;;
+  document.getElementById(&#x27;strength&#x27;).textContent=labels[s]||&#x27;&#x27;;
+}
+document.getElementById(&#x27;password&#x27;).addEventListener(&#x27;input&#x27;,e=&gt;strength(e.target.value));
+[&#x27;fullname&#x27;,&#x27;email&#x27;,&#x27;phone&#x27;,&#x27;cnic&#x27;,&#x27;password&#x27;,&#x27;confirm&#x27;].forEach(id=&gt;document.getElementById(id).addEventListener(&#x27;input&#x27;,()=&gt;validateField(id)));
+function validateField(id){
+  const v=document.getElementById(id).value.trim();
+  if(id===&#x27;fullname&#x27;) return re.name.test(v)?(clear(id),true):(show(id,&#x27;Letters/spaces, 3-40 chars&#x27;),false);
+  if(id===&#x27;email&#x27;){
+    if(!re.email.test(v)){show(id,&#x27;Enter a valid email&#x27;);return false;}
+    if(getUsers().some(u=&gt;u.email===v)){show(id,&#x27;Email already registered&#x27;);return false;}
+    clear(id); return true;
+  }
+  if(id===&#x27;phone&#x27;) return re.phone.test(v)?(clear(id),true):(show(id,&#x27;Use 03XXXXXXXXX&#x27;),false);
+  if(id===&#x27;cnic&#x27;) return re.cnic.test(v)?(clear(id),true):(show(id,&#x27;Format #####-#######-#&#x27;),false);
+  if(id===&#x27;password&#x27;) return re.pass.test(v)?(clear(id),true):(show(id,&#x27;8+ with upper, lower, digit, symbol&#x27;),false);
+  if(id===&#x27;confirm&#x27;) return v===document.getElementById(&#x27;password&#x27;).value?(clear(id),true):(show(id,&#x27;Passwords must match&#x27;),false);
+}
+document.getElementById(&#x27;regForm&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{
+  e.preventDefault();
+  let ok=true;
+  [&#x27;fullname&#x27;,&#x27;email&#x27;,&#x27;phone&#x27;,&#x27;cnic&#x27;,&#x27;password&#x27;,&#x27;confirm&#x27;].forEach(id=&gt;{ if(!validateField(id)) ok=false; });
+  if(!document.getElementById(&#x27;program&#x27;).value){document.getElementById(&#x27;programErr&#x27;).textContent=&#x27;Select a program&#x27;; ok=false;} else document.getElementById(&#x27;programErr&#x27;).textContent=&#x27;&#x27;;
+  if(!document.querySelector(&#x27;input[name=gender]:checked&#x27;)){document.getElementById(&#x27;genderErr&#x27;).textContent=&#x27;Select gender&#x27;; ok=false;} else document.getElementById(&#x27;genderErr&#x27;).textContent=&#x27;&#x27;;
+  if(!document.getElementById(&#x27;terms&#x27;).checked){document.getElementById(&#x27;termsErr&#x27;).textContent=&#x27;Accept terms&#x27;; ok=false;} else document.getElementById(&#x27;termsErr&#x27;).textContent=&#x27;&#x27;;
+  if(!ok) return;
+  const user={fullname:document.getElementById(&#x27;fullname&#x27;).value.trim(),email:document.getElementById(&#x27;email&#x27;).value.trim(),phone:document.getElementById(&#x27;phone&#x27;).value.trim(),cnic:document.getElementById(&#x27;cnic&#x27;).value.trim(),password:document.getElementById(&#x27;password&#x27;).value,program:document.getElementById(&#x27;program&#x27;).value,gender:document.querySelector(&#x27;input[name=gender]:checked&#x27;).value};
+  const users=getUsers(); users.push(user); localStorage.setItem(&#x27;users&#x27;, JSON.stringify(users));
+  document.getElementById(&#x27;msg&#x27;).textContent=&#x27;Registered! Redirecting to login…&#x27;;
+  setTimeout(()=&gt;location.href=&#x27;../Task5/login.html&#x27;,2000);
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab13/t3.png' alt='Full registration with strength meter'><p class='cap'>Full registration with strength meter</p></figure></div><div class='task'><h3>TASK 4: Store users in localStorage</h3><h4>auth.js</h4><pre class='code'>function getUsers(){ return JSON.parse(localStorage.getItem(&#x27;users&#x27;)||&#x27;[]&#x27;); }
+function setUsers(u){ localStorage.setItem(&#x27;users&#x27;, JSON.stringify(u)); }
+</pre><h4>storage-demo.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Lab 13 Task 4 — Users Storage | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;body{font-family:Arial,sans-serif;padding:1.5rem;background:#0f172a;color:#e2e8f0} pre{background:#020617;padding:1rem;border-radius:8px;white-space:pre-wrap}&lt;/style&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;localStorage users&lt;/h1&gt;&lt;p&gt;Abdullah Imran · 398&lt;/p&gt;
+&lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;a style=&quot;color:#93c5fd&quot; href=&quot;../Task3/register.html&quot;&gt;Go register&lt;/a&gt; · &lt;a style=&quot;color:#93c5fd&quot; href=&quot;../Task5/login.html&quot;&gt;Login&lt;/a&gt;&lt;/p&gt;
+&lt;script src=&quot;auth.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+if(!getUsers().length){
+  setUsers([{fullname:&#x27;Abdullah Imran&#x27;,email:&#x27;abdullah@example.com&#x27;,phone:&#x27;03001234567&#x27;,cnic:&#x27;35202-1234567-1&#x27;,password:&#x27;Abcd@1234&#x27;,program:&#x27;BSCS&#x27;,gender:&#x27;M&#x27;}]);
+}
+document.getElementById(&#x27;out&#x27;).textContent=&#x27;Application &gt; Local Storage\nKey: users\nValue: &#x27;+JSON.stringify(getUsers(),null,2);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab13/t4.png' alt='users array in localStorage'><p class='cap'>users array in localStorage</p></figure></div><div class='task'><h3>TASK 5: Login interface and dashboard</h3><h4>login.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Login | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;background:#eef2ff;display:flex;justify-content:center;padding:2rem}
+form{background:#fff;padding:1.25rem;border-radius:12px;width:min(360px,100%);border:1px solid #c7d2fe}
+h1{color:#1e3a8a} input{width:100%;padding:.5rem;box-sizing:border-box;margin:.35rem 0}
+button{width:100%;padding:.6rem;background:#1e3a8a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;margin-top:.5rem}
+.err{color:#dc2626;font-weight:700;min-height:1.2em}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;form id=&quot;login&quot;&gt;
+&lt;h1&gt;Login&lt;/h1&gt;&lt;p&gt;Abdullah Imran · 398&lt;/p&gt;
+&lt;input id=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;
+&lt;input id=&quot;password&quot; type=&quot;password&quot; placeholder=&quot;Password&quot;&gt;
+&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;show&quot;&gt; Show password&lt;/label&gt;
+&lt;button&gt;Login&lt;/button&gt;
+&lt;p class=&quot;err&quot; id=&quot;err&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;../Task3/register.html&quot;&gt;Create account&lt;/a&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;script src=&quot;../Task4/auth.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+document.getElementById(&#x27;show&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;{
+  document.getElementById(&#x27;password&#x27;).type=e.target.checked?&#x27;text&#x27;:&#x27;password&#x27;;
+});
+document.getElementById(&#x27;login&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{
+  e.preventDefault();
+  const email=document.getElementById(&#x27;email&#x27;).value.trim();
+  const password=document.getElementById(&#x27;password&#x27;).value;
+  const user=getUsers().find(u=&gt;u.email===email &amp;&amp; u.password===password);
+  if(!user){ document.getElementById(&#x27;err&#x27;).textContent=&#x27;Invalid email or password&#x27;; return; }
+  sessionStorage.setItem(&#x27;currentUser&#x27;, JSON.stringify({email:user.email,fullname:user.fullname,program:user.program,phone:user.phone}));
+  location.href=&#x27;dashboard.html&#x27;;
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><h4>dashboard.html</h4><pre class='code'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Dashboard | Abdullah Imran&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f8fafc;--fg:#0f172a;--card:#fff;--acc:#1e3a8a}
+body.dark{--bg:#0f172a;--fg:#e2e8f0;--card:#1e293b;--acc:#60a5fa}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--fg);padding:1.25rem;transition:.2s}
+.card{background:var(--card);padding:1.25rem;border-radius:12px;max-width:720px;margin:0 auto}
+button{margin:.25rem .35rem .25rem 0;padding:.5rem .9rem;background:var(--acc);color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:1rem} th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}
+th{background:var(--acc);color:#fff}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;h1 id=&quot;greet&quot;&gt;Dashboard&lt;/h1&gt;
+&lt;p id=&quot;details&quot;&gt;&lt;/p&gt;
+&lt;button id=&quot;theme&quot;&gt;Toggle dark mode&lt;/button&gt;
+&lt;button id=&quot;logout&quot;&gt;Logout&lt;/button&gt;
+&lt;button id=&quot;del&quot; style=&quot;background:#dc2626&quot;&gt;Delete my account&lt;/button&gt;
+&lt;h2&gt;Registered users&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Program&lt;/th&gt;&lt;th&gt;Phone&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;tbody&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;script src=&quot;../Task4/auth.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+const cur=JSON.parse(sessionStorage.getItem(&#x27;currentUser&#x27;)||&#x27;null&#x27;);
+if(!cur) location.href=&#x27;login.html&#x27;;
+document.getElementById(&#x27;greet&#x27;).textContent=`Welcome, ${cur.fullname}`;
+document.getElementById(&#x27;details&#x27;).textContent=`Email: ${cur.email} · Program: ${cur.program} · Phone: ${cur.phone}`;
+function renderUsers(){
+  document.getElementById(&#x27;tbody&#x27;).innerHTML=getUsers().map(u=&gt;`&lt;tr&gt;&lt;td&gt;${u.fullname}&lt;/td&gt;&lt;td&gt;${u.email}&lt;/td&gt;&lt;td&gt;${u.program}&lt;/td&gt;&lt;td&gt;${u.phone}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
+}
+renderUsers();
+if(localStorage.getItem(&#x27;theme&#x27;)===&#x27;dark&#x27;) document.body.classList.add(&#x27;dark&#x27;);
+document.getElementById(&#x27;theme&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+  document.body.classList.toggle(&#x27;dark&#x27;);
+  localStorage.setItem(&#x27;theme&#x27;, document.body.classList.contains(&#x27;dark&#x27;)?&#x27;dark&#x27;:&#x27;light&#x27;);
+});
+document.getElementById(&#x27;logout&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{ sessionStorage.removeItem(&#x27;currentUser&#x27;); location.href=&#x27;login.html&#x27;; });
+document.getElementById(&#x27;del&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+  setUsers(getUsers().filter(u=&gt;u.email!==cur.email));
+  sessionStorage.removeItem(&#x27;currentUser&#x27;);
+  alert(&#x27;Account deleted&#x27;); location.href=&#x27;../Task3/register.html&#x27;;
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab13/t5_login.png' alt='Login form'><p class='cap'>Login form</p></figure><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab13/t5_dash.png' alt='Dashboard after sessionStorage login'><p class='cap'>Dashboard after sessionStorage login</p></figure></div><div class='task'><h3>TASK 6: Remember preferences</h3><h4>README.txt</h4><pre class='code'>Lab 13 Task 6 — Remember preferences
+Implemented on dashboard.html (Task5):
+- Dark-mode toggle persisted in localStorage key &#x27;theme&#x27;
+- Delete my account removes user from users array
+Student: Abdullah Imran · 398
+</pre><figure class='shot'><img src='file:///Users/apple/University/web-tech/submissions/screenshots/Lab13/t6.png' alt='Theme preference persisted'><p class='cap'>Theme preference persisted</p></figure></div>
+<h2>5. Critical Thinking Questions</h2>
+<div class="answer"><strong>1. Differentiate localStorage, sessionStorage and cookies.</strong><br>
+localStorage persists until cleared (~5MB, same-origin). sessionStorage lasts for the tab session. Cookies are small, sent with HTTP requests, and can expire or be HttpOnly.</div>
+<div class="answer"><strong>2. Why must objects be converted with JSON.stringify before storing?</strong><br>
+Web Storage only stores strings. JSON.stringify serialises objects/arrays; JSON.parse restores them later.</div>
+<div class="answer"><strong>3. Why is client-side validation alone not secure?</strong><br>
+Users can disable JS, edit the DOM, or craft HTTP requests. Server-side checks are required to protect data integrity.</div>
+<div class="answer"><strong>4. Explain the regex /^03[0-9]{9}$/.</strong><br>
+^/$ anchor the whole string; 03 is literal; [0-9]{9} means exactly nine digits — matching Pakistani mobiles like 03XXXXXXXXX.</div>
+<h2>6. Conclusion</h2>
+<p>I validated forms with regex, stored notes and users in localStorage, used sessionStorage for login state, and remembered a theme preference on the dashboard.</p>
+</body></html>

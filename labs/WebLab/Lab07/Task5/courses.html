@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 07 Task 5 — Course Cards | Abdullah Imran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2rem 1rem 3rem;
+    }
+    h1 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 1.75rem;
+    }
+    .cards {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .card {
+      width: 280px;
+      display: inline-block;
+      vertical-align: top;
+      margin: 10px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body { padding: 16px; }
+    .card-body h3 { color: #1e3a8a; margin-bottom: 0.4rem; font-size: 1.05rem; }
+    .card-body p { color: #475569; font-size: 0.92rem; margin-bottom: 0.9rem; line-height: 1.45; }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>CS Department Courses</h1>
+  <p class="subtitle">Abdullah Imran · Lab 07 Task 5 · reusable .card class</p>
+
+  <div class="cards">
+    <div class="card">
+      <img src="images/course1.jpg" alt="Web Technologies">
+      <div class="card-body">
+        <h3>Web Technologies</h3>
+        <p>Learn HTML, CSS and JavaScript fundamentals.</p>
+        <a href="#" class="btn">Read more</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="images/course2.jpg" alt="Database Systems">
+      <div class="card-body">
+        <h3>Database Systems</h3>
+        <p>Relational modelling, SQL queries and transactions.</p>
+        <a href="#" class="btn">Read more</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="images/course3.jpg" alt="Operating Systems">
+      <div class="card-body">
+        <h3>Operating Systems</h3>
+        <p>Processes, memory management and file systems.</p>
+        <a href="#" class="btn">Read more</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="images/course4.jpg" alt="Computer Networks">
+      <div class="card-body">
+        <h3>Computer Networks</h3>
+        <p>TCP/IP, routing, and application-layer protocols.</p>
+        <a href="#" class="btn">Read more</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="images/course5.jpg" alt="Software Engineering">
+      <div class="card-body">
+        <h3>Software Engineering</h3>
+        <p>Requirements, design patterns and testing practices.</p>
+        <a href="#" class="btn">Read more</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="images/course6.jpg" alt="Artificial Intelligence">
+      <div class="card-body">
+        <h3>Artificial Intelligence</h3>
+        <p>Search, knowledge representation and ML basics.</p>
+        <a href="#" class="btn">Read more</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

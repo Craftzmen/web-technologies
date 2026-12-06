@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Abdullah Imran</title>
+<style>
+:root{--bg:#f8fafc;--fg:#0f172a;--card:#fff;--acc:#1e3a8a}
+body.dark{--bg:#0f172a;--fg:#e2e8f0;--card:#1e293b;--acc:#60a5fa}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--fg);padding:1.25rem;transition:.2s}
+.card{background:var(--card);padding:1.25rem;border-radius:12px;max-width:720px;margin:0 auto}
+button{margin:.25rem .35rem .25rem 0;padding:.5rem .9rem;background:var(--acc);color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:1rem} th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}
+th{background:var(--acc);color:#fff}
+</style></head>
+<body>
+<div class="card">
+<h1 id="greet">Dashboard</h1>
+<p id="details"></p>
+<button id="theme">Toggle dark mode</button>
+<button id="logout">Logout</button>
+<button id="del" style="background:#dc2626">Delete my account</button>
+<h2>Registered users</h2>
+<table><thead><tr><th>Name</th><th>Email</th><th>Program</th><th>Phone</th></tr></thead><tbody id="tbody"></tbody></table>
+</div>
+<script src="../Task4/auth.js"></script>
+<script>
+const cur=JSON.parse(sessionStorage.getItem('currentUser')||'null');
+if(!cur) location.href='login.html';
+document.getElementById('greet').textContent=`Welcome, ${cur.fullname}`;
+document.getElementById('details').textContent=`Email: ${cur.email} · Program: ${cur.program} · Phone: ${cur.phone}`;
+function renderUsers(){
+  document.getElementById('tbody').innerHTML=getUsers().map(u=>`<tr><td>${u.fullname}</td><td>${u.email}</td><td>${u.program}</td><td>${u.phone}</td></tr>`).join('');
+}
+renderUsers();
+if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark');
+document.getElementById('theme').addEventListener('click',()=>{
+  document.body.classList.toggle('dark');
+  localStorage.setItem('theme', document.body.classList.contains('dark')?'dark':'light');
+});
+document.getElementById('logout').addEventListener('click',()=>{ sessionStorage.removeItem('currentUser'); location.href='login.html'; });
+document.getElementById('del').addEventListener('click',()=>{
+  setUsers(getUsers().filter(u=>u.email!==cur.email));
+  sessionStorage.removeItem('currentUser');
+  alert('Account deleted'); location.href='../Task3/register.html';
+});
+</script></body></html>
