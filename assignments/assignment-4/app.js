@@ -5,6 +5,7 @@ const menuBody = document.getElementById("menu-body");
 const mealsInput = document.getElementById("meals");
 const liveSubtotal = document.getElementById("live-subtotal");
 const orderStatus = document.getElementById("order-status");
+const customerRecap = document.getElementById("customer-recap");
 const modalRoot = document.getElementById("modal-root");
 const modalBody = document.getElementById("modal-body");
 
@@ -66,16 +67,22 @@ function validateCustomer() {
     return true;
 }
 
+function fillCustomerRecap() {
+    customerRecap.textContent = customer.name + " · " + customer.contact + " · " + customer.orderType;
+}
+
 function renderMenu() {
     menuBody.replaceChildren();
     MENU.forEach(function (category) {
-        const row = document.createElement("tr");
-        const nameCell = document.createElement("td");
-        nameCell.textContent = category.name;
-        const optionsCell = document.createElement("td");
+        const card = document.createElement("article");
+        card.className = "menu-card";
+        const title = document.createElement("h3");
+        title.textContent = category.name;
         const choices = document.createElement("div");
         choices.className = "choices";
-        category.options.forEach(function (option, index) {
+        choices.setAttribute("role", "radiogroup");
+        choices.setAttribute("aria-label", category.name);
+        category.options.forEach(function (option) {
             const label = document.createElement("label");
             label.className = "choice";
             const radio = document.createElement("input");
@@ -87,15 +94,17 @@ function renderMenu() {
             if (option.id === "none") {
                 radio.checked = true;
             }
-            radio.addEventListener("change", updateLiveSubtotal);
+            radio.addEventListener("change", function () {
+                showStatus("", "");
+                updateLiveSubtotal();
+            });
             const text = document.createElement("span");
             text.textContent = option.name + " (" + option.price + ")";
             label.append(radio, text);
             choices.appendChild(label);
         });
-        optionsCell.appendChild(choices);
-        row.append(nameCell, optionsCell);
-        menuBody.appendChild(row);
+        card.append(title, choices);
+        menuBody.appendChild(card);
     });
 }
 
@@ -290,6 +299,7 @@ function placeOrder(event) {
         showStatus("Check the customer details before placing the order.", "bad");
         return;
     }
+    fillCustomerRecap();
     if (!validMealCount()) {
         return;
     }
@@ -321,13 +331,17 @@ customerForm.addEventListener("submit", function (event) {
     if (!validateCustomer()) {
         return;
     }
+    fillCustomerRecap();
     menuPanel.classList.remove("hidden");
     updateLiveSubtotal();
     menuPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 orderForm.addEventListener("submit", placeOrder);
-mealsInput.addEventListener("input", updateLiveSubtotal);
+mealsInput.addEventListener("input", function () {
+    showStatus("", "");
+    updateLiveSubtotal();
+});
 document.getElementById("reset-order").addEventListener("click", resetOrder);
 document.getElementById("modify-order").addEventListener("click", closeModal);
 document.getElementById("close-modal").addEventListener("click", closeModal);

@@ -3,33 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick Bite Restaurant | Ordering</title>
+    <title>Quick Bite | Order</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="top">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
         <div class="bar">
-            <h1 class="brand">Quick Bite Restaurant</h1>
-            <p class="tagline">Abdullah Imran · Roll 398 · Section A</p>
+            <h1 class="brand"><a href="index.html">Quick Bite</a></h1>
+            <nav aria-label="Main">
+                <a href="../../index.html">Course home</a>
+                <a href="index.html" aria-current="page">Order</a>
+            </nav>
         </div>
     </header>
-    <main>
-        <section class="panel" aria-labelledby="customer-title">
+
+    <main id="content">
+        <section class="page-intro">
+            <h2>Order a meal</h2>
+            <p class="lede">Quick Bite takes dine-in, takeaway, and home delivery orders. Enter your details, then choose one item in each category. The bill is calculated on this page.</p>
+            <p class="note">Discount starts at Rs. 2,000. Orders of Rs. 4,000 or more get 15% off. Home delivery adds Rs. 200.</p>
+        </section>
+
+        <section class="panel customer-panel" aria-labelledby="customer-title">
             <h2 id="customer-title">Customer information</h2>
-            <p class="lede">Enter your details and choose how you want the order. The menu opens after these fields pass validation.</p>
+            <p class="lede">The menu opens after the name, contact number, and order type pass validation.</p>
             <form id="customer-form" novalidate>
                 <div class="grid">
-                    <div>
+                    <div class="field">
                         <label for="customer-name">Customer name</label>
-                        <input id="customer-name" name="customer-name" type="text" autocomplete="name">
+                        <input id="customer-name" name="customer-name" type="text" autocomplete="name" placeholder="Ahmed Ali">
                         <small class="error" id="name-error"></small>
                     </div>
-                    <div>
+                    <div class="field">
                         <label for="contact">Contact number</label>
-                        <input id="contact" name="contact" type="text" inputmode="tel" placeholder="0300-1234567">
+                        <input id="contact" name="contact" type="text" inputmode="tel" placeholder="03XX-XXXXXXX" autocomplete="tel">
                         <small class="error" id="contact-error"></small>
                     </div>
-                    <div>
+                    <div class="field">
                         <label for="order-type">Order type</label>
                         <select id="order-type" name="order-type">
                             <option value="">Select order type</option>
@@ -40,37 +54,44 @@
                         <small class="error" id="type-error"></small>
                     </div>
                 </div>
-                <div class="actions">
-                    <button type="submit" class="primary">Start order</button>
+                <div class="form-actions">
+                    <button type="submit">Start order</button>
                 </div>
             </form>
         </section>
 
-        <section id="menu-panel" class="panel hidden" aria-labelledby="menu-title">
-            <h2 id="menu-title">Menu selection</h2>
-            <p class="lede">Pick one option in each category. Choose None if you do not want that category. The subtotal updates as you go.</p>
-            <form id="order-form">
-                <table class="menu">
-                    <thead>
-                        <tr>
-                            <th>Category</th>
-                            <th>Available options</th>
-                        </tr>
-                    </thead>
-                    <tbody id="menu-body"></tbody>
-                </table>
-                <div class="live">
-                    <div>
-                        <label for="meals">Number of identical meals</label>
-                        <input class="qty" id="meals" type="number" min="1" max="10" value="1">
-                        <small class="error" id="meals-error"></small>
-                    </div>
-                    <p class="subtotal">Live subtotal: <span id="live-subtotal">Rs. 0</span></p>
+        <section id="menu-panel" class="hidden" aria-labelledby="menu-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="menu-title">Menu selection</h2>
+                    <p class="lede">Choose one radio option in each category. None is allowed, but an order cannot be only None.</p>
                 </div>
-                <p id="order-status" class="status" role="status"></p>
-                <div class="actions">
-                    <button type="submit" class="primary">Place order</button>
-                    <button type="button" id="reset-order" class="ghost">Reset</button>
+            </div>
+            <form id="order-form">
+                <div class="layout">
+                    <div id="menu-body" class="menu-list"></div>
+                    <aside class="panel order-panel">
+                        <section aria-labelledby="ticket-title">
+                            <h2 id="ticket-title">This order</h2>
+                            <p class="meta" id="customer-recap">Customer details appear after Start order.</p>
+                        </section>
+                        <section aria-labelledby="meals-title">
+                            <h2 id="meals-title">Identical meals</h2>
+                            <label for="meals">Number of meals (1 to 10)</label>
+                            <input id="meals" type="number" min="1" max="10" value="1">
+                            <small class="error" id="meals-error"></small>
+                        </section>
+                        <section aria-labelledby="subtotal-title">
+                            <h2 id="subtotal-title">Live subtotal</h2>
+                            <p class="quote-line total"><span>Subtotal</span><span id="live-subtotal">Rs. 0</span></p>
+                            <p class="meta">Selected prices times the number of meals. Discount and delivery are applied when you place the order.</p>
+                        </section>
+                        <p id="order-status" class="status" role="status"></p>
+                        <div class="form-actions">
+                            <button type="submit">Place order</button>
+                            <button type="button" id="reset-order" class="ghost">Reset</button>
+                        </div>
+                    </aside>
                 </div>
             </form>
         </section>
@@ -83,15 +104,15 @@
                 <button type="button" class="close" id="close-modal" aria-label="Close">×</button>
             </div>
             <div id="modal-body"></div>
-            <div class="actions">
+            <div class="form-actions">
                 <button type="button" id="modify-order" class="ghost">Modify order</button>
-                <button type="button" id="confirm-order" class="primary">Confirm order</button>
+                <button type="button" id="confirm-order">Confirm order</button>
             </div>
         </section>
     </div>
 
-    <footer>
-        Quick Bite sample for Web Technologies Assignment 4. Totals are calculated in the browser.
+    <footer class="site-footer">
+        <p>Abdullah Imran · Roll 398 · Section A · Quick Bite sample for Web Technologies Assignment 4</p>
     </footer>
     <script src="menu.js"></script>
     <script src="app.js"></script>
