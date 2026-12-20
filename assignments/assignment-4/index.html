@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Bite Restaurant | Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top">
+        <div class="bar">
+            <h1 class="brand">Quick Bite Restaurant</h1>
+            <p class="tagline">Abdullah Imran · Roll 398 · Section A</p>
+        </div>
+    </header>
+    <main>
+        <section class="panel" aria-labelledby="customer-title">
+            <h2 id="customer-title">Customer information</h2>
+            <p class="lede">Enter your details and choose how you want the order. The menu opens after these fields pass validation.</p>
+            <form id="customer-form" novalidate>
+                <div class="grid">
+                    <div>
+                        <label for="customer-name">Customer name</label>
+                        <input id="customer-name" name="customer-name" type="text" autocomplete="name">
+                        <small class="error" id="name-error"></small>
+                    </div>
+                    <div>
+                        <label for="contact">Contact number</label>
+                        <input id="contact" name="contact" type="text" inputmode="tel" placeholder="0300-1234567">
+                        <small class="error" id="contact-error"></small>
+                    </div>
+                    <div>
+                        <label for="order-type">Order type</label>
+                        <select id="order-type" name="order-type">
+                            <option value="">Select order type</option>
+                            <option>Dine-in</option>
+                            <option>Takeaway</option>
+                            <option>Home Delivery</option>
+                        </select>
+                        <small class="error" id="type-error"></small>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="primary">Start order</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="menu-panel" class="panel hidden" aria-labelledby="menu-title">
+            <h2 id="menu-title">Menu selection</h2>
+            <p class="lede">Pick one option in each category. Choose None if you do not want that category. The subtotal updates as you go.</p>
+            <form id="order-form">
+                <table class="menu">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Available options</th>
+                        </tr>
+                    </thead>
+                    <tbody id="menu-body"></tbody>
+                </table>
+                <div class="live">
+                    <div>
+                        <label for="meals">Number of identical meals</label>
+                        <input class="qty" id="meals" type="number" min="1" max="10" value="1">
+                        <small class="error" id="meals-error"></small>
+                    </div>
+                    <p class="subtotal">Live subtotal: <span id="live-subtotal">Rs. 0</span></p>
+                </div>
+                <p id="order-status" class="status" role="status"></p>
+                <div class="actions">
+                    <button type="submit" class="primary">Place order</button>
+                    <button type="button" id="reset-order" class="ghost">Reset</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <div id="modal-root" class="modal-backdrop hidden" role="presentation">
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-head">
+                <h2 id="modal-title">Order summary</h2>
+                <button type="button" class="close" id="close-modal" aria-label="Close">×</button>
+            </div>
+            <div id="modal-body"></div>
+            <div class="actions">
+                <button type="button" id="modify-order" class="ghost">Modify order</button>
+                <button type="button" id="confirm-order" class="primary">Confirm order</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        Quick Bite sample for Web Technologies Assignment 4. Totals are calculated in the browser.
+    </footer>
+    <script src="menu.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
