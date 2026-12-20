@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Grid — Laiba Butt</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;color:#134e4a;padding:1.5rem 1rem 2.5rem}
+h1{text-align:center;color:#0f766e;margin-bottom:.35rem}
+.sub{text-align:center;color:#64748b;margin-bottom:1.5rem}
+.programs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.tile{display:flex;flex-direction:column;background:#fff;border:1px solid #99f6e4;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(15,118,110,.1);transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(15,118,110,.16)}
+.tile.spotlight{grid-column:span 2}
+@media(max-width:560px){.tile.spotlight{grid-column:span 1}}
+.tile img{width:100%;height:150px;object-fit:cover;display:block}
+.body{display:flex;flex-direction:column;flex:1;padding:16px}
+.body h3{color:#0f766e;margin-bottom:.4rem}
+.body p{color:#475569;font-size:.92rem;line-height:1.45;flex:1;margin-bottom:.9rem}
+.go{align-self:flex-start;margin-top:auto;display:inline-block;padding:8px 16px;background:#0f766e;color:#ecfdf5;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Degree Program Cards (CSS Grid)</h1>
+<p class="sub">Laiba Butt · 266 · auto-fit minmax(250px, 1fr)</p>
+
+<div class="programs">
+<article class="tile spotlight">
+<img src="images/course1.jpg" alt="Web Engineering">
+<div class="body">
+<h3>Web Engineering (Featured)</h3>
+<p>HTML, CSS Flexbox/Grid and accessible UI patterns. Spans two columns on wide layouts.</p>
+<a href="#" class="go">Read more</a>
+</div>
+</article>
+<article class="tile">
+<img src="images/course2.jpg" alt="Data Science">
+<div class="body"><h3>Data Science</h3><p>SQL, analytics and visual storytelling.</p><a href="#" class="go">Read more</a></div>
+</article>
+<article class="tile">
+<img src="images/course3.jpg" alt="Cloud Systems">
+<div class="body"><h3>Cloud Systems</h3><p>Virtualisation basics and deployment labs.</p><a href="#" class="go">Read more</a></div>
+</article>
+<article class="tile">
+<img src="images/course4.jpg" alt="Cybersecurity">
+<div class="body"><h3>Cybersecurity</h3><p>Threat models and secure coding drills.</p><a href="#" class="go">Read more</a></div>
+</article>
+<article class="tile">
+<img src="images/course5.jpg" alt="Product Studio">
+<div class="body"><h3>Product Studio</h3><p>Agile teamwork from idea to prototype.</p><a href="#" class="go">Read more</a></div>
+</article>
+<article class="tile">
+<img src="images/course6.jpg" alt="AI Foundations">
+<div class="body"><h3>AI Foundations</h3><p>Search, trees and intro neural nets.</p><a href="#" class="go">Read more</a></div>
+</article>
+</div>
+</body>
+</html>

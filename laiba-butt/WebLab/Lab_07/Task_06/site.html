@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS Portal Layout — Laiba Butt</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Calibri,Arial,sans-serif;color:#134e4a;background:#f0fdfa;line-height:1.6}
+a{color:#0f766e}
+header.top{position:sticky;top:0;z-index:50;background:#0f766e;color:#ecfdf5;box-shadow:0 2px 10px rgba(4,47,46,.25)}
+.bar{max-width:1100px;margin:0 auto;padding:.85rem 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.brand{font-weight:800;font-size:1.1rem;color:#ecfdf5;text-decoration:none}
+nav a{color:#ccfbf1;text-decoration:none;margin-left:1rem;font-weight:700;font-size:.95rem}
+nav a:hover{color:#fde68a}
+.hero{height:58vh;background:linear-gradient(rgba(4,47,46,.55),rgba(4,47,46,.55)),url("images/campus.jpg") center/cover;color:#ecfdf5;text-align:center;padding-top:18vh}
+.hero h1{font-size:2rem;margin-bottom:.5rem}
+.hero p{max-width:540px;margin:0 auto;opacity:.95}
+.shell{max-width:1100px;margin:0 auto;padding:1.5rem 16px 3rem;overflow:auto}
+.main{float:left;width:70%;padding-right:1.25rem}
+.aside{float:right;width:28%}
+.block{background:#fff;border:1px solid #99f6e4;border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:1rem}
+.block h2{color:#0f766e;font-size:1.12rem;margin-bottom:.5rem}
+.aside .pin{background:#fffbeb;border-left:4px solid #f59e0b;padding:.75rem 1rem;margin-bottom:.75rem;border-radius:0 8px 8px 0;font-size:.92rem}
+footer{clear:both;background:#042f2e;color:#99f6e4;text-align:center;padding:1.25rem 16px;font-size:.9rem}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:60;background:#0f766e;color:#ecfdf5;text-decoration:none;padding:10px 14px;border-radius:999px;font-size:.85rem;font-weight:800;box-shadow:0 4px 14px rgba(15,118,110,.35)}
+.to-top:hover{background:#134e4a}
+.tall{height:38vh}
+</style>
+</head>
+<body id="top">
+<header class="top">
+<div class="bar">
+<a class="brand" href="#top">LGU · Computing</a>
+<nav>
+<a href="#about">About</a>
+<a href="#tracks">Tracks</a>
+<a href="#news">News</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<h1>Student Computing Portal</h1>
+<p>Laiba Butt (266) — sticky header, hero banner, floated columns and fixed back-to-top.</p>
+</section>
+
+<div class="shell">
+<main class="main">
+<section class="block" id="about">
+<h2>About the School</h2>
+<p>Practical labs from box model through responsive Flexbox and Grid. This layout uses floats for the classic two-column pattern before Lab 08 grid areas.</p>
+</section>
+<section class="block" id="tracks">
+<h2>Learning Tracks</h2>
+<p>Web stack, databases, networks and software engineering pathways with weekly manual submissions on Classroom.</p>
+</section>
+<div class="tall" aria-hidden="true"></div>
+</main>
+
+<aside class="aside" id="news">
+<div class="block">
+<h2>Announcements</h2>
+<div class="pin">Lab 07 manual due — teal PDF format.</div>
+<div class="pin">Quiz review session — Thursday 2 pm.</div>
+<div class="pin">Bring laptops for Flexbox lab next week.</div>
+</div>
+</aside>
+</div>
+
+<footer><p>&copy; 2026 CS Department · Laiba Butt · Roll 266</p></footer>
+<a class="to-top" href="#top">↑ Top</a>
+</body>
+</html>

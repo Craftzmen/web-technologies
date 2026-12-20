@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flex Navigation — Laiba Butt</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;min-height:100vh}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#0f766e}
+.logo{color:#ecfdf5;font-weight:800;text-decoration:none;font-size:1.1rem}
+.links{display:flex;gap:20px;list-style:none}
+.links a{color:#ccfbf1;text-decoration:none;font-weight:700}
+.links a:hover{color:#fde68a}
+.stage{display:flex;justify-content:center;align-items:center;height:calc(100vh - 56px)}
+.tile{width:300px;height:170px;background:#134e4a;color:#ecfdf5;border-radius:14px;display:flex;justify-content:center;align-items:center;text-align:center;box-shadow:0 10px 28px rgba(15,118,110,.35);font-weight:800;padding:1rem;border:2px solid #99f6e4}
+</style>
+</head>
+<body>
+<nav class="bar">
+<a href="#" class="logo">LB · CS@LGU</a>
+<ul class="links">
+<li><a href="#">Home</a></li>
+<li><a href="#">Modules</a></li>
+<li><a href="#">Mentors</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+<div class="stage">
+<div class="tile">Centred with Flexbox<br>Laiba Butt · Roll 266</div>
+</div>
+</body>
+</html>

@@ -23,4 +23,6 @@ Labs 09–11 (teal card layout):
 Assignment 3 (Northline Academy):
   assignment-3/
   zips/266_Assignment3.zip
-
+  pdfs/266_LabManual_07.pdf
+  pdfs/266_LabManual_08.pdf
+  zips/266_Lab07.zip … 266_Lab08.zip

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flex Playground — Laiba Butt</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;padding:1.25rem;color:#134e4a}
+h1{color:#0f766e;margin-bottom:.5rem;font-size:1.25rem}
+.block{margin-bottom:1.4rem}
+.tag{font-weight:800;color:#0f766e;margin-bottom:.4rem;font-size:.95rem}
+.row{display:flex;gap:8px;min-height:90px;background:#ccfbf1;border:2px dashed #14b8a6;padding:10px;border-radius:10px}
+.cell{width:70px;height:60px;color:#042f2e;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:8px;flex:0 0 auto}
+.c1{background:#99f6e4}.c2{background:#5eead4}.c3{background:#fde68a}.c4{background:#fda4af}.c5{background:#a7f3d0}
+.c6{background:#7dd3fc}.c7{background:#fcd34d}.c8{background:#f9a8d4}.c9{background:#86efac}.c10{background:#93c5fd}
+.between{justify-content:space-between}
+.mid{justify-content:center}
+.even{justify-content:space-evenly}
+.ac{align-items:center;min-height:120px}
+.ac .cell:nth-child(2){height:40px}
+.ac .cell:nth-child(4){height:80px}
+.col{flex-direction:column;align-items:flex-start;min-height:auto}
+.wrap{flex-wrap:wrap;width:320px}
+</style>
+</head>
+<body>
+<h1>Flexbox Playground</h1>
+<p style="margin-bottom:1rem">Laiba Butt · Roll 266 · Section A</p>
+
+<div class="block"><div class="tag">1. justify-content: space-between</div>
+<div class="row between"><div class="cell c1">1</div><div class="cell c2">2</div><div class="cell c3">3</div><div class="cell c4">4</div><div class="cell c5">5</div></div></div>
+<div class="block"><div class="tag">2. justify-content: center</div>
+<div class="row mid"><div class="cell c1">1</div><div class="cell c2">2</div><div class="cell c3">3</div><div class="cell c4">4</div><div class="cell c5">5</div></div></div>
+<div class="block"><div class="tag">3. justify-content: space-evenly</div>
+<div class="row even"><div class="cell c1">1</div><div class="cell c2">2</div><div class="cell c3">3</div><div class="cell c4">4</div><div class="cell c5">5</div></div></div>
+<div class="block"><div class="tag">4. align-items: center</div>
+<div class="row ac"><div class="cell c1">1</div><div class="cell c2">2</div><div class="cell c3">3</div><div class="cell c4">4</div><div class="cell c5">5</div></div></div>
+<div class="block"><div class="tag">5. flex-direction: column</div>
+<div class="row col"><div class="cell c1">1</div><div class="cell c2">2</div><div class="cell c3">3</div><div class="cell c4">4</div><div class="cell c5">5</div></div></div>
+<div class="block"><div class="tag">6. flex-wrap (10 items)</div>
+<div class="row wrap">
+<div class="cell c1">1</div><div class="cell c2">2</div><div class="cell c3">3</div><div class="cell c4">4</div><div class="cell c5">5</div>
+<div class="cell c6">6</div><div class="cell c7">7</div><div class="cell c8">8</div><div class="cell c9">9</div><div class="cell c10">10</div>
+</div></div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box Model Layers — Laiba Butt</title>
+<style>
+*{margin:0;padding:0;box-sizing:content-box}
+body{font-family:Calibri,Arial,sans-serif;background:#f0fdfa;color:#134e4a;padding:1.5rem}
+h1{color:#0f766e;margin-bottom:.35rem}
+.lead{margin-bottom:1.25rem;opacity:.9}
+.row{display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.5rem}
+.panel{background:#fff;border:1px solid #99f6e4;border-radius:12px;padding:1rem;flex:1;min-width:280px}
+.panel h2{font-size:1rem;color:#0f766e;margin-bottom:.75rem}
+/* Visual layer diagram */
+.layer{margin:30px;background:#fde68a;padding:18px;border:6px solid #0f766e;border-radius:4px;display:inline-block}
+.layer .pad{background:#99f6e4;padding:14px;border:4px dashed #14b8a6}
+.layer .pad .border{background:#ccfbf1;padding:12px;border:5px solid #134e4a}
+.layer .pad .border .content{width:200px;background:#042f2e;color:#ecfdf5;text-align:center;padding:16px 10px;font-weight:700;border-radius:6px}
+.legend{font-size:.9rem;line-height:1.6;margin-top:.5rem}
+.legend span{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.compare{display:flex;gap:1rem;flex-wrap:wrap}
+.demo{width:300px;padding:20px;border:5px solid #0f766e;background:#ccfbf1;margin-bottom:.5rem;font-weight:600;text-align:center}
+.content-box{box-sizing:content-box}
+.border-box{box-sizing:border-box}
+#out{margin-top:1rem;background:#042f2e;color:#99f6e4;padding:1rem;border-radius:10px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>CSS Box Model — Layer View</h1>
+<p class="lead">Laiba Butt · Roll 266 · Section A</p>
+
+<div class="row">
+<section class="panel">
+<h2>Margin → padding → border → content</h2>
+<div class="layer" title="Yellow = margin, teal padding, dark border, center = content">
+<div class="pad"><div class="border"><div class="content">CONTENT</div></div></div>
+</div>
+<ul class="legend">
+<li><span style="background:#fde68a"></span><strong>Margin</strong> — space outside the border (orange area)</li>
+<li><span style="background:#99f6e4"></span><strong>Padding</strong> — space inside border, around content</li>
+<li><span style="border:3px solid #134e4a;background:#ccfbf1"></span><strong>Border</strong> — visible edge (dark teal)</li>
+<li><span style="background:#042f2e"></span><strong>Content</strong> — text or media box</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>content-box vs border-box (width: 300px)</h2>
+<div class="compare">
+<div><div class="demo content-box" id="cb">content-box</div><small>Total width ≈ 350px</small></div>
+<div><div class="demo border-box" id="bb">border-box</div><small>Rendered width = 300px</small></div>
+</div>
+<pre id="out"></pre>
+</section>
+</div>
+
+<script>
+const cb=document.getElementById('cb'),bb=document.getElementById('bb');
+document.getElementById('out').textContent=
+`offsetWidth content-box → ${cb.offsetWidth}px\noffsetWidth border-box  → ${bb.offsetWidth}px\n\n`+
+`content-box adds padding + border to width.\nborder-box keeps outer width at 300px.`;
+</script>
+</body>
+</html>

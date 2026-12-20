@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grid Areas Dashboard — Laiba Butt</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Calibri,Arial,sans-serif;color:#134e4a;background:#ccfbf1}
+.shell{display:grid;grid-template-columns:250px 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"head head" "side main" "foot foot";min-height:100vh;gap:10px;padding:10px}
+.head{grid-area:head;background:#0f766e;color:#ecfdf5;padding:14px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+.head nav{display:flex;gap:16px}
+.head a{color:#ccfbf1;text-decoration:none;font-weight:700}
+.head a:hover{color:#fde68a}
+.side{grid-area:side;background:#fff;border-radius:10px;padding:1rem;border:1px solid #99f6e4}
+.side h2{color:#0f766e;font-size:1rem;margin-bottom:.75rem}
+.side .note{background:#fffbeb;border-left:4px solid #f59e0b;padding:.6rem .75rem;margin-bottom:.6rem;font-size:.9rem;border-radius:0 6px 6px 0}
+.main{grid-area:main;background:#fff;border-radius:10px;padding:1.25rem;border:1px solid #99f6e4}
+.main h1{color:#0f766e;margin-bottom:.5rem;font-size:1.35rem}
+.main p{color:#475569;margin-bottom:.75rem;line-height:1.55}
+.hint{background:#f0fdfa;border:1px dashed #0f766e;padding:.75rem 1rem;border-radius:8px;font-size:.9rem;color:#134e4a;margin-top:1rem}
+.foot{grid-area:foot;background:#042f2e;color:#99f6e4;text-align:center;padding:12px;border-radius:10px;font-size:.9rem}
+@media(max-width:768px){
+.shell{grid-template-columns:1fr;grid-template-areas:"head" "main" "side" "foot"}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="head">
+<strong>LB · Student Hub</strong>
+<nav><a href="#">Home</a><a href="#">Labs</a><a href="#">Help</a></nav>
+</header>
+<aside class="side">
+<h2>Sidebar</h2>
+<div class="note">Layout uses grid-template-areas (no floats).</div>
+<div class="note">Below 768px: header → main → sidebar → footer.</div>
+<div class="note">Laiba Butt · Roll 266</div>
+</aside>
+<main class="main">
+<h1>Dashboard Main</h1>
+<p>Named areas <code>head</code>, <code>side</code>, <code>main</code> and <code>foot</code> define this page. The header row combines Flexbox for logo and links inside a Grid shell.</p>
+<p>On wide screens the sidebar is 250px; main grows with <code>1fr</code>. Media queries remap areas for phones.</p>
+<div class="hint">DevTools → Layout → Grid overlay on <code>.shell</code> to see tracks.</div>
+</main>
+<footer class="foot">&copy; 2026 LGU Computing · Lab 08 Task 6 · Laiba Butt</footer>
+</div>
+</body>
+</html>
